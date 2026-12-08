@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Home" %} · {% translate "TimeFix" %}{% endblock %}
+
+{% block content %}
+<section class="tf-container py-12 sm:py-16">
+  <div class="tf-card max-w-2xl">
+    <p class="tf-eyebrow">{% translate "Foundation" %}</p>
+    <h1 class="mt-2 text-3xl font-semibold tracking-tight">
+      {% translate "TimeFix is running" %}
+    </h1>
+    <p class="mt-4 max-w-prose text-content-secondary">
+      {% translate "The application foundation is installed. Authentication, customers, scheduling, and the service workflow are implemented in later milestones." %}
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a class="tf-button" href="{% url 'healthz' %}">{% translate "Check system health" %}</a>
+      <a class="tf-button tf-button-secondary" href="/admin/">{% translate "Open administration" %}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

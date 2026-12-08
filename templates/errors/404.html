@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Page not found" %} · {% translate "TimeFix" %}{% endblock %}
+
+{% block content %}
+<section class="tf-container py-16">
+  <div class="tf-card max-w-xl">
+    <p class="tf-eyebrow">404</p>
+    <h1 class="mt-2 text-2xl font-semibold">{% translate "Page not found" %}</h1>
+    <p class="mt-3 text-content-secondary">
+      {% translate "The page you requested does not exist or has moved." %}
+    </p>
+    <a class="tf-button mt-6" href="{% url 'home' %}">{% translate "Go to home" %}</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@source "../../templates";
+@source "../../apps";
+
+:root {
+  color-scheme: light;
+  --tf-color-primary: #0f766e;
+  --tf-color-primary-hover: #115e59;
+  --tf-color-primary-contrast: #ffffff;
+  --tf-color-primary-subtle: #ccfbf1;
+  --tf-color-background: #f8fafc;
+  --tf-color-surface: #ffffff;
+  --tf-color-surface-muted: #f1f5f9;
+  --tf-color-text-primary: #0f172a;
+  --tf-color-text-secondary: #475569;
+  --tf-color-text-inverse: #ffffff;
+  --tf-color-border: #e2e8f0;
+  --tf-color-border-strong: #cbd5e1;
+  --tf-color-focus: #0d9488;
+  --tf-color-success: #15803d;
+  --tf-color-success-subtle: #dcfce7;
+  --tf-color-warning: #b45309;
+  --tf-color-warning-subtle: #fef3c7;
+  --tf-color-danger: #b91c1c;
+  --tf-color-danger-subtle: #fee2e2;
+  --tf-color-info: #1d4ed8;
+  --tf-color-info-subtle: #dbeafe;
+  --tf-color-disabled: #94a3b8;
+  --tf-color-disabled-bg: #e2e8f0;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --tf-color-primary: #2dd4bf;
+  --tf-color-primary-hover: #5eead4;
+  --tf-color-primary-contrast: #042f2e;
+  --tf-color-primary-subtle: #134e4a;
+  --tf-color-background: #0b1120;
+  --tf-color-surface: #111827;
+  --tf-color-surface-muted: #1e293b;
+  --tf-color-text-primary: #f8fafc;
+  --tf-color-text-secondary: #cbd5e1;
+  --tf-color-text-inverse: #0f172a;
+  --tf-color-border: #334155;
+  --tf-color-border-strong: #475569;
+  --tf-color-focus: #5eead4;
+  --tf-color-success: #4ade80;
+  --tf-color-success-subtle: #052e16;
+  --tf-color-warning: #fbbf24;
+  --tf-color-warning-subtle: #451a03;
+  --tf-color-danger: #f87171;
+  --tf-color-danger-subtle: #450a0a;
+  --tf-color-info: #93c5fd;
+  --tf-color-info-subtle: #172554;
+  --tf-color-disabled: #64748b;
+  --tf-color-disabled-bg: #1e293b;
+}
+
+@theme inline {
+  --color-primary: var(--tf-color-primary);
+  --color-primary-hover: var(--tf-color-primary-hover);
+  --color-primary-contrast: var(--tf-color-primary-contrast);
+  --color-primary-subtle: var(--tf-color-primary-subtle);
+  --color-background: var(--tf-color-background);
+  --color-surface: var(--tf-color-surface);
+  --color-surface-muted: var(--tf-color-surface-muted);
+  --color-content: var(--tf-color-text-primary);
+  --color-content-secondary: var(--tf-color-text-secondary);
+  --color-content-inverse: var(--tf-color-text-inverse);
+  --color-border: var(--tf-color-border);
+  --color-border-strong: var(--tf-color-border-strong);
+  --color-focus: var(--tf-color-focus);
+  --color-success: var(--tf-color-success);
+  --color-success-subtle: var(--tf-color-success-subtle);
+  --color-warning: var(--tf-color-warning);
+  --color-warning-subtle: var(--tf-color-warning-subtle);
+  --color-danger: var(--tf-color-danger);
+  --color-danger-subtle: var(--tf-color-danger-subtle);
+  --color-info: var(--tf-color-info);
+  --color-info-subtle: var(--tf-color-info-subtle);
+  --color-disabled: var(--tf-color-disabled);
+  --color-disabled-bg: var(--tf-color-disabled-bg);
+}
+
+@layer base {
+  html {
+    font-family: "Noto Sans Bengali", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  body {
+    @apply bg-background text-content antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--tf-color-focus);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .tf-container {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .tf-card {
+    @apply rounded-md border border-border bg-surface p-6;
+  }
+
+  .tf-button {
+    @apply inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-contrast no-underline transition-colors hover:bg-primary-hover;
+  }
+
+  .tf-button-secondary {
+    @apply border border-border-strong bg-surface text-content hover:bg-surface-muted;
+  }
+
+  .tf-eyebrow {
+    @apply text-sm font-medium text-content-secondary;
+  }
+
+  .tf-skip-link {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    z-index: 50;
+    transform: translateY(-200%);
+    border-radius: 6px;
+    background: var(--tf-color-primary);
+    color: var(--tf-color-primary-contrast);
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .tf-skip-link:focus {
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,44 @@
+{% load i18n static %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}{% translate "TimeFix" %}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script>
+    (() => {
+      const key = "timefix-theme";
+      let theme = null;
+      try {
+        theme = localStorage.getItem(key);
+      } catch (error) {
+        theme = null;
+      }
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="min-h-screen bg-background text-content">
+  <a href="#main-content" class="tf-skip-link">{% translate "Skip to main content" %}</a>
+  <header class="border-b border-border bg-surface">
+    <div class="tf-container flex min-h-16 items-center justify-between gap-4">
+      <a href="{% url 'home' %}" class="text-lg font-semibold text-content no-underline">
+        {% translate "TimeFix" %}
+      </a>
+      <span class="text-sm text-content-secondary">{% translate "Service business management" %}</span>
+    </div>
+  </header>
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{% static 'js/vendor/htmx.min.js' %}" defer></script>
+  <script src="{% static 'js/app.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

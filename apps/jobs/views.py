@@ -5,6 +5,7 @@ from datetime import datetime, time, timedelta
 from django.contrib import messages
 from django.core.paginator import Paginator
 from django.db.models import Q
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -27,6 +28,7 @@ from apps.jobs.services import jobs as job_services
 from apps.jobs.services import scheduling
 from apps.jobs.services.exceptions import SchedulingError, WorkflowError
 from apps.jobs.services.lifecycle import job_is_late, transition_job
+from apps.services import registry as service_registry
 
 
 def _visible_jobs(user):
@@ -221,6 +223,10 @@ def job_create(request):
 @require_GET
 def job_detail(request, pk: int):
     job = get_object_or_404(_visible_jobs(request.user), pk=pk)
+    return render(request, "jobs/job_detail.html", _job_detail_context(request, job))
+
+
+def _job_detail_context(request, job: Job, *, module_form=None):
     owner = is_owner(request.user)
     detail_form = JobDetailsForm(
         initial={
@@ -239,22 +245,50 @@ def job_detail(request, pk: int):
     if not owner:
         for field in ("labor_charge", "other_charge", "discount_amount"):
             detail_form.fields.pop(field, None)
+    module_config, module_extension = service_registry.get_extension(job)
+    if module_config is not None and module_form is None:
+        module_form = module_config.form(instance=module_extension)
+    return {
+        "job": job,
+        "is_owner": owner,
+        "detail_form": detail_form,
+        "status_form": StatusActionForm(),
+        "part_form": PartForm(include_prices=owner),
+        "task_form": TaskForm(),
+        "history": job.history.select_related("changed_by").all(),
+        "tasks": job.tasks.all(),
+        "parts": job.parts.all(),
+        "late": job_is_late(job),
+        "settings_obj": BusinessSettings.get_solo(),
+        "module_config": module_config,
+        "module_extension": module_extension,
+        "module_form": module_form,
+    }
+
+
+@staff_required
+@require_POST
+def job_module_details(request, pk: int):
+    job = get_object_or_404(_visible_jobs(request.user), pk=pk)
+    config, _extension, form = service_registry.bound_form(job, data=request.POST)
+    if config is None:
+        raise Http404("This service module has no detail form.")
+    if form.is_valid():
+        try:
+            service_registry.save_extension(job, form, actor=request.user, request=request)
+        except (
+            service_registry.RegistryError,
+            service_registry.ModuleMismatchError,
+            WorkflowError,
+        ) as error:
+            form.add_error(None, str(error))
+        else:
+            messages.success(request, _("Module details saved."))
+            return redirect("jobs:detail", pk=job.pk)
     return render(
         request,
         "jobs/job_detail.html",
-        {
-            "job": job,
-            "is_owner": owner,
-            "detail_form": detail_form,
-            "status_form": StatusActionForm(),
-            "part_form": PartForm(include_prices=owner),
-            "task_form": TaskForm(),
-            "history": job.history.select_related("changed_by").all(),
-            "tasks": job.tasks.all(),
-            "parts": job.parts.all(),
-            "late": job_is_late(job),
-            "settings_obj": BusinessSettings.get_solo(),
-        },
+        _job_detail_context(request, job, module_form=form),
     )
 
 

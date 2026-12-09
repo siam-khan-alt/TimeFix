@@ -202,7 +202,7 @@ def test_task_and_part_endpoints(owner_client, job_creator):
         {"label": "Bring ladder"},
     )
     assert response.status_code == 302
-    task = job.tasks.get()
+    task = job.tasks.get(label="Bring ladder")
     owner_client.post(reverse("jobs:task_toggle", args=[job.pk, task.pk]))
     task.refresh_from_db()
     assert task.is_done is True

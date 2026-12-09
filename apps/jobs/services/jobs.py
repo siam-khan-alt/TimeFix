@@ -193,6 +193,7 @@ def create_job(
                     reason=override_reason,
                     details={"violations": [v.code for v in violations]},
                 )
+            _add_module_checklist(job, service_module.code)
             record_audit(
                 action=AuditLog.Action.CREATE,
                 entity_type="jobs.Job",
@@ -418,6 +419,21 @@ def toggle_task(task: JobTask, *, actor, request=None) -> JobTask:
         request=request,
     )
     return task
+
+
+def _add_module_checklist(job: Job, module_code: str) -> None:
+    """Seed the module's suggested checklist on a newly created job."""
+    from apps.services.registry import get_config
+
+    config = get_config(module_code)
+    if config is None or not config.checklist:
+        return
+    JobTask.objects.bulk_create(
+        [
+            JobTask(job=job, label=str(label), sort_order=index)
+            for index, label in enumerate(config.checklist)
+        ]
+    )
 
 
 class _null_context:

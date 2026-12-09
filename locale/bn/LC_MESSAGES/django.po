@@ -156,6 +156,9 @@ msgstr "ভুল অনুরোধ"
 msgid "Bengali"
 msgstr "বাংলা"
 
+msgid "Breaker rating appropriate"
+msgstr "ব্রেকারের রেটিং যথাযথ"
+
 msgid "Buffer"
 msgstr "বিরতি"
 
@@ -202,7 +205,7 @@ msgid "Catalog item created."
 msgstr "ক্যাটালগ আইটেম তৈরি হয়েছে।"
 
 msgid "Catalog item status changed."
-msgstr ""
+msgstr "ক্যাটালগ আইটেমের অবস্থা পরিবর্তন হয়েছে।"
 
 msgid "Catalog item updated."
 msgstr "ক্যাটালগ আইটেম হালনাগাদ হয়েছে।"
@@ -230,6 +233,9 @@ msgstr "উপরের তালিকা দেখুন। ভিন্ন �
 
 msgid "Checklist"
 msgstr "চেকলিস্ট"
+
+msgid "Circuit points"
+msgstr "সার্কিট পয়েন্ট"
 
 msgid "Clear"
 msgstr "মুছুন"
@@ -390,6 +396,9 @@ msgstr "সম্পন্ন"
 msgid "Duration"
 msgstr "সময়কাল"
 
+msgid "Earthing checked"
+msgstr "আর্থিং যাচাই করা হয়েছে"
+
 msgid "Edit"
 msgstr "সম্পাদনা"
 
@@ -410,6 +419,18 @@ msgstr "কাজের তথ্য সম্পাদনা"
 
 msgid "Edit record"
 msgstr "তথ্য সম্পাদনা"
+
+msgid "Electrical"
+msgstr "বিদ্যুৎ"
+
+msgid "Electrical details"
+msgstr "বিদ্যুতের বিবরণ"
+
+msgid "Electrical details cannot be attached to a %(module)s job."
+msgstr "বিদ্যুতের বিবরণ %(module)s কাজে সংযুক্ত করা যাবে না।"
+
+msgid "Electrical module"
+msgstr "বিদ্যুৎ মডিউল"
 
 msgid "Email"
 msgstr "ইমেইল"
@@ -498,6 +519,9 @@ msgstr "পূর্ণ স্ক্রিন অভিজ্ঞতার জন
 msgid "Install the app"
 msgstr "অ্যাপ ইনস্টল করুন"
 
+msgid "Insulation test result"
+msgstr "ইনসুলেশন টেস্টের ফলাফল"
+
 msgid "Internal notes"
 msgstr "অভ্যন্তরীণ নোট"
 
@@ -578,6 +602,9 @@ msgstr "গ্রাহক অনুপস্থিত চিহ্নিত ক
 
 msgid "Module"
 msgstr "মডিউল"
+
+msgid "Module details saved."
+msgstr "মডিউলের বিবরণ সংরক্ষণ হয়েছে।"
 
 msgid "Module disabled. New jobs are blocked; existing jobs can still be completed."
 msgstr "মডিউল বন্ধ হয়েছে। নতুন কাজ বন্ধ, তবে চলমান কাজ সম্পন্ন করা যাবে।"
@@ -780,6 +807,9 @@ msgstr "মোবাইল নম্বর"
 msgid "Possible duplicate customers"
 msgstr "সম্ভাব্য একই গ্রাহক"
 
+msgid "Power isolated before work"
+msgstr "কাজের আগে বিদ্যুৎ বিচ্ছিন্ন করা হয়েছে"
+
 msgid "Preferences"
 msgstr "পছন্দসমূহ"
 
@@ -876,6 +906,9 @@ msgstr "সংবেদনশীল পরিবর্তন দেখুন।"
 msgid "Role"
 msgstr "ভূমিকা"
 
+msgid "Safety checks done"
+msgstr "নিরাপত্তা যাচাই সম্পন্ন"
+
 msgid "Save"
 msgstr "সংরক্ষণ"
 
@@ -890,6 +923,9 @@ msgstr "পরিবর্তন সংরক্ষণ"
 
 msgid "Save customer"
 msgstr "গ্রাহক সংরক্ষণ"
+
+msgid "Save electrical details"
+msgstr "বিদ্যুতের বিবরণ সংরক্ষণ করুন"
 
 msgid "Save job"
 msgstr "কাজ সংরক্ষণ"
@@ -942,6 +978,9 @@ msgstr "সাইন ইন"
 msgid "Sign out"
 msgstr "সাইন আউট"
 
+msgid "Site cleaned after work"
+msgstr "কাজের পর জায়গা পরিষ্কার করা হয়েছে"
+
 msgid "Skip to main content"
 msgstr "মূল বিষয়বস্তুতে যান"
 
@@ -966,11 +1005,20 @@ msgstr "অবস্থা"
 msgid "Status change"
 msgstr "অবস্থা পরিবর্তন"
 
+msgid "Supply voltage verified"
+msgstr "সরবরাহ ভোল্টেজ যাচাই করা হয়েছে"
+
 msgid "System"
 msgstr "সিস্টেম"
 
+msgid "Technical readings and safety checks for this electrical job."
+msgstr "এই বিদ্যুৎ কাজের টেকনিক্যাল রিডিং ও নিরাপত্তা যাচাই।"
+
 msgid "Technician"
 msgstr "টেকনিশিয়ান"
+
+msgid "Test run with the customer present"
+msgstr "গ্রাহকের উপস্থিতিতে টেস্ট চালানো হয়েছে"
 
 msgid "That status change is not allowed from the current status."
 msgstr "বর্তমান অবস্থা থেকে এই পরিবর্তন অনুমোদিত নয়।"
@@ -1104,6 +1152,9 @@ msgstr "মালিকের সময়সূচি অনুমোদন ব
 msgid "Use the phone number and password given by the owner."
 msgstr "মালিকের দেওয়া মোবাইল নম্বর ও পাসওয়ার্ড ব্যবহার করুন।"
 
+msgid "Voltage reading"
+msgstr "ভোল্টেজ রিডিং"
+
 msgid "Walk in"
 msgstr "সরাসরি আসা"
 
@@ -1124,6 +1175,9 @@ msgstr "ওয়ারেন্টি ভিজিট"
 
 msgid "Welcome back."
 msgstr "আবার স্বাগতম।"
+
+msgid "Wiring type"
+msgstr "ওয়্যারিংয়ের ধরন"
 
 msgid "Work performed"
 msgstr "কৃত কাজ"
@@ -1224,6 +1278,9 @@ msgstr "ক্যাটালগ আইটেম"
 msgid "changed by"
 msgstr "পরিবর্তন করেছেন"
 
+msgid "circuit points"
+msgstr "সার্কিট পয়েন্ট"
+
 msgid "city"
 msgstr "শহর"
 
@@ -1279,13 +1336,13 @@ msgid "default job duration (minutes)"
 msgstr "ডিফল্ট কাজের সময়কাল (মিনিট)"
 
 msgid "default labor charge"
-msgstr ""
+msgstr "ডিফল্ট শ্রম চার্জ"
 
 msgid "default language"
 msgstr "ডিফল্ট ভাষা"
 
 msgid "default theme"
-msgstr ""
+msgstr "ডিফল্ট থিম"
 
 msgid "default warranty days"
 msgstr "ডিফল্ট ওয়ারেন্টি দিন"
@@ -1319,6 +1376,12 @@ msgstr "সম্পন্ন"
 
 msgid "done at"
 msgstr "সম্পন্নের সময়"
+
+msgid "e.g. concealed, surface"
+msgstr "যেমন: কনসিলড, সারফেস"
+
+msgid "electrical job info"
+msgstr "বিদ্যুৎ কাজের তথ্য"
 
 msgid "email"
 msgstr "ইমেইল"
@@ -1373,6 +1436,9 @@ msgstr "পুরো নাম"
 
 msgid "iPhone or iPad: open in Safari, tap Share, then Add to Home Screen."
 msgstr "আইফোন বা আইপ্যাড: Safari-তে খুলে Share চেপে Add to Home Screen নির্বাচন করুন।"
+
+msgid "insulation test result"
+msgstr "ইনসুলেশন টেস্টের ফলাফল"
 
 msgid "internal notes"
 msgstr "অভ্যন্তরীণ নোট"
@@ -1494,6 +1560,9 @@ msgstr "সময় পরিবর্তনের সংখ্যা"
 msgid "role"
 msgstr "ভূমিকা"
 
+msgid "safety checks done"
+msgstr "নিরাপত্তা যাচাই সম্পন্ন"
+
 msgid "same phone"
 msgstr "একই মোবাইল"
 
@@ -1554,6 +1623,9 @@ msgstr "ইউজার এজেন্ট"
 msgid "users"
 msgstr "ব্যবহারকারী"
 
+msgid "voltage reading"
+msgstr "ভোল্টেজ রিডিং"
+
 msgid "warranty days"
 msgstr "ওয়ারেন্টি দিন"
 
@@ -1565,6 +1637,9 @@ msgstr "যে কাজের ওয়ারেন্টি"
 
 msgid "warranty visit"
 msgstr "ওয়ারেন্টি ভিজিট"
+
+msgid "wiring type"
+msgstr "ওয়্যারিংয়ের ধরন"
 
 msgid "work performed"
 msgstr "কৃত কাজ"

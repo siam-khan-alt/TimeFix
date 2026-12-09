@@ -167,6 +167,12 @@
     </dl>
   </section>
 
+  {% if module_config %}
+  <section class="tf-card">
+    {% include module_config.template with job=job form=module_form %}
+  </section>
+  {% endif %}
+
   <div class="tf-two-col">
     <section class="tf-card">
       <h2>{% translate "Checklist" %}</h2>

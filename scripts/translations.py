@@ -575,6 +575,41 @@ BENGALI: dict[str, str] = {
     "{{ counter }} jobs": "{{ counter }} কাজ",
     "{{ counter }} customer": "{{ counter }} গ্রাহক",
     "{{ counter }} customers": "{{ counter }} গ্রাহক",
+    # Phase 3 — Electrical module details.
+    "Electrical": "বিদ্যুৎ",
+    "Electrical module": "বিদ্যুৎ মডিউল",
+    "Electrical details": "বিদ্যুতের বিবরণ",
+    "Save electrical details": "বিদ্যুতের বিবরণ সংরক্ষণ করুন",
+    "Technical readings and safety checks for this electrical job.": (
+        "এই বিদ্যুৎ কাজের টেকনিক্যাল রিডিং ও নিরাপত্তা যাচাই।"
+    ),
+    "Wiring type": "ওয়্যারিংয়ের ধরন",
+    "wiring type": "ওয়্যারিংয়ের ধরন",
+    "Circuit points": "সার্কিট পয়েন্ট",
+    "circuit points": "সার্কিট পয়েন্ট",
+    "Voltage reading": "ভোল্টেজ রিডিং",
+    "voltage reading": "ভোল্টেজ রিডিং",
+    "Insulation test result": "ইনসুলেশন টেস্টের ফলাফল",
+    "insulation test result": "ইনসুলেশন টেস্টের ফলাফল",
+    "Safety checks done": "নিরাপত্তা যাচাই সম্পন্ন",
+    "safety checks done": "নিরাপত্তা যাচাই সম্পন্ন",
+    "Electrical job info": "বিদ্যুৎ কাজের তথ্য",
+    "electrical job info": "বিদ্যুৎ কাজের তথ্য",
+    "Module details saved.": "মডিউলের বিবরণ সংরক্ষণ হয়েছে।",
+    "Electrical details cannot be attached to a %(module)s job.": (
+        "বিদ্যুতের বিবরণ %(module)s কাজে সংযুক্ত করা যাবে না।"
+    ),
+    "e.g. concealed, surface": "যেমন: কনসিলড, সারফেস",
+    "Power isolated before work": "কাজের আগে বিদ্যুৎ বিচ্ছিন্ন করা হয়েছে",
+    "Supply voltage verified": "সরবরাহ ভোল্টেজ যাচাই করা হয়েছে",
+    "Earthing checked": "আর্থিং যাচাই করা হয়েছে",
+    "Breaker rating appropriate": "ব্রেকারের রেটিং যথাযথ",
+    "Test run with the customer present": "গ্রাহকের উপস্থিতিতে টেস্ট চালানো হয়েছে",
+    "Site cleaned after work": "কাজের পর জায়গা পরিষ্কার করা হয়েছে",
+    # Previously untranslated leftovers.
+    "Catalog item status changed.": "ক্যাটালগ আইটেমের অবস্থা পরিবর্তন হয়েছে।",
+    "default labor charge": "ডিফল্ট শ্রম চার্জ",
+    "default theme": "ডিফল্ট থিম",
 }
 
 

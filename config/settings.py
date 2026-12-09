@@ -73,6 +73,7 @@ INSTALLED_APPS = [
     "apps.customers",
     "apps.catalog",
     "apps.jobs",
+    "apps.finance",
     "apps.services.electrical",
     "apps.services.ac",
     "apps.services.refrigerator",

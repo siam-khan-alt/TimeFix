@@ -15,6 +15,7 @@ urlpatterns = [
     path("", include("apps.core.urls")),
     path("customers/", include("apps.customers.urls")),
     path("jobs/", include("apps.jobs.urls")),
+    path("finance/", include("apps.finance.urls")),
     path("settings/services/", include("apps.catalog.urls")),
     path("manifest.webmanifest", pwa.manifest, name="manifest"),
     path("sw.js", pwa.service_worker, name="service_worker"),

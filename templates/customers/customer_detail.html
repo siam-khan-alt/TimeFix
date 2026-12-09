@@ -61,6 +61,26 @@
     </section>
   </div>
 
+  <section class="tf-card">
+    <div class="tf-card-head">
+      <h2>{% translate "Quotations" %}</h2>
+      <a class="tf-button tf-button-secondary tf-button-sm" href="{% url 'finance:quotation_create' %}?customer={{ customer.pk }}">{% translate "New quotation" %}</a>
+    </div>
+    <ul class="tf-address-list">
+      {% for quotation in customer.quotations.all %}
+      <li>
+        <div>
+          <strong><a href="{% url 'finance:quotation_detail' quotation.pk %}">{{ quotation.number }}</a></strong>
+          {% include "components/status_badge.html" with status=quotation.status label=quotation.get_status_display %}
+          <p class="tf-muted">{{ quotation.issue_date|date:"d M Y" }} · ৳ {{ quotation.total_amount }}</p>
+        </div>
+      </li>
+      {% empty %}
+      <li class="tf-muted">{% translate "No quotations yet." %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
   <section class="tf-card tf-danger-zone">
     <h2>{% translate "Archive" %}</h2>
     <p class="tf-muted">{% translate "Archiving hides the customer from new jobs but keeps all history and financial records." %}</p>

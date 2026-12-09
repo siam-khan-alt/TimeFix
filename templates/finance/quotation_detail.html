@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ quotation.number }} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{{ quotation.number }}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{{ quotation.number }}</h1>
+      <p class="tf-muted">
+        {% include "components/status_badge.html" with status=quotation.status label=quotation.get_status_display %}
+        · {{ quotation.issue_date|date:"d M Y" }}
+      </p>
+    </div>
+    <div class="tf-actions">
+      {% if editable %}
+      <a class="tf-button tf-button-secondary" href="{% url 'finance:quotation_edit' quotation.pk %}">{% translate "Edit" %}</a>
+      {% endif %}
+      <a class="tf-button tf-button-ghost" href="{% url 'finance:quotation_list' %}">{% translate "Back to quotations" %}</a>
+    </div>
+  </div>
+
+  <div class="tf-two-col">
+    <section class="tf-card">
+      <h2>{% translate "Customer" %}</h2>
+      <dl class="tf-details">
+        <dt>{% translate "Name" %}</dt><dd><a href="{% url 'customers:detail' quotation.customer.pk %}">{{ quotation.customer.name }}</a></dd>
+        <dt>{% translate "Phone" %}</dt><dd><a href="tel:{{ quotation.customer.phone }}">{{ quotation.customer.phone }}</a></dd>
+        {% if quotation.job %}
+        <dt>{% translate "Related job" %}</dt><dd><a href="{% url 'jobs:detail' quotation.job.pk %}">{{ quotation.job.job_number }}</a></dd>
+        {% endif %}
+        <dt>{% translate "Valid until" %}</dt><dd>{{ quotation.valid_until|date:"d M Y"|default:"—" }}</dd>
+        <dt>{% translate "Created by" %}</dt><dd>{{ quotation.created_by.full_name|default:"—" }}</dd>
+      </dl>
+      {% if quotation.notes %}
+      <h3>{% translate "Notes" %}</h3>
+      <p class="tf-preline">{{ quotation.notes }}</p>
+      {% endif %}
+      {% if quotation.terms %}
+      <h3>{% translate "Terms" %}</h3>
+      <p class="tf-preline">{{ quotation.terms }}</p>
+      {% endif %}
+    </section>
+
+    <section class="tf-card">
+      <h2>{% translate "Status" %}</h2>
+      <div class="tf-actions">
+        {% if quotation.status == "draft" %}
+        <form method="post" action="{% url 'finance:quotation_status' quotation.pk 'sent' %}">{% csrf_token %}<button type="submit" class="tf-button tf-button-sm">{% translate "Mark as sent" %}</button></form>
+        {% endif %}
+        {% if quotation.status == "draft" or quotation.status == "sent" %}
+        <form method="post" action="{% url 'finance:quotation_status' quotation.pk 'accepted' %}">{% csrf_token %}<button type="submit" class="tf-button tf-button-secondary tf-button-sm">{% translate "Mark accepted" %}</button></form>
+        <form method="post" action="{% url 'finance:quotation_status' quotation.pk 'rejected' %}">{% csrf_token %}<button type="submit" class="tf-button tf-button-danger tf-button-sm">{% translate "Mark rejected" %}</button></form>
+        <form method="post" action="{% url 'finance:quotation_status' quotation.pk 'expired' %}">{% csrf_token %}<button type="submit" class="tf-button tf-button-ghost tf-button-sm">{% translate "Mark expired" %}</button></form>
+        {% endif %}
+      </div>
+      <p class="tf-muted">{% translate "Quotations are not revenue. Only an issued invoice records money." %}</p>
+    </section>
+  </div>
+
+  <section class="tf-card">
+    <h2>{% translate "Lines" %}</h2>
+    <div class="tf-table-wrap">
+      <table class="tf-table">
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Description" %}</th>
+            <th scope="col">{% translate "Quantity" %}</th>
+            <th scope="col">{% translate "Unit price" %}</th>
+            <th scope="col">{% translate "Line total" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for line in lines %}
+          <tr>
+            <td>{{ line.description }}</td>
+            <td>{{ line.quantity }}</td>
+            <td>৳ {{ line.unit_price }}</td>
+            <td>৳ {{ line.line_total }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4" class="tf-empty-cell">{% translate "No lines yet." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <dl class="tf-details tf-totals">
+      <dt>{% translate "Subtotal" %}</dt><dd>৳ {{ quotation.subtotal }}</dd>
+      <dt>{% translate "Discount" %}</dt><dd>৳ {{ quotation.discount_amount }}</dd>
+      <dt><strong>{% translate "Total" %}</strong></dt><dd><strong>৳ {{ quotation.total_amount }}</strong></dd>
+    </dl>
+  </section>
+</div>
+{% endblock %}

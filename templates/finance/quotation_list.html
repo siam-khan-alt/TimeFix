@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Quotations" %} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{% translate "Quotations" %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{% translate "Quotations" %}</h1>
+      <p class="tf-muted">{% blocktranslate count counter=total %}{{ counter }} quotation{% plural %}{{ counter }} quotations{% endblocktranslate %}</p>
+    </div>
+    {% if is_owner_user %}
+    <a class="tf-button" href="{% url 'finance:quotation_create' %}">{% translate "New quotation" %}</a>
+    {% endif %}
+  </div>
+
+  <form method="get" class="tf-filter-bar">
+    <div class="tf-search-field">
+      <label for="q">{% translate "Search" %}</label>
+      <input type="search" id="q" name="q" value="{{ query }}" placeholder="{% translate 'Number, customer or phone' %}">
+    </div>
+    <div>
+      <label for="status">{% translate "Status" %}</label>
+      <select id="status" name="status">
+        <option value="">{% translate "All statuses" %}</option>
+        {% for value, label in statuses %}
+        <option value="{{ value }}"{% if value == current_status %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="tf-button tf-button-secondary tf-button-sm">{% translate "Apply" %}</button>
+    <a class="tf-button tf-button-ghost tf-button-sm" href="{% url 'finance:quotation_list' %}">{% translate "Clear" %}</a>
+  </form>
+
+  <div class="tf-table-wrap tf-desktop-only">
+    <table class="tf-table">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Quotation" %}</th>
+          <th scope="col">{% translate "Customer" %}</th>
+          <th scope="col">{% translate "Issue date" %}</th>
+          <th scope="col">{% translate "Valid until" %}</th>
+          <th scope="col">{% translate "Total" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for quotation in page_obj %}
+        <tr>
+          <td><a href="{% url 'finance:quotation_detail' quotation.pk %}">{{ quotation.number }}</a></td>
+          <td>{{ quotation.customer.name }}<br><span class="tf-muted">{{ quotation.customer.phone }}</span></td>
+          <td>{{ quotation.issue_date|date:"d M Y" }}</td>
+          <td>{{ quotation.valid_until|date:"d M Y"|default:"—" }}</td>
+          <td>৳ {{ quotation.total_amount }}</td>
+          <td>{% include "components/status_badge.html" with status=quotation.status label=quotation.get_status_display %}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="tf-empty-cell">{% translate "No quotations match these filters." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tf-mobile-only tf-job-cards">
+    {% for quotation in page_obj %}
+    <a class="tf-card tf-job-card" href="{% url 'finance:quotation_detail' quotation.pk %}">
+      <div class="tf-card-head">
+        <strong>{{ quotation.number }}</strong>
+        {% include "components/status_badge.html" with status=quotation.status label=quotation.get_status_display %}
+      </div>
+      <p>{{ quotation.customer.name }} · {{ quotation.customer.phone }}</p>
+      <p class="tf-muted">{{ quotation.issue_date|date:"d M Y" }} · ৳ {{ quotation.total_amount }}</p>
+    </a>
+    {% empty %}
+    <p class="tf-muted">{% translate "No quotations match these filters." %}</p>
+    {% endfor %}
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj querystring=querystring %}
+</div>
+{% endblock %}

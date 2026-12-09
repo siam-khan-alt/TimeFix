@@ -673,6 +673,36 @@ BENGALI: dict[str, str] = {
     "Cooling verified": "কুলিং যাচাই করা হয়েছে",
     "Gas type recorded": "গ্যাসের ধরন লিপিবদ্ধ করা হয়েছে",
     "Demonstrated the result to the customer": "গ্রাহককে ফলাফল দেখানো হয়েছে",
+    # Phase 3 — Plumbing module details.
+    "Plumbing": "প্লাম্বিং",
+    "Plumbing module": "প্লাম্বিং মডিউল",
+    "Plumbing details": "প্লাম্বিংয়ের বিবরণ",
+    "Save plumbing details": "প্লাম্বিংয়ের বিবরণ সংরক্ষণ করুন",
+    "Leak, pipe and pressure checks for this plumbing job.": (
+        "এই প্লাম্বিং কাজের লিক, পাইপ ও প্রেসার যাচাই।"
+    ),
+    "Plumbing details cannot be attached to a %(module)s job.": (
+        "প্লাম্বিংয়ের বিবরণ %(module)s কাজে সংযুক্ত করা যাবে না।"
+    ),
+    "plumbing job info": "প্লাম্বিং কাজের তথ্য",
+    "Issue type": "সমস্যার ধরন",
+    "issue type": "সমস্যার ধরন",
+    "Pipe material": "পাইপের উপাদান",
+    "pipe material": "পাইপের উপাদান",
+    "Leak location": "লিকের স্থান",
+    "leak location": "লিকের স্থান",
+    "Water pressure": "পানির প্রেসার",
+    "water pressure": "পানির প্রেসার",
+    "Pressure test result": "প্রেসার টেস্টের ফলাফল",
+    "pressure test result": "প্রেসার টেস্টের ফলাফল",
+    "e.g. leak, blockage, installation": "যেমন: লিক, ব্লকেজ, ইনস্টলেশন",
+    "e.g. PVC, PPR, GI": "যেমন: PVC, PPR, GI",
+    "Water supply isolated": "পানির সরবরাহ বন্ধ করা হয়েছে",
+    "Leak or blockage located": "লিক বা ব্লকেজ চিহ্নিত করা হয়েছে",
+    "Pipe material verified": "পাইপের উপাদান যাচাই করা হয়েছে",
+    "Repair completed": "মেরামত সম্পন্ন",
+    "Pressure and leak test done": "প্রেসার ও লিক টেস্ট সম্পন্ন",
+    "Water flow test done": "পানির প্রবাহ টেস্ট সম্পন্ন",
     # Previously untranslated leftovers.
     "Catalog item status changed.": "ক্যাটালগ আইটেমের অবস্থা পরিবর্তন হয়েছে।",
     "default labor charge": "ডিফল্ট শ্রম চার্জ",

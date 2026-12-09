@@ -591,6 +591,9 @@ msgstr "অভ্যন্তরীণ নোট"
 msgid "Invoicing, payments and profit arrive in the finance milestone. These values are provisional."
 msgstr "চালান, পেমেন্ট ও লাভ অর্থ মাইলফলকে আসবে। এই মানগুলো সাময়িক।"
 
+msgid "Issue type"
+msgstr "সমস্যার ধরন"
+
 msgid "Job"
 msgstr "কাজ"
 
@@ -627,6 +630,12 @@ msgstr "ল্যান্ডমার্ক"
 msgid "Last login"
 msgstr "সর্বশেষ লগইন"
 
+msgid "Leak location"
+msgstr "লিকের স্থান"
+
+msgid "Leak or blockage located"
+msgstr "লিক বা ব্লকেজ চিহ্নিত করা হয়েছে"
+
 msgid "Leak test completed"
 msgstr "লিক টেস্ট সম্পন্ন"
 
@@ -635,6 +644,9 @@ msgstr "চার্জিংয়ের আগে ও পরে লিক ট�
 
 msgid "Leak test result"
 msgstr "লিক টেস্টের ফলাফল"
+
+msgid "Leak, pipe and pressure checks for this plumbing job."
+msgstr "এই প্লাম্বিং কাজের লিক, পাইপ ও প্রেসার যাচাই।"
 
 msgid "Leave blank to use the customer's primary address."
 msgstr "খালি রাখলে গ্রাহকের প্রধান ঠিকানা ব্যবহৃত হবে।"
@@ -879,6 +891,24 @@ msgstr "মোবাইল"
 msgid "Phone number"
 msgstr "মোবাইল নম্বর"
 
+msgid "Pipe material"
+msgstr "পাইপের উপাদান"
+
+msgid "Pipe material verified"
+msgstr "পাইপের উপাদান যাচাই করা হয়েছে"
+
+msgid "Plumbing"
+msgstr "প্লাম্বিং"
+
+msgid "Plumbing details"
+msgstr "প্লাম্বিংয়ের বিবরণ"
+
+msgid "Plumbing details cannot be attached to a %(module)s job."
+msgstr "প্লাম্বিংয়ের বিবরণ %(module)s কাজে সংযুক্ত করা যাবে না।"
+
+msgid "Plumbing module"
+msgstr "প্লাম্বিং মডিউল"
+
 msgid "Possible duplicate customers"
 msgstr "সম্ভাব্য একই গ্রাহক"
 
@@ -891,6 +921,9 @@ msgstr "পাওয়ার সাপ্লাই ও ইলেকট্রি
 msgid "Preferences"
 msgstr "পছন্দসমূহ"
 
+msgid "Pressure and leak test done"
+msgstr "প্রেসার ও লিক টেস্ট সম্পন্ন"
+
 msgid "Pressure reading recorded"
 msgstr "প্রেসার রিডিং লিপিবদ্ধ"
 
@@ -899,6 +932,9 @@ msgstr "প্রেসার রিডিং"
 
 msgid "Pressure test completed"
 msgstr "প্রেসার টেস্ট সম্পন্ন"
+
+msgid "Pressure test result"
+msgstr "প্রেসার টেস্টের ফলাফল"
 
 msgid "Previous"
 msgstr "আগের"
@@ -959,6 +995,9 @@ msgstr "রেফ্রিজারেটর মডিউল"
 
 msgid "Related settings"
 msgstr "সংশ্লিষ্ট সেটিংস"
+
+msgid "Repair completed"
+msgstr "মেরামত সম্পন্ন"
 
 msgid "Requested"
 msgstr "অনুরোধ"
@@ -1031,6 +1070,9 @@ msgstr "বিদ্যুতের বিবরণ সংরক্ষণ কর
 
 msgid "Save job"
 msgstr "কাজ সংরক্ষণ"
+
+msgid "Save plumbing details"
+msgstr "প্লাম্বিংয়ের বিবরণ সংরক্ষণ করুন"
 
 msgid "Save refrigeration details"
 msgstr "রেফ্রিজারেশনের বিবরণ সংরক্ষণ করুন"
@@ -1293,6 +1335,15 @@ msgstr "যে কাজের ওয়ারেন্টি"
 msgid "Warranty visit"
 msgstr "ওয়ারেন্টি ভিজিট"
 
+msgid "Water flow test done"
+msgstr "পানির প্রবাহ টেস্ট সম্পন্ন"
+
+msgid "Water pressure"
+msgstr "পানির প্রেসার"
+
+msgid "Water supply isolated"
+msgstr "পানির সরবরাহ বন্ধ করা হয়েছে"
+
 msgid "Welcome back."
 msgstr "আবার স্বাগতম।"
 
@@ -1506,6 +1557,9 @@ msgstr "সম্পন্ন"
 msgid "done at"
 msgstr "সম্পন্নের সময়"
 
+msgid "e.g. PVC, PPR, GI"
+msgstr "যেমন: PVC, PPR, GI"
+
 msgid "e.g. R134a, R600a"
 msgstr "যেমন: R134a, R600a"
 
@@ -1520,6 +1574,9 @@ msgstr "যেমন: ফ্রিজ, ফ্রিজার"
 
 msgid "e.g. install, service, repair, diagnose"
 msgstr "যেমন: ইনস্টল, সার্ভিস, মেরামত, ডায়াগনোজ"
+
+msgid "e.g. leak, blockage, installation"
+msgstr "যেমন: লিক, ব্লকেজ, ইনস্টলেশন"
 
 msgid "e.g. split, window, cassette"
 msgstr "যেমন: স্প্লিট, উইন্ডো, ক্যাসেট"
@@ -1599,6 +1656,9 @@ msgstr "চালান পরিশোধের দিন"
 msgid "invoice footer"
 msgstr "চালানের ফুটার"
 
+msgid "issue type"
+msgstr "সমস্যার ধরন"
+
 msgid "job"
 msgstr "কাজ"
 
@@ -1644,6 +1704,9 @@ msgstr "সর্বশেষ নম্বর"
 msgid "last reschedule reason"
 msgstr "সর্বশেষ সময় পরিবর্তনের কারণ"
 
+msgid "leak location"
+msgstr "লিকের স্থান"
+
 msgid "leak test result"
 msgstr "লিক টেস্টের ফলাফল"
 
@@ -1686,8 +1749,17 @@ msgstr "সময়কালের বছর"
 msgid "phone"
 msgstr "মোবাইল"
 
+msgid "pipe material"
+msgstr "পাইপের উপাদান"
+
+msgid "plumbing job info"
+msgstr "প্লাম্বিং কাজের তথ্য"
+
 msgid "pressure readings"
 msgstr "প্রেসার রিডিং"
+
+msgid "pressure test result"
+msgstr "প্রেসার টেস্টের ফলাফল"
 
 msgid "primary address"
 msgstr "প্রধান ঠিকানা"
@@ -1808,6 +1880,9 @@ msgstr "যে কাজের ওয়ারেন্টি"
 
 msgid "warranty visit"
 msgstr "ওয়ারেন্টি ভিজিট"
+
+msgid "water pressure"
+msgstr "পানির প্রেসার"
 
 msgid "wiring type"
 msgstr "ওয়্যারিংয়ের ধরন"

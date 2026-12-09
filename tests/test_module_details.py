@@ -9,6 +9,7 @@ from apps.core.models import AuditLog
 from apps.jobs.models import Job
 from apps.services.ac.models import ACJobInfo
 from apps.services.electrical.models import ElectricalJobInfo
+from apps.services.plumbing.models import PlumbingJobInfo
 from apps.services.refrigerator.models import RefrigerationJobInfo
 
 DETAILS_URL = "jobs:module_details"
@@ -52,6 +53,19 @@ def _fridge_payload(**overrides):
         "leak_test_result": "No leak found",
         "compressor_check": "Running, starting relay OK",
         "notes": "Cooling restored.",
+    }
+    data.update(overrides)
+    return data
+
+
+def _plumbing_payload(**overrides):
+    data = {
+        "issue_type": "leak",
+        "pipe_material": "PPR",
+        "leak_location": "Under the kitchen sink",
+        "water_pressure": "25 psi",
+        "pressure_test_result": "Held pressure for 30 minutes",
+        "notes": "Joint resealed.",
     }
     data.update(overrides)
     return data
@@ -105,17 +119,15 @@ def test_invalid_extension_rerenders_detail_with_errors(owner_client, job_creato
 
 
 @pytest.mark.django_db
-def test_other_module_has_no_details_form(owner_client, job_creator):
-    plumbing_module = ServiceModule.objects.get(code="plumbing")
-    job = job_creator(service_module=plumbing_module, scheduled_start=None)
+def test_module_without_registration_has_no_details_form(owner_client, job_creator):
+    unknown_module = ServiceModule.objects.create(code="cctv", name="CCTV")
+    job = job_creator(service_module=unknown_module, scheduled_start=None)
 
     response = owner_client.get(reverse("jobs:detail", args=[job.pk]))
     assert response.status_code == 200
-    assert b"Electrical details" not in response.content
 
     response = owner_client.post(reverse(DETAILS_URL, args=[job.pk]), _payload())
     assert response.status_code == 404
-    assert not ElectricalJobInfo.objects.filter(job=job).exists()
 
 
 @pytest.mark.django_db
@@ -291,3 +303,56 @@ def test_refrigeration_checklist_seeded_on_job_creation(job_creator):
     assert len(labels) == 7
     assert "Cooling complaint and model confirmed" in labels
     assert "Gas type recorded" in labels
+
+
+@pytest.mark.django_db
+def test_plumbing_section_renders_on_detail(owner_client, job_creator):
+    module = ServiceModule.objects.get(code="plumbing")
+    job = job_creator(service_module=module, scheduled_start=None)
+    response = owner_client.get(reverse("jobs:detail", args=[job.pk]))
+    assert response.status_code == 200
+    assert b"Plumbing details" in response.content
+    assert b'name="pipe_material"' in response.content
+    assert b'name="pressure_test_result"' in response.content
+    assert b"Electrical details" not in response.content
+
+
+@pytest.mark.django_db
+def test_plumbing_extension_creates_and_updates(owner_client, job_creator):
+    module = ServiceModule.objects.get(code="plumbing")
+    job = job_creator(service_module=module, scheduled_start=None)
+
+    response = owner_client.post(reverse(DETAILS_URL, args=[job.pk]), _plumbing_payload())
+    assert response.status_code == 302
+    info = PlumbingJobInfo.objects.get(job=job)
+    assert info.issue_type == "leak"
+    assert info.pipe_material == "PPR"
+    assert AuditLog.objects.filter(entity_type="services_plumbing.PlumbingJobInfo").count() == 1
+
+    response = owner_client.post(
+        reverse(DETAILS_URL, args=[job.pk]),
+        _plumbing_payload(issue_type="blockage", water_pressure="30 psi"),
+    )
+    assert response.status_code == 302
+    assert PlumbingJobInfo.objects.filter(job=job).count() == 1
+    info.refresh_from_db()
+    assert info.issue_type == "blockage"
+    assert info.water_pressure == "30 psi"
+
+
+@pytest.mark.django_db
+def test_plumbing_extension_model_rejects_wrong_module(job_creator):
+    job = job_creator(scheduled_start=None)
+    info = PlumbingJobInfo(job=job)
+    with pytest.raises(ValidationError):
+        info.full_clean()
+
+
+@pytest.mark.django_db
+def test_plumbing_checklist_seeded_on_job_creation(job_creator):
+    module = ServiceModule.objects.get(code="plumbing")
+    job = job_creator(service_module=module, scheduled_start=None)
+    labels = list(job.tasks.values_list("label", flat=True))
+    assert len(labels) == 7
+    assert "Water supply isolated" in labels
+    assert "Water flow test done" in labels

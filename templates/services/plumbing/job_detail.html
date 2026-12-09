@@ -1,0 +1,12 @@
+{% load i18n %}
+<h2>{% translate "Plumbing details" %}</h2>
+<p class="tf-muted">
+  {% translate "Leak, pipe and pressure checks for this plumbing job." %}
+</p>
+<form method="post" action="{% url 'jobs:module_details' job.pk %}" class="tf-form">
+  {% csrf_token %}
+  {% include "components/form.html" with form=form %}
+  <button type="submit" class="tf-button tf-button-sm">
+    {% translate "Save plumbing details" %}
+  </button>
+</form>

@@ -4,7 +4,8 @@ Service-business management and operational control system for a small technical
 service business (electrical, refrigerator, AC, plumbing).
 
 **Current status: Milestone 2 — roadmap Phase 1 + Phase 2 implemented,
-awaiting owner review; Phase 3 has all four module detail forms implemented.** Working today: phone/password login with throttling,
+awaiting owner review; Phase 3 (all four module detail forms + example
+catalog items) is implemented and awaiting review.** Working today: phone/password login with throttling,
 employees and roles, business settings, module toggles, customers and addresses
 with duplicate warnings, the Bengali-ready mobile UI shell (light/dark), audit
 log, PWA manifest/service worker, health endpoint, and backup/restore scripts.
@@ -76,16 +77,17 @@ Requirements: Python 3.13+, PostgreSQL 16+, Node.js 20+.
 - Air conditioning module details (unit, tonnage, gas, pressures) on the job page
 - Refrigerator module details (brand, gas, leak and compressor checks) on the job page
 - Plumbing module details (pipe material, leak location, pressure test) on the job page
+- Example catalog items for all four trades (owner edits names, prices, warranty)
 - Today dashboard, customer job history, filtered/paginated job lists
 - Bengali/English interface via gettext, light/dark/system theme, installable PWA
 - Append-only audit log, health endpoint, backup/restore scripts
 
 ## Planned next (not started)
 
-- Example catalog seed items and the Phase 3 final sweep
-- Quotations, invoices, partial payments, expenses, receivables, profit (Phase 4A)
-- Equipment/tools register, follow-ups, complaints, feedback (Phase 4B)
-- Reports, CSV export, PWA polish, hardening (Phase 5)
+- Phase 4A: quotations, invoices, partial payments, expenses, receivables,
+  profit (requires explicit owner approval)
+- Phase 4B: equipment/tools register, follow-ups, complaints, feedback
+- Phase 5: reports, CSV export, PWA polish, hardening
 
 ## Documentation
 

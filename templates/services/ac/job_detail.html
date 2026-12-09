@@ -1,0 +1,12 @@
+{% load i18n %}
+<h2>{% translate "Air conditioning details" %}</h2>
+<p class="tf-muted">
+  {% translate "Technical readings and service checks for this air conditioning job." %}
+</p>
+<form method="post" action="{% url 'jobs:module_details' job.pk %}" class="tf-form">
+  {% csrf_token %}
+  {% include "components/form.html" with form=form %}
+  <button type="submit" class="tf-button tf-button-sm">
+    {% translate "Save air conditioning details" %}
+  </button>
+</form>

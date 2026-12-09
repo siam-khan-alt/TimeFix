@@ -74,6 +74,7 @@ INSTALLED_APPS = [
     "apps.catalog",
     "apps.jobs",
     "apps.services.electrical",
+    "apps.services.ac",
 ]
 
 MIDDLEWARE = [

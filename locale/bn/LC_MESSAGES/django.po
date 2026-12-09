@@ -33,6 +33,9 @@ msgstr "একই ধরনের গ্রাহক থাকতে পার�
 msgid "A warranty visit must reference the earlier job."
 msgstr "ওয়ারেন্টি ভিজিটে আগের কাজ উল্লেখ করতে হবে।"
 
+msgid "AC job info"
+msgstr "এসি কাজের তথ্য"
+
 msgid "Access denied"
 msgstr "প্রবেশাধিকার নেই"
 
@@ -89,6 +92,18 @@ msgstr "ঠিকানা হালনাগাদ হয়েছে।"
 
 msgid "Addresses"
 msgstr "ঠিকানাগুলো"
+
+msgid "Air Conditioning"
+msgstr "এয়ার কন্ডিশনিং"
+
+msgid "Air conditioning details"
+msgstr "এয়ার কন্ডিশনিংয়ের বিবরণ"
+
+msgid "Air conditioning details cannot be attached to a %(module)s job."
+msgstr "এয়ার কন্ডিশনিংয়ের বিবরণ %(module)s কাজে সংযুক্ত করা যাবে না।"
+
+msgid "Air conditioning module"
+msgstr "এয়ার কন্ডিশনিং মডিউল"
 
 msgid "All"
 msgstr "সব"
@@ -155,6 +170,9 @@ msgstr "ভুল অনুরোধ"
 
 msgid "Bengali"
 msgstr "বাংলা"
+
+msgid "Bracket, level and vacuum steps recorded"
+msgstr "ব্র্যাকেট, লেভেল ও ভ্যাকুয়াম ধাপ লিপিবদ্ধ"
 
 msgid "Breaker rating appropriate"
 msgstr "ব্রেকারের রেটিং যথাযথ"
@@ -237,6 +255,9 @@ msgstr "চেকলিস্ট"
 msgid "Circuit points"
 msgstr "সার্কিট পয়েন্ট"
 
+msgid "Cleaning done"
+msgstr "পরিষ্কার সম্পন্ন"
+
 msgid "Clear"
 msgstr "মুছুন"
 
@@ -275,6 +296,9 @@ msgstr "যোগাযোগ"
 
 msgid "Contract"
 msgstr "চুক্তিভিত্তিক"
+
+msgid "Cooling test completed"
+msgstr "কুলিং টেস্ট সম্পন্ন"
 
 msgid "Core"
 msgstr "মূল"
@@ -393,6 +417,9 @@ msgstr "ছাড়"
 msgid "Done"
 msgstr "সম্পন্ন"
 
+msgid "Drain line checked"
+msgstr "ড্রেন লাইন যাচাই করা হয়েছে"
+
 msgid "Duration"
 msgstr "সময়কাল"
 
@@ -422,6 +449,9 @@ msgstr "তথ্য সম্পাদনা"
 
 msgid "Electrical"
 msgstr "বিদ্যুৎ"
+
+msgid "Electrical check"
+msgstr "ইলেকট্রিক্যাল যাচাই"
 
 msgid "Electrical details"
 msgstr "বিদ্যুতের বিবরণ"
@@ -480,6 +510,9 @@ msgstr "ডেমো তথ্য বসান"
 msgid "Filter"
 msgstr "ফিল্টার"
 
+msgid "Filter and coil cleaning done"
+msgstr "ফিল্টার ও কয়েল পরিষ্কার সম্পন্ন"
+
 msgid "Foundation"
 msgstr "ভিত্তি"
 
@@ -488,6 +521,9 @@ msgstr "থেকে"
 
 msgid "Full time"
 msgstr "পূর্ণকালীন"
+
+msgid "Gas type"
+msgstr "গ্যাসের ধরন"
 
 msgid "Go to today"
 msgstr "আজকের পাতায় যান"
@@ -563,6 +599,9 @@ msgstr "ল্যান্ডমার্ক"
 
 msgid "Last login"
 msgstr "সর্বশেষ লগইন"
+
+msgid "Leak test completed"
+msgstr "লিক টেস্ট সম্পন্ন"
 
 msgid "Leave blank to use the customer's primary address."
 msgstr "খালি রাখলে গ্রাহকের প্রধান ঠিকানা ব্যবহৃত হবে।"
@@ -810,8 +849,17 @@ msgstr "সম্ভাব্য একই গ্রাহক"
 msgid "Power isolated before work"
 msgstr "কাজের আগে বিদ্যুৎ বিচ্ছিন্ন করা হয়েছে"
 
+msgid "Power supply and electrical check done"
+msgstr "পাওয়ার সাপ্লাই ও ইলেকট্রিক্যাল যাচাই সম্পন্ন"
+
 msgid "Preferences"
 msgstr "পছন্দসমূহ"
+
+msgid "Pressure reading recorded"
+msgstr "প্রেসার রিডিং লিপিবদ্ধ"
+
+msgid "Pressure readings"
+msgstr "প্রেসার রিডিং"
 
 msgid "Previous"
 msgstr "আগের"
@@ -915,6 +963,9 @@ msgstr "সংরক্ষণ"
 msgid "Save address"
 msgstr "ঠিকানা সংরক্ষণ"
 
+msgid "Save air conditioning details"
+msgstr "এয়ার কন্ডিশনিংয়ের বিবরণ সংরক্ষণ করুন"
+
 msgid "Save catalog item"
 msgstr "ক্যাটালগ আইটেম সংরক্ষণ"
 
@@ -959,6 +1010,9 @@ msgstr "সেবার ঠিকানা"
 
 msgid "Service catalog"
 msgstr "সেবা ক্যাটালগ"
+
+msgid "Service kind"
+msgstr "সেবার ধরন"
 
 msgid "Service module"
 msgstr "সেবা মডিউল"
@@ -1013,6 +1067,9 @@ msgstr "সিস্টেম"
 
 msgid "Technical readings and safety checks for this electrical job."
 msgstr "এই বিদ্যুৎ কাজের টেকনিক্যাল রিডিং ও নিরাপত্তা যাচাই।"
+
+msgid "Technical readings and service checks for this air conditioning job."
+msgstr "এই এয়ার কন্ডিশনিং কাজের টেকনিক্যাল রিডিং ও সেবা যাচাই।"
 
 msgid "Technician"
 msgstr "টেকনিশিয়ান"
@@ -1128,8 +1185,17 @@ msgstr "আজ"
 msgid "Today's schedule"
 msgstr "আজকের সময়সূচি"
 
+msgid "Tonnage"
+msgstr "টনেজ"
+
 msgid "Too many failed attempts. Wait a few minutes and try again, or contact the owner."
 msgstr "অনেকবার ভুল হয়েছে। কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন, অথবা মালিকের সাথে যোগাযোগ করুন।"
+
+msgid "Unit type"
+msgstr "ইউনিটের ধরন"
+
+msgid "Unit type and tonnage confirmed"
+msgstr "ইউনিটের ধরন ও টনেজ নিশ্চিত করা হয়েছে"
 
 msgid "Unscheduled"
 msgstr "অনির্ধারিত"
@@ -1284,6 +1350,9 @@ msgstr "সার্কিট পয়েন্ট"
 msgid "city"
 msgstr "শহর"
 
+msgid "cleaning done"
+msgstr "পরিষ্কার সম্পন্ন"
+
 msgid "code"
 msgstr "কোড"
 
@@ -1377,8 +1446,20 @@ msgstr "সম্পন্ন"
 msgid "done at"
 msgstr "সম্পন্নের সময়"
 
+msgid "e.g. R32, R410A, R22"
+msgstr "যেমন: R32, R410A, R22"
+
 msgid "e.g. concealed, surface"
 msgstr "যেমন: কনসিলড, সারফেস"
+
+msgid "e.g. install, service, repair, diagnose"
+msgstr "যেমন: ইনস্টল, সার্ভিস, মেরামত, ডায়াগনোজ"
+
+msgid "e.g. split, window, cassette"
+msgstr "যেমন: স্প্লিট, উইন্ডো, ক্যাসেট"
+
+msgid "electrical check"
+msgstr "ইলেকট্রিক্যাল যাচাই"
 
 msgid "electrical job info"
 msgstr "বিদ্যুৎ কাজের তথ্য"
@@ -1433,6 +1514,9 @@ msgstr "পূর্বের অবস্থা"
 
 msgid "full name"
 msgstr "পুরো নাম"
+
+msgid "gas type"
+msgstr "গ্যাসের ধরন"
 
 msgid "iPhone or iPad: open in Safari, tap Share, then Add to Home Screen."
 msgstr "আইফোন বা আইপ্যাড: Safari-তে খুলে Share চেপে Add to Home Screen নির্বাচন করুন।"
@@ -1530,6 +1614,9 @@ msgstr "সময়কালের বছর"
 msgid "phone"
 msgstr "মোবাইল"
 
+msgid "pressure readings"
+msgstr "প্রেসার রিডিং"
+
 msgid "primary address"
 msgstr "প্রধান ঠিকানা"
 
@@ -1581,6 +1668,9 @@ msgstr "পরিধি"
 msgid "service address"
 msgstr "সেবার ঠিকানা"
 
+msgid "service kind"
+msgstr "সেবার ধরন"
+
 msgid "service module"
 msgstr "সেবা মডিউল"
 
@@ -1611,8 +1701,14 @@ msgstr "সময় অঞ্চল"
 msgid "to status"
 msgstr "পরবর্তী অবস্থা"
 
+msgid "tonnage"
+msgstr "টনেজ"
+
 msgid "unit"
 msgstr "একক"
+
+msgid "unit type"
+msgstr "ইউনিটের ধরন"
 
 msgid "user"
 msgstr "ব্যবহারকারী"

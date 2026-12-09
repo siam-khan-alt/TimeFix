@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Audit log" %} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{% translate "Audit log" %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{% translate "Audit log" %}</h1>
+      <p class="tf-muted">{% translate "Append-only records of sensitive changes." %}</p>
+    </div>
+  </div>
+
+  <form method="get" class="tf-filter-bar">
+    <label for="action">{% translate "Action" %}</label>
+    <select id="action" name="action">
+      <option value="">{% translate "All actions" %}</option>
+      {% for value, label in actions %}
+      <option value="{{ value }}"{% if value == selected_action %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="tf-button tf-button-secondary tf-button-sm">{% translate "Filter" %}</button>
+  </form>
+
+  <div class="tf-table-wrap">
+    <table class="tf-table">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Time" %}</th>
+          <th scope="col">{% translate "Actor" %}</th>
+          <th scope="col">{% translate "Action" %}</th>
+          <th scope="col">{% translate "Entity" %}</th>
+          <th scope="col">{% translate "Reason" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in page_obj %}
+        <tr>
+          <td>{{ log.created_at|date:"d M Y H:i" }}</td>
+          <td>{{ log.actor.full_name|default:"—" }}</td>
+          <td>{{ log.get_action_display }}</td>
+          <td>{{ log.entity_type }}#{{ log.entity_id }}</td>
+          <td>{{ log.reason|default:"—" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="tf-empty-cell">{% translate "No audit entries yet." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "components/pagination.html" with page_obj=page_obj %}
+</div>
+{% endblock %}

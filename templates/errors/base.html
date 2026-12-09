@@ -1,0 +1,17 @@
+{% load i18n static %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{% block title %}{% translate "TimeFix" %}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="min-h-screen bg-background text-content">
+  <main class="tf-auth-shell">
+    <div class="tf-auth-card">
+      {% block error_content %}{% endblock %}
+    </div>
+  </main>
+</body>
+</html>

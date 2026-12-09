@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SECRET_KEY: ci-only-secret-key-that-is-long-enough-for-deploy-checks-0123456789
+  ENVIRONMENT: "development"
+  DEBUG: "False"
+  ALLOWED_HOSTS: "localhost,127.0.0.1,testserver"
+  DATABASE_URL: "postgres://timefix:timefix@127.0.0.1:5432/timefix"
+  LANGUAGE_CODE: "en"
+  TIME_ZONE: "Asia/Dhaka"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: timefix
+          POSTGRES_PASSWORD: timefix
+          POSTGRES_DB: timefix
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U timefix -d timefix"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Build static assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Django system checks
+        run: |
+          python manage.py check
+          ENVIRONMENT=production \
+            DEBUG=False \
+            SECURE_SSL_REDIRECT=True \
+            SECURE_HSTS_SECONDS=31536000 \
+            python manage.py check --deploy
+
+      - name: Check for missing migrations
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Test
+        run: pytest -q

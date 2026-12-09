@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Jobs" %} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{% translate "Jobs" %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{% translate "Jobs" %}</h1>
+      <p class="tf-muted">{% blocktranslate count counter=total %}{{ counter }} job{% plural %}{{ counter }} jobs{% endblocktranslate %}</p>
+    </div>
+    {% if is_owner %}
+    <a class="tf-button" href="{% url 'jobs:create' %}">{% translate "New job" %}</a>
+    {% endif %}
+  </div>
+
+  <form method="get" class="tf-filter-bar tf-filter-bar-wrap">
+    <div class="tf-search-field">
+      <label for="{{ form.q.id_for_label }}">{{ form.q.label }}</label>
+      {{ form.q }}
+    </div>
+    <div>
+      <label for="{{ form.date.id_for_label }}">{{ form.date.label }}</label>
+      {{ form.date }}
+    </div>
+    <div>
+      <label for="{{ form.status.id_for_label }}">{{ form.status.label }}</label>
+      {{ form.status }}
+    </div>
+    <div>
+      <label for="{{ form.module.id_for_label }}">{{ form.module.label }}</label>
+      {{ form.module }}
+    </div>
+    {% if is_owner %}
+    <div>
+      <label for="{{ form.technician.id_for_label }}">{{ form.technician.label }}</label>
+      {{ form.technician }}
+    </div>
+    {% endif %}
+    <details class="tf-filter-more">
+      <summary>{% translate "Custom range" %}</summary>
+      <div class="tf-filter-range">
+        <div>
+          <label for="{{ form.date_from.id_for_label }}">{{ form.date_from.label }}</label>
+          {{ form.date_from }}
+        </div>
+        <div>
+          <label for="{{ form.date_to.id_for_label }}">{{ form.date_to.label }}</label>
+          {{ form.date_to }}
+        </div>
+      </div>
+    </details>
+    <button type="submit" class="tf-button tf-button-secondary tf-button-sm">{% translate "Apply" %}</button>
+    <a class="tf-button tf-button-ghost tf-button-sm" href="{% url 'jobs:list' %}">{% translate "Clear" %}</a>
+  </form>
+
+  <div class="tf-table-wrap tf-desktop-only">
+    <table class="tf-table">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Job" %}</th>
+          <th scope="col">{% translate "Schedule" %}</th>
+          <th scope="col">{% translate "Customer" %}</th>
+          <th scope="col">{% translate "Module" %}</th>
+          <th scope="col">{% translate "Technician" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for job in page_obj %}
+        <tr>
+          <td><a href="{% url 'jobs:detail' job.pk %}">{{ job.job_number }}</a></td>
+          <td>{% if job.scheduled_start %}{{ job.scheduled_start|date:"d M Y H:i" }}{% else %}—{% endif %}</td>
+          <td>{{ job.customer.name }}<br><span class="tf-muted">{{ job.customer.phone }}</span></td>
+          <td>{{ job.service_module.name }}</td>
+          <td>{{ job.assigned_technician.full_name|default:"—" }}</td>
+          <td>{% include "components/status_badge.html" with status=job.status label=job.get_status_display %}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="tf-empty-cell">{% translate "No jobs match these filters." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tf-mobile-only tf-job-cards">
+    {% for job in page_obj %}
+    <a class="tf-card tf-job-card" href="{% url 'jobs:detail' job.pk %}">
+      <div class="tf-card-head">
+        <strong>{{ job.job_number }}</strong>
+        {% include "components/status_badge.html" with status=job.status label=job.get_status_display %}
+      </div>
+      <p class="tf-job-card-time">{% if job.scheduled_start %}{{ job.scheduled_start|date:"d M Y H:i" }}{% else %}{% translate "Unscheduled" %}{% endif %}</p>
+      <p>{{ job.customer.name }} · {{ job.customer.phone }}</p>
+      <p class="tf-muted">{{ job.service_module.name }}{% if job.assigned_technician %} · {{ job.assigned_technician.full_name }}{% endif %}</p>
+    </a>
+    {% empty %}
+    <p class="tf-muted">{% translate "No jobs match these filters." %}</p>
+    {% endfor %}
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj querystring=querystring %}
+</div>
+{% endblock %}

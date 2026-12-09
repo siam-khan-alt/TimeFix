@@ -1,8 +1,9 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
 from django.utils.translation import gettext_lazy as _
 
-from apps.core import views
+from apps.core import pwa
+from apps.jobs import views as job_views
 
 admin.site.site_header = _("TimeFix administration")
 admin.site.site_title = _("TimeFix admin")
@@ -10,8 +11,13 @@ admin.site.index_title = _("Operations")
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("healthz", views.healthz, name="healthz"),
-    path("", views.home, name="home"),
+    path("", job_views.dashboard, name="dashboard"),
+    path("", include("apps.core.urls")),
+    path("customers/", include("apps.customers.urls")),
+    path("jobs/", include("apps.jobs.urls")),
+    path("settings/services/", include("apps.catalog.urls")),
+    path("manifest.webmanifest", pwa.manifest, name="manifest"),
+    path("sw.js", pwa.service_worker, name="service_worker"),
 ]
 
 handler400 = "apps.core.views.bad_request"

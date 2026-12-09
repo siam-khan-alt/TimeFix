@@ -1,0 +1,7 @@
+{% if messages %}
+<div class="tf-messages" aria-live="polite">
+  {% for message in messages %}
+  <div class="tf-message tf-message--{{ message.tags|default:'info' }}" role="status">{{ message }}</div>
+  {% endfor %}
+</div>
+{% endif %}

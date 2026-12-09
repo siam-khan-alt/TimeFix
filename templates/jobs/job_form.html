@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ title }} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="tf-page tf-page-form">
+  <div class="tf-page-head">
+    <div>
+      <h1>{{ title }}</h1>
+      <p class="tf-muted">{% translate "Search for an existing customer first. The server validates capacity, overlap and working hours." %}</p>
+    </div>
+  </div>
+
+  <form method="post" class="tf-form" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+    <div class="tf-alert tf-alert--danger" role="alert">
+      {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+    </div>
+    {% endif %}
+
+    <section class="tf-card">
+      <h2>{% translate "Customer" %}</h2>
+      <div class="tf-grid-2">
+        <div class="tf-field">{% include "components/field.html" with field=form.customer %}</div>
+        <div class="tf-field">{% include "components/field.html" with field=form.service_address %}</div>
+      </div>
+    </section>
+
+    <section class="tf-card">
+      <h2>{% translate "Service" %}</h2>
+      <div class="tf-grid-2">
+        <div class="tf-field">{% include "components/field.html" with field=form.service_module %}</div>
+        <div class="tf-field">{% include "components/field.html" with field=form.catalog_item %}</div>
+      </div>
+      <div class="tf-field">{% include "components/field.html" with field=form.problem_description %}</div>
+      <div class="tf-grid-2">
+        <div class="tf-field">{% include "components/field.html" with field=form.source %}</div>
+        <div class="tf-field">{% include "components/field.html" with field=form.priority %}</div>
+      </div>
+    </section>
+
+    <section class="tf-card">
+      <h2>{% translate "Schedule" %}</h2>
+      <div class="tf-grid-2">
+        <div class="tf-field">{% include "components/field.html" with field=form.scheduled_start %}</div>
+        <div class="tf-field">{% include "components/field.html" with field=form.estimated_duration_minutes %}</div>
+        <div class="tf-field">{% include "components/field.html" with field=form.assigned_technician %}</div>
+        <div class="tf-field">{% include "components/field.html" with field=form.status %}</div>
+      </div>
+    </section>
+
+    <section class="tf-card">
+      <h2>{% translate "Charges" %}</h2>
+      <p class="tf-muted">{% translate "Provisional inputs. The invoice is the financial source of truth in a later milestone." %}</p>
+      <div class="tf-grid-3">
+        <div class="tf-field">{% include "components/field.html" with field=form.labor_charge %}</div>
+        <div class="tf-field">{% include "components/field.html" with field=form.other_charge %}</div>
+        <div class="tf-field">{% include "components/field.html" with field=form.discount_amount %}</div>
+      </div>
+    </section>
+
+    <section class="tf-card">
+      <h2>{% translate "Warranty" %}</h2>
+      <div class="tf-field">{% include "components/field.html" with field=form.is_warranty %}</div>
+      <div class="tf-field">{% include "components/field.html" with field=form.warranty_of_job %}</div>
+      <div class="tf-field">{% include "components/field.html" with field=form.warranty_note %}</div>
+    </section>
+
+    <section class="tf-card">
+      <h2>{% translate "Notes" %}</h2>
+      <div class="tf-field">{% include "components/field.html" with field=form.internal_notes %}</div>
+      <div class="tf-field">{% include "components/field.html" with field=form.customer_visible_notes %}</div>
+    </section>
+
+    <section class="tf-card tf-danger-zone">
+      <h2>{% translate "Owner override" %}</h2>
+      <p class="tf-muted">{% translate "Overrides are audited. Technician overlap can never be overridden." %}</p>
+      <div class="tf-field">{% include "components/field.html" with field=form.allow_override %}</div>
+      <div class="tf-field">{% include "components/field.html" with field=form.override_reason %}</div>
+      <div class="tf-field">{% include "components/field.html" with field=form.backdate_reason %}</div>
+    </section>
+
+    <div class="tf-sticky-actions">
+      <button type="submit" class="tf-button">{% translate "Save job" %}</button>
+      <a class="tf-button tf-button-secondary" href="{% url 'jobs:list' %}">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

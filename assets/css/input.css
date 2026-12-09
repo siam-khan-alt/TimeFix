@@ -3,6 +3,22 @@
 @source "../../templates";
 @source "../../apps";
 
+@font-face {
+  font-family: "Noto Sans Bengali";
+  src: url("/static/fonts/NotoSansBengali-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Bengali";
+  src: url("/static/fonts/NotoSansBengali-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --tf-color-primary: #0f766e;
@@ -87,15 +103,74 @@
   html {
     font-family: "Noto Sans Bengali", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
     line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     @apply bg-background text-content antialiased;
   }
 
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-tight;
+  }
+
+  h1 {
+    @apply text-2xl sm:text-3xl;
+  }
+
+  h2 {
+    @apply text-lg;
+  }
+
+  h3 {
+    @apply text-base;
+  }
+
+  a {
+    @apply text-primary underline-offset-2 hover:underline;
+  }
+
   :focus-visible {
     outline: 2px solid var(--tf-color-focus);
     outline-offset: 2px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  input,
+  select,
+  textarea {
+    @apply rounded-md border border-border-strong bg-surface px-3 py-2 text-content;
+    min-height: 2.75rem;
+  }
+
+  textarea {
+    @apply w-full;
+  }
+
+  input[type="checkbox"] {
+    @apply h-5 w-5 rounded border-border-strong text-primary;
+    min-height: 0;
+  }
+
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    @apply cursor-not-allowed bg-disabled-bg text-disabled;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
@@ -105,19 +180,67 @@
   }
 
   .tf-card {
-    @apply rounded-md border border-border bg-surface p-6;
+    @apply rounded-md border border-border bg-surface p-5 sm:p-6;
+  }
+
+  .tf-card-head {
+    @apply mb-3 flex flex-wrap items-center justify-between gap-2;
+  }
+
+  .tf-card-grid {
+    @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3;
+  }
+
+  .tf-card-link {
+    @apply block no-underline transition-colors hover:border-primary hover:bg-surface-muted;
   }
 
   .tf-button {
-    @apply inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-contrast no-underline transition-colors hover:bg-primary-hover;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-contrast no-underline transition-colors hover:bg-primary-hover hover:no-underline;
   }
 
   .tf-button-secondary {
     @apply border border-border-strong bg-surface text-content hover:bg-surface-muted;
   }
 
+  .tf-button-ghost {
+    @apply bg-transparent text-primary hover:bg-primary-subtle;
+  }
+
+  .tf-button-danger {
+    @apply bg-danger text-white hover:bg-danger/90;
+  }
+
+  .tf-button-sm {
+    @apply min-h-9 px-3 text-xs;
+  }
+
+  .tf-button-full {
+    @apply w-full;
+  }
+
+  .tf-link-button {
+    @apply min-h-8 cursor-pointer bg-transparent p-0 text-sm text-primary underline-offset-2 hover:underline;
+  }
+
+  .tf-icon-button {
+    @apply inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-border bg-surface px-2 text-xs text-content-secondary hover:bg-surface-muted;
+  }
+
   .tf-eyebrow {
     @apply text-sm font-medium text-content-secondary;
+  }
+
+  .tf-muted {
+    @apply text-sm text-content-secondary;
+  }
+
+  .tf-preline {
+    @apply whitespace-pre-line break-words;
+  }
+
+  .tf-visually-hidden {
+    @apply sr-only;
   }
 
   .tf-skip-link {
@@ -136,5 +259,556 @@
 
   .tf-skip-link:focus {
     transform: translateY(0);
+  }
+
+  /* Application shell -------------------------------------------------- */
+
+  .tf-shell {
+    @apply flex min-h-screen;
+  }
+
+  .tf-sidebar {
+    @apply sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-border bg-surface p-4 lg:flex;
+  }
+
+  .tf-brand {
+    @apply text-lg font-bold text-primary no-underline hover:no-underline;
+  }
+
+  .tf-side-nav {
+    @apply mt-6 flex flex-1 flex-col gap-1 overflow-y-auto;
+  }
+
+  .tf-nav-link {
+    @apply flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-content-secondary no-underline hover:bg-surface-muted hover:text-content hover:no-underline;
+  }
+
+  .tf-nav-link.is-active {
+    @apply bg-primary-subtle text-primary;
+  }
+
+  .tf-nav-heading {
+    @apply mt-4 px-3 text-xs font-semibold uppercase tracking-wide text-content-secondary;
+  }
+
+  .tf-sidebar-foot {
+    @apply mt-4 px-3 text-xs text-content-secondary;
+  }
+
+  .tf-main {
+    @apply flex min-w-0 flex-1 flex-col pb-20 lg:pb-0;
+  }
+
+  .tf-topbar {
+    @apply sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-border bg-surface/95 px-4 py-3 backdrop-blur sm:px-6;
+  }
+
+  .tf-topbar-title {
+    @apply flex min-w-0 items-center gap-3;
+  }
+
+  .tf-mobile-brand {
+    @apply font-bold text-primary lg:hidden;
+  }
+
+  .tf-page-title {
+    @apply truncate text-sm font-medium text-content-secondary;
+  }
+
+  .tf-topbar-actions {
+    @apply flex items-center gap-2;
+  }
+
+  .tf-content {
+    @apply mx-auto w-full max-w-[1200px] flex-1 px-4 py-5 sm:px-6 sm:py-8;
+  }
+
+  .tf-bottom-nav {
+    @apply fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden;
+  }
+
+  .tf-bottom-link {
+    @apply flex min-h-14 items-center justify-center px-1 text-xs font-medium text-content-secondary no-underline;
+  }
+
+  .tf-bottom-link.is-active {
+    @apply text-primary;
+  }
+
+  .tf-menu {
+    @apply relative;
+  }
+
+  .tf-menu-trigger {
+    @apply inline-flex min-h-11 cursor-pointer list-none items-center rounded-md border border-border bg-surface px-3 text-sm text-content hover:bg-surface-muted;
+  }
+
+  .tf-menu-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .tf-menu-panel {
+    @apply absolute right-0 z-40 mt-2 flex w-56 flex-col gap-1 rounded-md border border-border bg-surface p-2 shadow-lg;
+  }
+
+  .tf-menu-panel a,
+  .tf-menu-panel button {
+    @apply flex min-h-10 w-full items-center rounded px-3 text-left text-sm text-content no-underline hover:bg-surface-muted;
+  }
+
+  .tf-menu-name {
+    @apply border-b border-border px-3 pb-2 text-xs text-content-secondary;
+  }
+
+  .tf-menu-danger {
+    @apply cursor-pointer text-danger;
+  }
+
+  /* Pages -------------------------------------------------------------- */
+
+  .tf-page {
+    @apply flex flex-col gap-5;
+  }
+
+  .tf-page-narrow {
+    @apply mx-auto w-full max-w-2xl;
+  }
+
+  .tf-page-form {
+    @apply flex flex-col gap-4;
+  }
+
+  .tf-page-head {
+    @apply flex flex-wrap items-start justify-between gap-3;
+  }
+
+  .tf-page-head p {
+    @apply mt-1;
+  }
+
+  .tf-actions {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .tf-two-col {
+    @apply grid gap-5 lg:grid-cols-2;
+  }
+
+  .tf-grid-2 {
+    @apply grid gap-4 sm:grid-cols-2;
+  }
+
+  .tf-grid-3 {
+    @apply grid gap-4 sm:grid-cols-3;
+  }
+
+  /* Forms -------------------------------------------------------------- */
+
+  .tf-form {
+    @apply flex flex-col gap-4;
+  }
+
+  .tf-form-card {
+    @apply w-full;
+  }
+
+  .tf-form-compact {
+    @apply mt-3 gap-3 border-t border-border pt-3;
+  }
+
+  .tf-field {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .tf-field > label {
+    @apply text-sm font-medium text-content;
+  }
+
+  .tf-field input:not([type="checkbox"]),
+  .tf-field select,
+  .tf-field textarea {
+    @apply w-full;
+  }
+
+  .tf-required {
+    @apply text-danger;
+  }
+
+  .tf-help {
+    @apply text-xs text-content-secondary;
+  }
+
+  .tf-demo-panel {
+    @apply mt-4 rounded-md border border-border bg-surface-muted p-3;
+  }
+
+  .tf-demo-panel .tf-help {
+    @apply m-0;
+  }
+
+  .tf-demo-panel .tf-button {
+    @apply mt-2 mb-2;
+  }
+
+  .tf-error {
+    @apply text-xs font-medium text-danger;
+  }
+
+  .tf-checkbox-label {
+    @apply flex min-h-11 cursor-pointer items-center gap-2 text-sm;
+  }
+
+  .tf-check-button {
+    @apply min-h-9 cursor-pointer rounded-md border border-border-strong bg-surface px-3 text-xs font-medium text-content hover:bg-surface-muted;
+  }
+
+  .tf-check-button.is-done {
+    @apply border-success bg-success-subtle text-success;
+  }
+
+  .tf-inline-form {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .tf-form-inline-fields {
+    @apply w-full flex-col items-stretch gap-1 rounded-md border border-border p-3;
+  }
+
+  .tf-sticky-actions {
+    @apply sticky bottom-16 z-20 flex flex-wrap gap-2 rounded-md border border-border bg-surface/95 p-3 backdrop-blur lg:bottom-4;
+  }
+
+  .tf-filter-bar {
+    @apply flex flex-wrap items-end gap-3 rounded-md border border-border bg-surface p-3;
+  }
+
+  .tf-filter-bar label {
+    @apply mb-1 block text-xs font-medium text-content-secondary;
+  }
+
+  .tf-filter-bar select,
+  .tf-filter-bar input {
+    @apply min-w-36;
+  }
+
+  .tf-search-field {
+    @apply min-w-0 flex-1;
+  }
+
+  .tf-search-field input {
+    @apply w-full;
+  }
+
+  .tf-filter-more summary {
+    @apply flex min-h-11 cursor-pointer items-center text-sm text-primary;
+  }
+
+  .tf-filter-range {
+    @apply flex flex-wrap gap-3 pt-2;
+  }
+
+  .tf-alert {
+    @apply rounded-md border p-4 text-sm;
+  }
+
+  .tf-alert--danger {
+    @apply border-danger/40 bg-danger-subtle text-danger;
+  }
+
+  .tf-alert--warning {
+    @apply border-warning/40 bg-warning-subtle text-warning;
+  }
+
+  .tf-alert--info {
+    @apply border-info/40 bg-info-subtle text-info;
+  }
+
+  .tf-alert p + p {
+    @apply mt-2;
+  }
+
+  .tf-messages {
+    @apply mb-4 flex flex-col gap-2;
+  }
+
+  .tf-message {
+    @apply rounded-md border px-4 py-3 text-sm;
+  }
+
+  .tf-message--success {
+    @apply border-success/40 bg-success-subtle text-success;
+  }
+
+  .tf-message--error {
+    @apply border-danger/40 bg-danger-subtle text-danger;
+  }
+
+  .tf-message--warning {
+    @apply border-warning/40 bg-warning-subtle text-warning;
+  }
+
+  .tf-message--info {
+    @apply border-info/40 bg-info-subtle text-info;
+  }
+
+  /* Tables and badges -------------------------------------------------- */
+
+  .tf-table-wrap {
+    @apply w-full overflow-x-auto rounded-md border border-border bg-surface;
+  }
+
+  .tf-table {
+    @apply w-full min-w-[640px] border-collapse text-left text-sm;
+  }
+
+  .tf-table th {
+    @apply border-b border-border bg-surface-muted px-3 py-3 text-xs font-semibold uppercase tracking-wide text-content-secondary;
+  }
+
+  .tf-table td {
+    @apply border-b border-border px-3 py-3 align-top;
+  }
+
+  .tf-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .tf-table tbody tr:hover {
+    @apply bg-surface-muted/60;
+  }
+
+  .tf-table-actions {
+    @apply flex flex-wrap items-center gap-3 whitespace-nowrap;
+  }
+
+  .tf-empty-cell {
+    @apply px-3 py-8 text-center text-content-secondary;
+  }
+
+  .tf-badge {
+    @apply inline-flex items-center rounded-full border border-border bg-surface-muted px-2.5 py-1 text-xs font-medium text-content-secondary;
+  }
+
+  .tf-badge--requested {
+    @apply border-info/40 bg-info-subtle text-info;
+  }
+
+  .tf-badge--confirmed {
+    @apply border-primary/40 bg-primary-subtle text-primary;
+  }
+
+  .tf-badge--en_route,
+  .tf-badge--arrived {
+    @apply border-warning/40 bg-warning-subtle text-warning;
+  }
+
+  .tf-badge--in_progress {
+    @apply border-primary/40 bg-primary-subtle text-primary;
+  }
+
+  .tf-badge--completed {
+    @apply border-success/40 bg-success-subtle text-success;
+  }
+
+  .tf-badge--cancelled {
+    @apply border-border-strong bg-surface-muted text-content-secondary;
+  }
+
+  .tf-badge--no_show,
+  .tf-badge--danger {
+    @apply border-danger/40 bg-danger-subtle text-danger;
+  }
+
+  .tf-badge--warning {
+    @apply border-warning/40 bg-warning-subtle text-warning;
+  }
+
+  .tf-badge--info {
+    @apply border-info/40 bg-info-subtle text-info;
+  }
+
+  /* Data display ------------------------------------------------------- */
+
+  .tf-details {
+    @apply grid grid-cols-[minmax(8rem,auto)_1fr] gap-x-4 gap-y-2 text-sm;
+  }
+
+  .tf-details dt {
+    @apply font-medium text-content-secondary;
+  }
+
+  .tf-details-block {
+    @apply grid-cols-1;
+  }
+
+  .tf-details-block dd + dt {
+    @apply mt-2;
+  }
+
+  .tf-link-list {
+    @apply flex flex-col gap-1 text-sm;
+  }
+
+  .tf-link-list li a {
+    @apply inline-flex min-h-9 items-center;
+  }
+
+  .tf-pagination {
+    @apply flex flex-wrap items-center justify-between gap-2;
+  }
+
+  .tf-pagination-info {
+    @apply text-xs text-content-secondary;
+  }
+
+  /* Dashboard ---------------------------------------------------------- */
+
+  .tf-capacity-head {
+    @apply mb-2 flex flex-wrap items-center justify-between gap-2;
+  }
+
+  .tf-meter {
+    @apply h-3 w-full overflow-hidden rounded-full bg-surface-muted;
+  }
+
+  .tf-meter span {
+    @apply block h-full rounded-full bg-primary transition-all;
+  }
+
+  .tf-next-job {
+    @apply border-primary/40;
+  }
+
+  .tf-next-time {
+    @apply text-xl font-semibold;
+  }
+
+  .tf-timeline {
+    @apply flex flex-col divide-y divide-border;
+  }
+
+  .tf-timeline-item {
+    @apply flex items-start gap-3 py-3;
+  }
+
+  .tf-timeline-time {
+    @apply w-14 shrink-0 text-sm font-semibold tabular-nums;
+  }
+
+  .tf-timeline-body {
+    @apply min-w-0 flex-1;
+  }
+
+  .tf-timeline-title {
+    @apply font-medium;
+  }
+
+  .tf-attention-list,
+  .tf-task-list,
+  .tf-part-list,
+  .tf-address-list,
+  .tf-module-list {
+    @apply flex flex-col gap-3 text-sm;
+  }
+
+  .tf-module-list > li,
+  .tf-address-list > li,
+  .tf-part-list > li {
+    @apply flex flex-wrap items-start justify-between gap-3 border-b border-border pb-3;
+  }
+
+  .tf-module-list > li:last-child,
+  .tf-address-list > li:last-child,
+  .tf-part-list > li:last-child {
+    @apply border-b-0 pb-0;
+  }
+
+  .tf-task-list > li {
+    @apply flex items-start gap-3;
+  }
+
+  .tf-task-done {
+    @apply text-content-secondary line-through;
+  }
+
+  .tf-attention-list > li {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .tf-history {
+    @apply flex flex-col gap-4 border-l border-border pl-4 text-sm;
+  }
+
+  .tf-history > li {
+    @apply relative;
+  }
+
+  .tf-history > li::before {
+    content: "";
+    @apply absolute -left-[1.4rem] top-2 h-2 w-2 rounded-full bg-border-strong;
+  }
+
+  .tf-action-grid {
+    @apply flex flex-col gap-3;
+  }
+
+  .tf-danger-zone {
+    @apply border-danger/40;
+  }
+
+  .tf-job-cards {
+    @apply flex flex-col gap-3;
+  }
+
+  .tf-job-card {
+    @apply block no-underline hover:no-underline;
+  }
+
+  .tf-job-card-time {
+    @apply text-sm font-semibold tabular-nums;
+  }
+
+  /* Authentication ----------------------------------------------------- */
+
+  .tf-auth-shell {
+    @apply flex min-h-screen flex-col items-center justify-center bg-background px-4 py-10;
+  }
+
+  .tf-auth-header {
+    @apply mb-6;
+  }
+
+  .tf-auth-main {
+    @apply w-full max-w-md;
+  }
+
+  .tf-auth-card {
+    @apply w-full rounded-md border border-border bg-surface p-6 shadow-sm;
+  }
+
+  .tf-auth-card h1 {
+    @apply mb-1 text-2xl;
+  }
+
+  .tf-auth-card p {
+    @apply mb-4;
+  }
+
+  .tf-auth-card .tf-button {
+    @apply mt-1;
+  }
+
+  /* Responsive helpers ------------------------------------------------- */
+
+  @media (max-width: 767px) {
+    .tf-desktop-only {
+      display: none !important;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .tf-mobile-only {
+      display: none !important;
+    }
   }
 }

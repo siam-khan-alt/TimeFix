@@ -1,23 +1,29 @@
-{% load i18n static %}
-<!doctype html>
-<html lang="{{ LANGUAGE_CODE }}" data-theme="light">
+{% load i18n static %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}" data-theme="{% if user.is_authenticated and user.theme_preference != 'system' %}{{ user.theme_preference }}{% else %}light{% endif %}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)">
   <title>{% block title %}{% translate "TimeFix" %}{% endblock %}</title>
+  <link rel="manifest" href="{% url 'manifest' %}">
+  <link rel="icon" href="{% static 'icons/favicon.png' %}" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="{% static 'icons/icon-192.png' %}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   <script>
     (() => {
       const key = "timefix-theme";
-      let theme = null;
-      try {
-        theme = localStorage.getItem(key);
-      } catch (error) {
-        theme = null;
-      }
+      let stored = null;
+      try { stored = localStorage.getItem(key); } catch (error) { stored = null; }
+      const server = document.documentElement.dataset.theme;
+      let theme = stored;
       if (theme !== "light" && theme !== "dark") {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        if (server === "light" || server === "dark") {
+          theme = server;
+        } else {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
       }
       document.documentElement.dataset.theme = theme;
     })();
@@ -26,17 +32,120 @@
 </head>
 <body class="min-h-screen bg-background text-content">
   <a href="#main-content" class="tf-skip-link">{% translate "Skip to main content" %}</a>
-  <header class="border-b border-border bg-surface">
-    <div class="tf-container flex min-h-16 items-center justify-between gap-4">
-      <a href="{% url 'home' %}" class="text-lg font-semibold text-content no-underline">
-        {% translate "TimeFix" %}
-      </a>
-      <span class="text-sm text-content-secondary">{% translate "Service business management" %}</span>
+
+  {% if user.is_authenticated %}
+  <div class="tf-shell">
+    <aside class="tf-sidebar" aria-label="{% translate 'Primary navigation' %}">
+      <a href="{% url 'dashboard' %}" class="tf-brand">{% translate "TimeFix" %}</a>
+      <nav class="tf-side-nav">
+        <a class="tf-nav-link{% if request.resolver_match.url_name == 'dashboard' %} is-active{% endif %}" href="{% url 'dashboard' %}">
+          {% translate "Today" %}
+        </a>
+        <a class="tf-nav-link{% if request.resolver_match.namespace == 'jobs' and request.resolver_match.url_name != 'customer_history' %} is-active{% endif %}" href="{% url 'jobs:list' %}">
+          {% translate "Jobs" %}
+        </a>
+        {% if is_owner_user %}
+        <a class="tf-nav-link{% if request.resolver_match.namespace == 'customers' %} is-active{% endif %}" href="{% url 'customers:list' %}">
+          {% translate "Customers" %}
+        </a>
+        {% endif %}
+
+        <p class="tf-nav-heading">{% translate "Manage" %}</p>
+        {% if is_owner_user %}
+        <a class="tf-nav-link{% if request.resolver_match.namespace == 'catalog' %} is-active{% endif %}" href="{% url 'catalog:service_settings' %}">
+          {% translate "Services and modules" %}
+        </a>
+        <a class="tf-nav-link{% if request.resolver_match.url_name == 'business_settings' %} is-active{% endif %}" href="{% url 'business_settings' %}">
+          {% translate "Business settings" %}
+        </a>
+        <a class="tf-nav-link{% if request.resolver_match.url_name == 'employee_list' %} is-active{% endif %}" href="{% url 'employee_list' %}">
+          {% translate "Employees" %}
+        </a>
+        <a class="tf-nav-link{% if request.resolver_match.url_name == 'user_list' %} is-active{% endif %}" href="{% url 'user_list' %}">
+          {% translate "Login accounts" %}
+        </a>
+        <a class="tf-nav-link{% if request.resolver_match.url_name == 'audit_list' %} is-active{% endif %}" href="{% url 'audit_list' %}">
+          {% translate "Audit log" %}
+        </a>
+        {% endif %}
+        <a class="tf-nav-link{% if request.resolver_match.url_name == 'profile' %} is-active{% endif %}" href="{% url 'profile' %}">
+          {% translate "Profile" %}
+        </a>
+      </nav>
+      <p class="tf-sidebar-foot">{% translate "TimeFix" %} · v{{ app_version }}</p>
+    </aside>
+
+    <div class="tf-main">
+      <header class="tf-topbar">
+        <div class="tf-topbar-title">
+          <span class="tf-mobile-brand">{% translate "TimeFix" %}</span>
+          <span class="tf-page-title">{% block page_title %}{% endblock %}</span>
+        </div>
+        <div class="tf-topbar-actions">
+          {% if is_owner_user %}
+          <a class="tf-button tf-button-sm" href="{% url 'jobs:create' %}">{% translate "New job" %}</a>
+          {% endif %}
+          <button type="button" class="tf-icon-button" data-theme-toggle aria-label="{% translate 'Toggle theme' %}">
+            {% translate "Theme" %}
+          </button>
+          <details class="tf-menu">
+            <summary class="tf-menu-trigger">{{ user.get_short_name }}</summary>
+            <div class="tf-menu-panel">
+              <p class="tf-menu-name">{{ user.full_name }}</p>
+              <a href="{% url 'profile' %}">{% translate "Profile" %}</a>
+              {% if is_owner_user %}
+              <a href="{% url 'business_settings' %}">{% translate "Settings" %}</a>
+              {% endif %}
+              <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="tf-menu-danger">{% translate "Sign out" %}</button>
+              </form>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <main id="main-content" class="tf-content">
+        {% include "components/messages.html" %}
+        <div class="tf-alert tf-alert--info" hidden data-update-banner role="status">
+          <p>{% translate "A new version of TimeFix is available." %}</p>
+          <button type="button" class="tf-button tf-button-sm" onclick="window.location.reload()">
+            {% translate "Refresh" %}
+          </button>
+        </div>
+        {% block content %}{% endblock %}
+      </main>
+
+      <nav class="tf-bottom-nav" aria-label="{% translate 'Mobile navigation' %}">
+        <a class="tf-bottom-link{% if request.resolver_match.url_name == 'dashboard' %} is-active{% endif %}" href="{% url 'dashboard' %}">
+          {% translate "Today" %}
+        </a>
+        <a class="tf-bottom-link{% if request.resolver_match.namespace == 'jobs' %} is-active{% endif %}" href="{% url 'jobs:list' %}">
+          {% translate "Jobs" %}
+        </a>
+        {% if is_owner_user %}
+        <a class="tf-bottom-link{% if request.resolver_match.namespace == 'customers' %} is-active{% endif %}" href="{% url 'customers:list' %}">
+          {% translate "Customers" %}
+        </a>
+        {% endif %}
+        <a class="tf-bottom-link{% if request.resolver_match.url_name == 'more' %} is-active{% endif %}" href="{% url 'more' %}">
+          {% translate "More" %}
+        </a>
+      </nav>
     </div>
-  </header>
-  <main id="main-content">
-    {% block content %}{% endblock %}
-  </main>
+  </div>
+  {% else %}
+  <div class="tf-auth-shell">
+    <header class="tf-auth-header">
+      <a href="{% url 'login' %}" class="tf-brand">{% translate "TimeFix" %}</a>
+    </header>
+    <main id="main-content" class="tf-auth-main">
+      {% include "components/messages.html" %}
+      {% block public_content %}{% endblock %}
+    </main>
+  </div>
+  {% endif %}
+
   <script src="{% static 'js/vendor/htmx.min.js' %}" defer></script>
   <script src="{% static 'js/app.js' %}" defer></script>
   {% block scripts %}{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ customer.name }} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{{ customer.name }}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{{ customer.name }}</h1>
+      <p class="tf-muted">
+        {{ customer.code }} · {{ customer.phone }}
+        {% if not customer.is_active %}
+        <span class="tf-badge tf-badge--cancelled">{% translate "Archived" %}</span>
+        {% endif %}
+      </p>
+    </div>
+    <div class="tf-actions">
+      <a class="tf-button tf-button-secondary" href="{% url 'jobs:customer_history' customer.pk %}">{% translate "Job history" %}</a>
+      <a class="tf-button" href="{% url 'customers:edit' customer.pk %}">{% translate "Edit" %}</a>
+    </div>
+  </div>
+
+  <div class="tf-two-col">
+    <section class="tf-card">
+      <h2>{% translate "Contact" %}</h2>
+      <dl class="tf-details">
+        <dt>{% translate "Phone" %}</dt><dd><a href="tel:{{ customer.phone }}">{{ customer.phone }}</a></dd>
+        {% if customer.alt_phone %}<dt>{% translate "Alternate phone" %}</dt><dd>{{ customer.alt_phone }}</dd>{% endif %}
+        {% if customer.email %}<dt>{% translate "Email" %}</dt><dd>{{ customer.email }}</dd>{% endif %}
+        <dt>{% translate "Customer since" %}</dt><dd>{{ customer.created_at|date:"d M Y" }}</dd>
+      </dl>
+      {% if customer.notes %}
+      <h3>{% translate "Internal notes" %}</h3>
+      <p class="tf-preline">{{ customer.notes }}</p>
+      {% endif %}
+    </section>
+
+    <section class="tf-card">
+      <div class="tf-card-head">
+        <h2>{% translate "Addresses" %}</h2>
+        <a class="tf-button tf-button-secondary tf-button-sm" href="{% url 'customers:address_create' customer.pk %}">{% translate "Add address" %}</a>
+      </div>
+      <ul class="tf-address-list">
+        {% for address in addresses %}
+        <li>
+          <div>
+            <strong>{% if address.label %}{{ address.label }}{% else %}{% translate "Address" %}{% endif %}</strong>
+            {% if address.is_primary %}<span class="tf-badge tf-badge--confirmed">{% translate "Primary" %}</span>{% endif %}
+            {% if not address.is_active %}<span class="tf-badge tf-badge--cancelled">{% translate "Inactive" %}</span>{% endif %}
+            <p class="tf-preline">{{ address.full_address }}</p>
+            {% if address.landmark %}<p class="tf-muted">{% translate "Landmark" %}: {{ address.landmark }}</p>{% endif %}
+          </div>
+          <a href="{% url 'customers:address_edit' customer.pk address.pk %}">{% translate "Edit" %}</a>
+        </li>
+        {% empty %}
+        <li class="tf-muted">{% translate "No addresses yet. Add one to schedule jobs." %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <section class="tf-card tf-danger-zone">
+    <h2>{% translate "Archive" %}</h2>
+    <p class="tf-muted">{% translate "Archiving hides the customer from new jobs but keeps all history and financial records." %}</p>
+    {% if customer.is_active %}
+    <form method="post" action="{% url 'customers:archive' customer.pk %}">
+      {% csrf_token %}
+      <button type="submit" class="tf-button tf-button-danger">{% translate "Archive customer" %}</button>
+    </form>
+    {% else %}
+    <form method="post" action="{% url 'customers:restore' customer.pk %}">
+      {% csrf_token %}
+      <button type="submit" class="tf-button tf-button-secondary">{% translate "Restore customer" %}</button>
+    </form>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

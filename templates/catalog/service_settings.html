@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Services and modules" %} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{% translate "Services and modules" %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{% translate "Services and modules" %}</h1>
+      <p class="tf-muted">{% translate "Disabling a module blocks new jobs only. Existing jobs can still be completed and billed." %}</p>
+    </div>
+    <a class="tf-button" href="{% url 'catalog:item_create' %}">{% translate "Add catalog item" %}</a>
+  </div>
+
+  <section class="tf-card">
+    <h2>{% translate "Service modules" %}</h2>
+    <ul class="tf-module-list">
+      {% for module in modules %}
+      <li>
+        <div>
+          <strong>{{ module.name }}</strong>
+          <span class="tf-badge {% if module.is_enabled %}tf-badge--completed{% else %}tf-badge--cancelled{% endif %}">
+            {% if module.is_enabled %}{% translate "Enabled" %}{% else %}{% translate "Disabled" %}{% endif %}
+          </span>
+          <p class="tf-muted">{{ module.item_count }} {% translate "catalog items" %}</p>
+        </div>
+        <form method="post" action="{% url 'catalog:module_toggle' module.pk %}">
+          {% csrf_token %}
+          {% if module.is_enabled %}
+          <button type="submit" class="tf-button tf-button-danger tf-button-sm">{% translate "Disable" %}</button>
+          {% else %}
+          <button type="submit" class="tf-button tf-button-secondary tf-button-sm">{% translate "Enable" %}</button>
+          {% endif %}
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="tf-card">
+    <h2>{% translate "Catalog items" %}</h2>
+    <div class="tf-table-wrap">
+      <table class="tf-table">
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Name" %}</th>
+            <th scope="col">{% translate "Module" %}</th>
+            <th scope="col">{% translate "Duration" %}</th>
+            <th scope="col">{% translate "Labor" %}</th>
+            <th scope="col">{% translate "Warranty days" %}</th>
+            <th scope="col">{% translate "Status" %}</th>
+            <th scope="col"><span class="tf-visually-hidden">{% translate "Actions" %}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.module.name }}</td>
+            <td>{{ item.default_duration_minutes }} {% translate "min" %}</td>
+            <td>{{ item.default_labor_charge }}</td>
+            <td>{{ item.default_warranty_days|default:"—" }}</td>
+            <td>
+              {% if item.is_active %}
+              <span class="tf-badge tf-badge--completed">{% translate "Active" %}</span>
+              {% else %}
+              <span class="tf-badge tf-badge--cancelled">{% translate "Inactive" %}</span>
+              {% endif %}
+            </td>
+            <td class="tf-table-actions">
+              <a href="{% url 'catalog:item_edit' item.pk %}">{% translate "Edit" %}</a>
+              <form method="post" action="{% url 'catalog:item_toggle' item.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="tf-link-button">{% if item.is_active %}{% translate "Deactivate" %}{% else %}{% translate "Activate" %}{% endif %}</button>
+              </form>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="7" class="tf-empty-cell">{% translate "No catalog items yet." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

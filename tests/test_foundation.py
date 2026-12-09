@@ -12,8 +12,14 @@ def test_healthz_returns_ok(client: Client):
     assert "version" in response.json()
 
 
-def test_home_renders(client: Client):
-    response = client.get(reverse("home"))
+def test_root_redirects_anonymous_to_login(client: Client):
+    response = client.get("/")
+    assert response.status_code == 302
+    assert reverse("login") in response.url
+
+
+def test_login_page_renders(client: Client):
+    response = client.get(reverse("login"))
     assert response.status_code == 200
     assert b"TimeFix" in response.content
 

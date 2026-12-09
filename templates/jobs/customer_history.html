@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Job history" %} · {{ customer.name }}{% endblock %}
+{% block page_title %}{% translate "Job history" %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{% translate "Job history" %}</h1>
+      <p class="tf-muted">{{ customer.name }} · {{ customer.phone }}</p>
+    </div>
+    <div class="tf-actions">
+      <a class="tf-button tf-button-secondary" href="{% url 'customers:detail' customer.pk %}">{% translate "Customer record" %}</a>
+    </div>
+  </div>
+
+  <div class="tf-table-wrap">
+    <table class="tf-table">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Job" %}</th>
+          <th scope="col">{% translate "Date" %}</th>
+          <th scope="col">{% translate "Module" %}</th>
+          <th scope="col">{% translate "Technician" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+          <th scope="col"><span class="tf-visually-hidden">{% translate "Actions" %}</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for job in page_obj %}
+        <tr>
+          <td><a href="{% url 'jobs:detail' job.pk %}">{{ job.job_number }}</a></td>
+          <td>{{ job.scheduled_start|date:"d M Y H:i"|default:"—" }}</td>
+          <td>{{ job.service_module.name }}</td>
+          <td>{{ job.assigned_technician.full_name|default:"—" }}</td>
+          <td>{% include "components/status_badge.html" with status=job.status label=job.get_status_display %}</td>
+          <td class="tf-table-actions"><a href="{% url 'jobs:detail' job.pk %}">{% translate "Open" %}</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="tf-empty-cell">{% translate "No jobs for this customer yet." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "components/pagination.html" with page_obj=page_obj %}
+</div>
+{% endblock %}

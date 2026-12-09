@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Business settings" %} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{% translate "Business settings" %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{% translate "Business settings" %}</h1>
+      <p class="tf-muted">{% translate "Capacity, buffer and working hours are validated on the server for every booking." %}</p>
+    </div>
+  </div>
+
+  <section class="tf-card tf-form-card">
+    <form method="post" class="tf-form" novalidate>
+      {% csrf_token %}
+      {% include "components/form.html" with form=form %}
+      <button type="submit" class="tf-button">{% translate "Save settings" %}</button>
+    </form>
+  </section>
+
+  <section class="tf-card">
+    <h2>{% translate "Related settings" %}</h2>
+    <ul class="tf-link-list">
+      <li><a href="{% url 'catalog:service_settings' %}">{% translate "Services and modules" %}</a></li>
+      <li><a href="{% url 'employee_list' %}">{% translate "Employees" %}</a></li>
+      <li><a href="{% url 'user_list' %}">{% translate "Login accounts" %}</a></li>
+      <li><a href="{% url 'audit_list' %}">{% translate "Audit log" %}</a></li>
+    </ul>
+  </section>
+</div>
+{% endblock %}

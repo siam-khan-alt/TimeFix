@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Sign in" %} · {% translate "TimeFix" %}{% endblock %}
+
+{% block public_content %}
+<section class="tf-auth-card">
+  <h1>{% translate "Sign in" %}</h1>
+  <p class="tf-muted">{% translate "Use the phone number and password given by the owner." %}</p>
+  <form method="post" class="tf-form" id="login-form" novalidate>
+    {% csrf_token %}
+    {% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}
+    {% include "components/form.html" with form=form %}
+    <button type="submit" class="tf-button tf-button-full">{% translate "Sign in" %}</button>
+  </form>
+  {% if demo_phone %}
+  <div class="tf-demo-panel">
+    <p class="tf-help">
+      {% translate "Demo mode: fill the demo phone number and password in one tap, then press Sign in." %}
+    </p>
+    <button
+      type="button"
+      class="tf-button tf-button-secondary tf-button-full"
+      data-demo-login
+      data-demo-phone="{{ demo_phone }}"
+      data-demo-password="{{ demo_password }}"
+      data-demo-filled="{% translate 'Demo credentials filled. Press Sign in.' %}"
+    >
+      {% translate "Fill demo credentials" %}
+    </button>
+    <p class="tf-help" data-demo-status role="status" aria-live="polite"></p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

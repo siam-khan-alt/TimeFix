@@ -1,0 +1,19 @@
+{% load i18n static %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{% translate "Offline" %} · {% translate "TimeFix" %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="min-h-screen bg-background text-content">
+  <main class="tf-auth-shell">
+    <div class="tf-auth-card">
+      <h1>{% translate "You are offline" %}</h1>
+      <p>{% translate "TimeFix needs a connection to protect customer and payment data. Reconnect and try again." %}</p>
+      <p><a class="tf-button" href="/">{% translate "Retry" %}</a></p>
+    </div>
+  </main>
+</body>
+</html>

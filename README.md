@@ -3,12 +3,17 @@
 Service-business management and operational control system for a small technical
 service business (electrical, refrigerator, AC, plumbing).
 
-**Current status: Milestone 1 — Project Foundation implemented.** The Django
-project runs against PostgreSQL, the custom phone-based user model and initial
-migration exist, and the base template, error pages, Tailwind build, HTMX
-vendor asset, health endpoint, and test/lint tooling are working. Later
-milestones (authentication flows, customers, scheduling, and finance) require
-explicit owner approval before implementation.
+**Current status: Milestone 2 — roadmap Phase 1 + Phase 2 implemented,
+awaiting owner review.** Working today: phone/password login with throttling,
+employees and roles, business settings, module toggles, customers and addresses
+with duplicate warnings, the Bengali-ready mobile UI shell (light/dark), audit
+log, PWA manifest/service worker, health endpoint, and backup/restore scripts.
+Scheduling is live: service catalog, jobs with annual numbering, server-side
+capacity/buffer/working-hours validation with a per-day advisory lock (no
+overbooking), owner-only audited overrides, the full status workflow, job tasks
+and parts, customer job history, the Today dashboard, and filtered job lists.
+Invoicing/payments (Phase 4A) require explicit owner approval before
+implementation.
 
 ## Local development
 
@@ -32,23 +37,51 @@ Requirements: Python 3.13+, PostgreSQL 16+, Node.js 20+.
    .venv/bin/python manage.py migrate
    ```
 
-4. Run the development server and tests:
+4. Create the first owner account (once, interactive):
+
+   ```bash
+   .venv/bin/python manage.py bootstrap_owner
+   ```
+
+   In local development the sign-in page also shows a **Fill demo credentials**
+   button that inserts `DEMO_LOGIN_PHONE` / `DEMO_LOGIN_PASSWORD` from `.env`.
+   It only renders while `DEBUG=True`; never enable `DEMO_LOGIN` in production.
+
+5. Run the development server and tests:
 
    ```bash
    .venv/bin/python manage.py runserver
    .venv/bin/pytest
    ```
 
-## What it will do
+6. Optional maintenance commands:
 
-- Central customers and service history
-- Capacity-aware scheduling that prevents overbooking
-- Job lifecycle with arrival/start/completion and delay tracking
-- Four independently enableable service modules
-- Job parts (no stock inventory in Phase 1)
-- Quotations, invoices, partial payments, expenses, receivables, profit
-- Equipment/tools register, follow-ups, complaints, feedback
-- Business reports and a mobile-first, Bengali-ready UI (light/dark)
+   ```bash
+   .venv/bin/ruff check . && .venv/bin/ruff format --check .
+   .venv/bin/python manage.py check
+   .venv/bin/python scripts/translations.py   # refresh + compile Bengali catalog
+   ./deploy/backup/backup.sh --dir /var/backups/timefix
+   ```
+
+## What works now
+
+- Phone-based login, owner/technician roles, password reset by owner
+- Customers and multiple addresses, duplicate warnings, archive/restore
+- Business settings (capacity, buffer, hours, grace) with audited changes
+- Four service modules with safe enable/disable and a service catalog
+- Capacity-aware scheduling that blocks overbooking, overlap, and off-hours
+- Job lifecycle with arrival/start/completion, delays, cancel, no-show, reschedule
+- Job record with problem/diagnosis/work, checklist, parts, and history
+- Today dashboard, customer job history, filtered/paginated job lists
+- Bengali/English interface via gettext, light/dark/system theme, installable PWA
+- Append-only audit log, health endpoint, backup/restore scripts
+
+## Planned next (not started)
+
+- Module-specific job details for all four trades (Phase 3)
+- Quotations, invoices, partial payments, expenses, receivables, profit (Phase 4A)
+- Equipment/tools register, follow-ups, complaints, feedback (Phase 4B)
+- Reports, CSV export, PWA polish, hardening (Phase 5)
 
 ## Documentation
 
@@ -79,5 +112,5 @@ The canonical blueprint is in [`docs/`](docs/README.md). Start with:
 ## For AI coding agents
 
 Read [`AGENTS.md`](AGENTS.md) and [`docs/AI_RULES.md`](docs/AI_RULES.md) before
-doing anything. Milestone 1 is complete; do not start the next milestone until
-the owner reviews it and gives explicit approval.
+doing anything. Milestone 2 (Phase 1 + Phase 2) is implemented; do not start
+Phase 3 until the owner reviews it and gives explicit approval.

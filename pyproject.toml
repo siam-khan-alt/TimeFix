@@ -29,7 +29,7 @@ dev = [
 include = ["apps*", "config*"]
 
 [tool.pytest.ini_options]
-DJANGO_SETTINGS_MODULE = "config.settings.test"
+DJANGO_SETTINGS_MODULE = "config.settings"
 python_files = ["test_*.py"]
 addopts = "-ra --strict-markers"
 testpaths = ["tests"]
@@ -38,6 +38,9 @@ testpaths = ["tests"]
 target-version = "py313"
 line-length = 100
 extend-exclude = ["*/migrations/*.py"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/translations.py" = ["E501"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "DJ"]

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Profile" %} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{% translate "Profile" %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{% translate "Profile" %}</h1>
+      <p class="tf-muted">{{ user.full_name }} · {{ user.phone }}</p>
+    </div>
+    <a class="tf-button tf-button-secondary" href="{% url 'password_change' %}">{% translate "Change password" %}</a>
+  </div>
+
+  <section class="tf-card tf-form-card">
+    <h2>{% translate "Preferences" %}</h2>
+    <form method="post" class="tf-form" novalidate>
+      {% csrf_token %}
+      {% include "components/form.html" with form=form %}
+      <button type="submit" class="tf-button">{% translate "Save changes" %}</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

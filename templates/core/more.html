@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "More" %} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{% translate "More" %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <h1>{% translate "More" %}</h1>
+  <div class="tf-card-grid">
+    <a class="tf-card tf-card-link" href="{% url 'profile' %}">
+      <h2>{% translate "Profile and preferences" %}</h2>
+      <p class="tf-muted">{% translate "Name, language and theme." %}</p>
+    </a>
+    {% if is_owner_user %}
+    <a class="tf-card tf-card-link" href="{% url 'business_settings' %}">
+      <h2>{% translate "Business settings" %}</h2>
+      <p class="tf-muted">{% translate "Capacity, buffer, hours and contact details." %}</p>
+    </a>
+    <a class="tf-card tf-card-link" href="{% url 'catalog:service_settings' %}">
+      <h2>{% translate "Services and modules" %}</h2>
+      <p class="tf-muted">{% translate "Catalog items and module enable/disable." %}</p>
+    </a>
+    <a class="tf-card tf-card-link" href="{% url 'employee_list' %}">
+      <h2>{% translate "Employees" %}</h2>
+      <p class="tf-muted">{% translate "Staff records and technician assignment." %}</p>
+    </a>
+    <a class="tf-card tf-card-link" href="{% url 'user_list' %}">
+      <h2>{% translate "Login accounts" %}</h2>
+      <p class="tf-muted">{% translate "Owner and technician sign-in access." %}</p>
+    </a>
+    <a class="tf-card tf-card-link" href="{% url 'audit_list' %}">
+      <h2>{% translate "Audit log" %}</h2>
+      <p class="tf-muted">{% translate "Review sensitive changes." %}</p>
+    </a>
+    {% endif %}
+  </div>
+
+  <section class="tf-card">
+    <h2>{% translate "Install the app" %}</h2>
+    <p class="tf-muted">{% translate "Install TimeFix for a full-screen home-screen experience. The app still needs a connection; offline job entry is not supported." %}</p>
+    <button type="button" class="tf-button tf-button-secondary" data-install-app hidden>
+      {% translate "Install TimeFix" %}
+    </button>
+    <p class="tf-help">
+      {% translate "iPhone or iPad: open in Safari, tap Share, then Add to Home Screen." %}
+    </p>
+  </section>
+</div>
+{% endblock %}

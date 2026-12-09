@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Today" %} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{% translate "Today" %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{% translate "Today" %}</h1>
+      <p class="tf-muted">{{ today|date:"l, d M Y" }}</p>
+    </div>
+    {% if is_owner_user %}
+    <div class="tf-actions">
+      <a class="tf-button tf-button-secondary" href="{% url 'customers:create' %}">{% translate "Add customer" %}</a>
+      <a class="tf-button" href="{% url 'jobs:create' %}">{% translate "New job" %}</a>
+    </div>
+    {% endif %}
+  </div>
+
+  <section class="tf-card tf-capacity">
+    <div class="tf-capacity-head">
+      <h2>{% translate "Daily capacity" %}</h2>
+      <p><strong>{{ used }}</strong> / {{ settings_obj.daily_job_limit }} {% translate "jobs" %}</p>
+    </div>
+    <div class="tf-meter" role="progressbar" aria-valuenow="{{ used }}" aria-valuemin="0" aria-valuemax="{{ settings_obj.daily_job_limit }}">
+      <span style="width: {{ capacity_percent }}%"></span>
+    </div>
+    <p class="tf-muted">
+      {% blocktranslate count counter=remaining %}{{ counter }} slot remaining{% plural %}{{ counter }} slots remaining{% endblocktranslate %}
+      · {% translate "Buffer" %}: {{ settings_obj.buffer_minutes }} {% translate "min" %}
+    </p>
+  </section>
+
+  {% if next_job %}
+  <section class="tf-card tf-next-job">
+    <div class="tf-card-head">
+      <h2>{% translate "Next job" %}</h2>
+      {% include "components/status_badge.html" with status=next_job.status label=next_job.get_status_display %}
+    </div>
+    <p class="tf-next-time">{{ next_job.scheduled_start|date:"H:i" }} · {{ next_job.customer.name }}</p>
+    <p class="tf-muted">{{ next_job.address_snapshot }}</p>
+    <p class="tf-muted">
+      {{ next_job.service_module.name }}
+      {% if next_job.assigned_technician %}· {{ next_job.assigned_technician.full_name }}{% endif %}
+    </p>
+    <div class="tf-actions">
+      <a class="tf-button" href="{% url 'jobs:detail' next_job.pk %}">{% translate "Open job" %}</a>
+      <a class="tf-button tf-button-secondary" href="tel:{{ next_job.customer.phone }}">{% translate "Call customer" %}</a>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="tf-card">
+    <div class="tf-card-head">
+      <h2>{% translate "Today's schedule" %}</h2>
+      <span class="tf-muted">{{ completed_today }} {% translate "completed" %}</span>
+    </div>
+    <ul class="tf-timeline">
+      {% for job in jobs %}
+      <li class="tf-timeline-item">
+        <div class="tf-timeline-time">
+          {% if job.scheduled_start %}{{ job.scheduled_start|date:"H:i" }}{% else %}—{% endif %}
+        </div>
+        <div class="tf-timeline-body">
+          <a href="{% url 'jobs:detail' job.pk %}" class="tf-timeline-title">{{ job.job_number }} · {{ job.customer.name }}</a>
+          <p class="tf-muted">{{ job.service_module.name }} · {{ job.estimated_duration_minutes }} {% translate "min" %}{% if job.assigned_technician %} · {{ job.assigned_technician.full_name }}{% endif %}</p>
+        </div>
+        {% include "components/status_badge.html" with status=job.status label=job.get_status_display %}
+      </li>
+      {% empty %}
+      <li class="tf-muted">{% translate "No jobs scheduled today." %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% if is_owner_user %}
+  <div class="tf-two-col">
+    <section class="tf-card">
+      <h2>{% translate "Needs attention" %}</h2>
+      <ul class="tf-attention-list">
+        {% for kind, job in attention %}
+        <li>
+          {% if kind == "late" %}
+          <span class="tf-badge tf-badge--warning">{% translate "Delayed" %}</span>
+          {% else %}
+          <span class="tf-badge tf-badge--requested">{% translate "Override" %}</span>
+          {% endif %}
+          <a href="{% url 'jobs:detail' job.pk %}">{{ job.job_number }} · {{ job.customer.name }}</a>
+        </li>
+        {% empty %}
+        <li class="tf-muted">{% translate "Nothing urgent right now." %}</li>
+        {% endfor %}
+        {% for job in unscheduled %}
+        <li>
+          <span class="tf-badge tf-badge--requested">{% translate "Unscheduled" %}</span>
+          <a href="{% url 'jobs:detail' job.pk %}">{{ job.job_number }} · {{ job.customer.name }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="tf-card">
+      <h2>{% translate "Quick actions" %}</h2>
+      <ul class="tf-link-list">
+        <li><a href="{% url 'jobs:create' %}">{% translate "Create a job" %}</a></li>
+        <li><a href="{% url 'customers:create' %}">{% translate "Add a customer" %}</a></li>
+        <li><a href="{% url 'jobs:list' %}">{% translate "Open the job list" %}</a></li>
+      </ul>
+    </section>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,9 +1,10 @@
 # AGENTS.md — TimeFix Coding Agent Entry Point
 
 **Read this file first. Then read the canonical docs before touching code.**
-The Phase 0 blueprint is approved and **Milestone 1 — Project Foundation** is
-implemented. Do not start the next milestone until the owner reviews M1 and
-gives explicit approval.
+The Phase 0 blueprint is approved and **Milestone 2 — roadmap Phase 1 + Phase 2**
+is implemented (auth, employees, settings, modules, customers, UI shell, i18n,
+audit, PWA, backup, catalog, jobs, scheduling, lifecycle, dashboard).
+Do not start Phase 3 until the owner reviews M2 and gives explicit approval.
 
 ## Required Reading Order
 
@@ -60,12 +61,20 @@ assumptions in `docs/OPEN_QUESTIONS.md`.
 - Tests: `.venv/bin/pytest` (PostgreSQL required)
 - Lint/format: `.venv/bin/ruff check .` / `.venv/bin/ruff format .`
 - Django checks: `.venv/bin/python manage.py check`; production:
-  `DJANGO_SETTINGS_MODULE=config.settings.prod .venv/bin/python manage.py check --deploy`
+  `ENVIRONMENT=production DEBUG=False .venv/bin/python manage.py check --deploy`
 - Migrations: `.venv/bin/python manage.py makemigrations` /
-  `.venv/bin/python manage.py migrate`
+  `.venv/bin/python manage.py migrate`; drift check:
+  `.venv/bin/python manage.py makemigrations --check --dry-run`
+- First owner account: `.venv/bin/python manage.py bootstrap_owner`
+- Translations: `.venv/bin/python scripts/translations.py` (refreshes
+  `locale/bn/LC_MESSAGES/django.po` and compiles `django.mo` via `pybabel`)
+- Backup/restore: `deploy/backup/backup.sh` / `deploy/backup/restore.sh`
+  (see `deploy/backup/README.md`; never restore over live data without approval)
+- CI: `.github/workflows/ci.yml` runs lint, Django checks, migration drift,
+  tests, and the CSS build against PostgreSQL 16
 - CSS build: `npm ci` then `npm run build` (source: `assets/css/input.css`;
   output: `static/css/app.css`)
-- Static files (prod): `DJANGO_SETTINGS_MODULE=config.settings.prod .venv/bin/python manage.py collectstatic --noinput`
+- Static files (prod): `ENVIRONMENT=production .venv/bin/python manage.py collectstatic --noinput`
 - Never run destructive production commands from a coding session.
 
 When commands change, update this file in the same change.

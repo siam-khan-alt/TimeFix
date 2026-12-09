@@ -9,6 +9,7 @@ from apps.core.models import AuditLog
 from apps.jobs.models import Job
 from apps.services.ac.models import ACJobInfo
 from apps.services.electrical.models import ElectricalJobInfo
+from apps.services.refrigerator.models import RefrigerationJobInfo
 
 DETAILS_URL = "jobs:module_details"
 
@@ -36,6 +37,21 @@ def _ac_payload(**overrides):
         "cleaning_done": "on",
         "electrical_check": "Voltage stable, earthing OK",
         "notes": "Drain line cleared.",
+    }
+    data.update(overrides)
+    return data
+
+
+def _fridge_payload(**overrides):
+    data = {
+        "appliance_type": "fridge",
+        "brand": "Walton",
+        "model": "WFC-3A7",
+        "gas_type": "R134a",
+        "pressure_readings": "Low 20 psi",
+        "leak_test_result": "No leak found",
+        "compressor_check": "Running, starting relay OK",
+        "notes": "Cooling restored.",
     }
     data.update(overrides)
     return data
@@ -90,8 +106,8 @@ def test_invalid_extension_rerenders_detail_with_errors(owner_client, job_creato
 
 @pytest.mark.django_db
 def test_other_module_has_no_details_form(owner_client, job_creator):
-    fridge_module = ServiceModule.objects.get(code="refrigerator")
-    job = job_creator(service_module=fridge_module, scheduled_start=None)
+    plumbing_module = ServiceModule.objects.get(code="plumbing")
+    job = job_creator(service_module=plumbing_module, scheduled_start=None)
 
     response = owner_client.get(reverse("jobs:detail", args=[job.pk]))
     assert response.status_code == 200
@@ -219,3 +235,59 @@ def test_electrical_payload_never_writes_electrical_extension_on_ac_job(owner_cl
     assert response.status_code == 302
     assert not ElectricalJobInfo.objects.filter(job=job).exists()
     assert ACJobInfo.objects.filter(job=job).exists()
+
+
+@pytest.mark.django_db
+def test_refrigeration_section_renders_on_detail(owner_client, job_creator):
+    module = ServiceModule.objects.get(code="refrigerator")
+    job = job_creator(service_module=module, scheduled_start=None)
+    response = owner_client.get(reverse("jobs:detail", args=[job.pk]))
+    assert response.status_code == 200
+    assert b"Refrigeration details" in response.content
+    assert b'name="brand"' in response.content
+    assert b'name="compressor_check"' in response.content
+    assert b"Electrical details" not in response.content
+
+
+@pytest.mark.django_db
+def test_refrigeration_extension_creates_and_updates(owner_client, job_creator):
+    module = ServiceModule.objects.get(code="refrigerator")
+    job = job_creator(service_module=module, scheduled_start=None)
+
+    response = owner_client.post(reverse(DETAILS_URL, args=[job.pk]), _fridge_payload())
+    assert response.status_code == 302
+    info = RefrigerationJobInfo.objects.get(job=job)
+    assert info.brand == "Walton"
+    assert info.gas_type == "R134a"
+    assert (
+        AuditLog.objects.filter(entity_type="services_refrigerator.RefrigerationJobInfo").count()
+        == 1
+    )
+
+    response = owner_client.post(
+        reverse(DETAILS_URL, args=[job.pk]),
+        _fridge_payload(brand="Samsung", leak_test_result="Micro leak repaired"),
+    )
+    assert response.status_code == 302
+    assert RefrigerationJobInfo.objects.filter(job=job).count() == 1
+    info.refresh_from_db()
+    assert info.brand == "Samsung"
+    assert info.leak_test_result == "Micro leak repaired"
+
+
+@pytest.mark.django_db
+def test_refrigeration_extension_model_rejects_wrong_module(job_creator):
+    job = job_creator(scheduled_start=None)
+    info = RefrigerationJobInfo(job=job)
+    with pytest.raises(ValidationError):
+        info.full_clean()
+
+
+@pytest.mark.django_db
+def test_refrigeration_checklist_seeded_on_job_creation(job_creator):
+    module = ServiceModule.objects.get(code="refrigerator")
+    job = job_creator(service_module=module, scheduled_start=None)
+    labels = list(job.tasks.values_list("label", flat=True))
+    assert len(labels) == 7
+    assert "Cooling complaint and model confirmed" in labels
+    assert "Gas type recorded" in labels

@@ -643,6 +643,36 @@ BENGALI: dict[str, str] = {
     "Leak test completed": "লিক টেস্ট সম্পন্ন",
     "Cooling test completed": "কুলিং টেস্ট সম্পন্ন",
     "Bracket, level and vacuum steps recorded": "ব্র্যাকেট, লেভেল ও ভ্যাকুয়াম ধাপ লিপিবদ্ধ",
+    # Phase 3 — Refrigerator module details.
+    "Refrigerator": "রেফ্রিজারেটর",
+    "Refrigerator module": "রেফ্রিজারেটর মডিউল",
+    "Refrigeration details": "রেফ্রিজারেশনের বিবরণ",
+    "Save refrigeration details": "রেফ্রিজারেশনের বিবরণ সংরক্ষণ করুন",
+    "Appliance readings and checks for this refrigeration job.": (
+        "এই রেফ্রিজারেশন কাজের যন্ত্রের রিডিং ও যাচাই।"
+    ),
+    "Refrigeration details cannot be attached to a %(module)s job.": (
+        "রেফ্রিজারেশনের বিবরণ %(module)s কাজে সংযুক্ত করা যাবে না।"
+    ),
+    "refrigeration job info": "রেফ্রিজারেশন কাজের তথ্য",
+    "Appliance type": "যন্ত্রের ধরন",
+    "appliance type": "যন্ত্রের ধরন",
+    "Brand": "ব্র্যান্ড",
+    "Model": "মডেল",
+    "model": "মডেল",
+    "Leak test result": "লিক টেস্টের ফলাফল",
+    "leak test result": "লিক টেস্টের ফলাফল",
+    "Compressor check": "কম্প্রেসর যাচাই",
+    "compressor check": "কম্প্রেসর যাচাই",
+    "e.g. fridge, freezer": "যেমন: ফ্রিজ, ফ্রিজার",
+    "e.g. R134a, R600a": "যেমন: R134a, R600a",
+    "Cooling complaint and model confirmed": "কুলিং সমস্যা ও মডেল নিশ্চিত করা হয়েছে",
+    "Door seals and condenser inspected": "ডোর সিল ও কনডেনসার পরীক্ষা করা হয়েছে",
+    "Pressure test completed": "প্রেসার টেস্ট সম্পন্ন",
+    "Leak test done before and after charging": "চার্জিংয়ের আগে ও পরে লিক টেস্ট করা হয়েছে",
+    "Cooling verified": "কুলিং যাচাই করা হয়েছে",
+    "Gas type recorded": "গ্যাসের ধরন লিপিবদ্ধ করা হয়েছে",
+    "Demonstrated the result to the customer": "গ্রাহককে ফলাফল দেখানো হয়েছে",
     # Previously untranslated leftovers.
     "Catalog item status changed.": "ক্যাটালগ আইটেমের অবস্থা পরিবর্তন হয়েছে।",
     "default labor charge": "ডিফল্ট শ্রম চার্জ",

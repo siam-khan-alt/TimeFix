@@ -123,6 +123,12 @@ msgstr "বিকল্প মোবাইল"
 msgid "Append-only records of sensitive changes."
 msgstr "সংবেদনশীল পরিবর্তনের অপরিবর্তনীয় রেকর্ড।"
 
+msgid "Appliance readings and checks for this refrigeration job."
+msgstr "এই রেফ্রিজারেশন কাজের যন্ত্রের রিডিং ও যাচাই।"
+
+msgid "Appliance type"
+msgstr "যন্ত্রের ধরন"
+
 msgid "Apply"
 msgstr "প্রয়োগ"
 
@@ -173,6 +179,9 @@ msgstr "বাংলা"
 
 msgid "Bracket, level and vacuum steps recorded"
 msgstr "ব্র্যাকেট, লেভেল ও ভ্যাকুয়াম ধাপ লিপিবদ্ধ"
+
+msgid "Brand"
+msgstr "ব্র্যান্ড"
 
 msgid "Breaker rating appropriate"
 msgstr "ব্রেকারের রেটিং যথাযথ"
@@ -279,6 +288,9 @@ msgstr "সম্পন্নতা সংশোধিত"
 msgid "Completion time cannot be before the start time."
 msgstr "শেষ সময় শুরুর সময়ের আগে হতে পারে না।"
 
+msgid "Compressor check"
+msgstr "কম্প্রেসর যাচাই"
+
 msgid "Confirm appointment"
 msgstr "অ্যাপয়েন্টমেন্ট নিশ্চিত করুন"
 
@@ -297,8 +309,14 @@ msgstr "যোগাযোগ"
 msgid "Contract"
 msgstr "চুক্তিভিত্তিক"
 
+msgid "Cooling complaint and model confirmed"
+msgstr "কুলিং সমস্যা ও মডেল নিশ্চিত করা হয়েছে"
+
 msgid "Cooling test completed"
 msgstr "কুলিং টেস্ট সম্পন্ন"
+
+msgid "Cooling verified"
+msgstr "কুলিং যাচাই করা হয়েছে"
 
 msgid "Core"
 msgstr "মূল"
@@ -393,6 +411,9 @@ msgstr "মুছুন"
 msgid "Demo mode: fill the demo phone number and password in one tap, then press Sign in."
 msgstr "ডেমো মোড: এক ট্যাপে ডেমো মোবাইল নম্বর ও পাসওয়ার্ড বসান, তারপর সাইন ইন চাপুন।"
 
+msgid "Demonstrated the result to the customer"
+msgstr "গ্রাহককে ফলাফল দেখানো হয়েছে"
+
 msgid "Describe the problem before saving the job."
 msgstr "কাজ সংরক্ষণের আগে সমস্যা লিখুন।"
 
@@ -416,6 +437,9 @@ msgstr "ছাড়"
 
 msgid "Done"
 msgstr "সম্পন্ন"
+
+msgid "Door seals and condenser inspected"
+msgstr "ডোর সিল ও কনডেনসার পরীক্ষা করা হয়েছে"
 
 msgid "Drain line checked"
 msgstr "ড্রেন লাইন যাচাই করা হয়েছে"
@@ -525,6 +549,9 @@ msgstr "পূর্ণকালীন"
 msgid "Gas type"
 msgstr "গ্যাসের ধরন"
 
+msgid "Gas type recorded"
+msgstr "গ্যাসের ধরন লিপিবদ্ধ করা হয়েছে"
+
 msgid "Go to today"
 msgstr "আজকের পাতায় যান"
 
@@ -603,6 +630,12 @@ msgstr "সর্বশেষ লগইন"
 msgid "Leak test completed"
 msgstr "লিক টেস্ট সম্পন্ন"
 
+msgid "Leak test done before and after charging"
+msgstr "চার্জিংয়ের আগে ও পরে লিক টেস্ট করা হয়েছে"
+
+msgid "Leak test result"
+msgstr "লিক টেস্টের ফলাফল"
+
 msgid "Leave blank to use the customer's primary address."
 msgstr "খালি রাখলে গ্রাহকের প্রধান ঠিকানা ব্যবহৃত হবে।"
 
@@ -638,6 +671,9 @@ msgstr "পথে আছেন"
 
 msgid "Mark no show"
 msgstr "গ্রাহক অনুপস্থিত চিহ্নিত করুন"
+
+msgid "Model"
+msgstr "মডেল"
 
 msgid "Module"
 msgstr "মডিউল"
@@ -861,6 +897,9 @@ msgstr "প্রেসার রিডিং লিপিবদ্ধ"
 msgid "Pressure readings"
 msgstr "প্রেসার রিডিং"
 
+msgid "Pressure test completed"
+msgstr "প্রেসার টেস্ট সম্পন্ন"
+
 msgid "Previous"
 msgstr "আগের"
 
@@ -905,6 +944,18 @@ msgstr "রেফারেল"
 
 msgid "Refresh"
 msgstr "রিফ্রেশ"
+
+msgid "Refrigeration details"
+msgstr "রেফ্রিজারেশনের বিবরণ"
+
+msgid "Refrigeration details cannot be attached to a %(module)s job."
+msgstr "রেফ্রিজারেশনের বিবরণ %(module)s কাজে সংযুক্ত করা যাবে না।"
+
+msgid "Refrigerator"
+msgstr "রেফ্রিজারেটর"
+
+msgid "Refrigerator module"
+msgstr "রেফ্রিজারেটর মডিউল"
 
 msgid "Related settings"
 msgstr "সংশ্লিষ্ট সেটিংস"
@@ -980,6 +1031,9 @@ msgstr "বিদ্যুতের বিবরণ সংরক্ষণ কর
 
 msgid "Save job"
 msgstr "কাজ সংরক্ষণ"
+
+msgid "Save refrigeration details"
+msgstr "রেফ্রিজারেশনের বিবরণ সংরক্ষণ করুন"
 
 msgid "Save settings"
 msgstr "সেটিংস সংরক্ষণ"
@@ -1290,6 +1344,9 @@ msgstr "পরে"
 msgid "alternate phone"
 msgstr "বিকল্প মোবাইল"
 
+msgid "appliance type"
+msgstr "যন্ত্রের ধরন"
+
 msgid "archived at"
 msgstr "সংরক্ষণের সময়"
 
@@ -1361,6 +1418,9 @@ msgstr "সম্পন্ন"
 
 msgid "completed at"
 msgstr "সম্পন্নের সময়"
+
+msgid "compressor check"
+msgstr "কম্প্রেসর যাচাই"
 
 msgid "created by"
 msgstr "তৈরি করেছেন"
@@ -1446,11 +1506,17 @@ msgstr "সম্পন্ন"
 msgid "done at"
 msgstr "সম্পন্নের সময়"
 
+msgid "e.g. R134a, R600a"
+msgstr "যেমন: R134a, R600a"
+
 msgid "e.g. R32, R410A, R22"
 msgstr "যেমন: R32, R410A, R22"
 
 msgid "e.g. concealed, surface"
 msgstr "যেমন: কনসিলড, সারফেস"
+
+msgid "e.g. fridge, freezer"
+msgstr "যেমন: ফ্রিজ, ফ্রিজার"
 
 msgid "e.g. install, service, repair, diagnose"
 msgstr "যেমন: ইনস্টল, সার্ভিস, মেরামত, ডায়াগনোজ"
@@ -1578,11 +1644,17 @@ msgstr "সর্বশেষ নম্বর"
 msgid "last reschedule reason"
 msgstr "সর্বশেষ সময় পরিবর্তনের কারণ"
 
+msgid "leak test result"
+msgstr "লিক টেস্টের ফলাফল"
+
 msgid "login account"
 msgstr "লগইন অ্যাকাউন্ট"
 
 msgid "min"
 msgstr "মিনিট"
+
+msgid "model"
+msgstr "মডেল"
 
 msgid "model / specification"
 msgstr "মডেল / স্পেসিফিকেশন"
@@ -1640,6 +1712,9 @@ msgstr "কোটেশনের শর্ত"
 
 msgid "reason"
 msgstr "কারণ"
+
+msgid "refrigeration job info"
+msgstr "রেফ্রিজারেশন কাজের তথ্য"
 
 msgid "reschedule count"
 msgstr "সময় পরিবর্তনের সংখ্যা"

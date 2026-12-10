@@ -22,4 +22,23 @@ urlpatterns = [
     path("invoices/<int:pk>/payments/new/", views.payment_create, name="payment_create"),
     path("invoices/<int:pk>/refunds/new/", views.refund_create, name="refund_create"),
     path("jobs/<int:job_pk>/invoice/", views.job_invoice_generate, name="job_invoice"),
+    path("expenses/", views.expense_list, name="expense_list"),
+    path("expenses/new/", views.expense_create, name="expense_create"),
+    path("expenses/<int:pk>/edit/", views.expense_edit, name="expense_edit"),
+    path(
+        "expenses/categories/",
+        views.expense_category_list,
+        name="expense_category_list",
+    ),
+    path(
+        "expenses/categories/new/",
+        views.expense_category_create,
+        name="expense_category_create",
+    ),
+    path(
+        "expenses/categories/<int:pk>/edit/",
+        views.expense_category_edit,
+        name="expense_category_edit",
+    ),
+    path("summary/", views.financial_summary, name="summary"),
 ]

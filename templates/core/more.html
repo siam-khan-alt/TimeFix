@@ -29,6 +29,14 @@
       <h2>{% translate "Invoices" %}</h2>
       <p class="tf-muted">{% translate "Bills, payments, refunds and outstanding balances." %}</p>
     </a>
+    <a class="tf-card tf-card-link" href="{% url 'finance:expense_list' %}">
+      <h2>{% translate "Expenses" %}</h2>
+      <p class="tf-muted">{% translate "Direct job costs and operating expenses." %}</p>
+    </a>
+    <a class="tf-card tf-card-link" href="{% url 'finance:summary' %}">
+      <h2>{% translate "Financial summary" %}</h2>
+      <p class="tf-muted">{% translate "Revenue, costs, profit and receivables." %}</p>
+    </a>
     <a class="tf-card tf-card-link" href="{% url 'employee_list' %}">
       <h2>{% translate "Employees" %}</h2>
       <p class="tf-muted">{% translate "Staff records and technician assignment." %}</p>

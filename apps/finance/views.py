@@ -1,24 +1,39 @@
 from __future__ import annotations
 
+from datetime import timedelta
+
 from django.contrib import messages
 from django.core.paginator import Paginator
-from django.db.models import Q
+from django.db.models import Q, Sum
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
+from apps.core.models import AuditLog
 from apps.core.permissions import owner_required
+from apps.core.services.audit import record_audit, snapshot
 from apps.finance.forms import (
+    ExpenseCategoryForm,
+    ExpenseFilterForm,
+    ExpenseForm,
     InvoiceEditForm,
     InvoiceFilterForm,
     InvoiceLineFormSet,
     PaymentForm,
     QuotationForm,
     QuotationLineFormSet,
+    SummaryPeriodForm,
     VoidInvoiceForm,
 )
-from apps.finance.models import Invoice, Quotation
+from apps.finance.models import Expense, ExpenseCategory, Invoice, Quotation
+from apps.finance.money import money
 from apps.finance.services.exceptions import FinanceError
+from apps.finance.services.expenses import (
+    create_expense,
+    parts_expense_conflict,
+    update_expense,
+)
 from apps.finance.services.invoices import (
     generate_draft_invoice,
     issue_invoice,
@@ -33,6 +48,7 @@ from apps.finance.services.quotations import (
     set_status,
     update_quotation,
 )
+from apps.finance.services.reports import expense_breakdown, invoice_period_jobs, period_summary
 
 
 def _line_rows(formset):
@@ -440,3 +456,244 @@ def job_invoice_generate(request, job_pk: int):
     invoice = generate_draft_invoice(job, actor=request.user, request=request)
     messages.success(request, _("Invoice draft ready."))
     return redirect("finance:invoice_detail", pk=invoice.pk)
+
+
+def _expense_queryset(request):
+    form = ExpenseFilterForm(request.GET or None)
+    expenses = Expense.objects.select_related("category", "job", "employee", "recorded_by")
+    if form.is_valid():
+        query = form.cleaned_data.get("q")
+        category = form.cleaned_data.get("category")
+        scope = form.cleaned_data.get("scope")
+        date_from = form.cleaned_data.get("date_from")
+        date_to = form.cleaned_data.get("date_to")
+        if query:
+            expenses = expenses.filter(
+                Q(description__icontains=query)
+                | Q(paid_to__icontains=query)
+                | Q(job__job_number__icontains=query)
+                | Q(category__name__icontains=query)
+            )
+        if category:
+            expenses = expenses.filter(category=category)
+        if scope == "direct":
+            expenses = expenses.filter(job__isnull=False)
+        elif scope == "operating":
+            expenses = expenses.filter(job__isnull=True)
+        if date_from:
+            expenses = expenses.filter(expense_date__gte=date_from)
+        if date_to:
+            expenses = expenses.filter(expense_date__lte=date_to)
+    return form, expenses.order_by("-expense_date", "-id")
+
+
+@owner_required
+@require_GET
+def expense_list(request):
+    form, expenses = _expense_queryset(request)
+    direct_total = money(
+        expenses.filter(job__isnull=False).aggregate(total=Sum("amount"))["total"] or 0
+    )
+    operating_total = money(
+        expenses.filter(job__isnull=True).aggregate(total=Sum("amount"))["total"] or 0
+    )
+    paginator = Paginator(expenses, 25)
+    page = paginator.get_page(request.GET.get("page"))
+    query = request.GET.copy()
+    query.pop("page", None)
+    return render(
+        request,
+        "finance/expense_list.html",
+        {
+            "form": form,
+            "page_obj": page,
+            "total": paginator.count,
+            "direct_total": direct_total,
+            "operating_total": operating_total,
+            "grand_total": money(direct_total + operating_total),
+            "querystring": query.urlencode(),
+        },
+    )
+
+
+def _expense_form_data(form):
+    return {
+        "expense_date": form.cleaned_data["expense_date"],
+        "category": form.cleaned_data["category"],
+        "amount": form.cleaned_data["amount"],
+        "paid_to": form.cleaned_data.get("paid_to", ""),
+        "method": form.cleaned_data.get("method", "cash"),
+        "description": form.cleaned_data.get("description", ""),
+        "job": form.cleaned_data.get("job"),
+        "employee": form.cleaned_data.get("employee"),
+    }
+
+
+def _warn_parts_duplicate(request, expense):
+    if parts_expense_conflict(expense.job, expense.category):
+        messages.warning(
+            request,
+            _(
+                "This job already records business-purchased parts. "
+                "Do not count the same purchase twice as a parts expense."
+            ),
+        )
+
+
+@owner_required
+@require_http_methods(["GET", "POST"])
+def expense_create(request):
+    form = ExpenseForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        try:
+            expense = create_expense(
+                **_expense_form_data(form), actor=request.user, request=request
+            )
+        except FinanceError as error:
+            form.add_error(None, str(error))
+        else:
+            messages.success(request, _("Expense recorded."))
+            _warn_parts_duplicate(request, expense)
+            return redirect("finance:expense_list")
+    return render(
+        request,
+        "finance/expense_form.html",
+        {"form": form, "title": _("New expense"), "is_edit": False},
+    )
+
+
+@owner_required
+@require_http_methods(["GET", "POST"])
+def expense_edit(request, pk: int):
+    expense = get_object_or_404(Expense, pk=pk)
+    form = ExpenseForm(request.POST or None, instance=expense)
+    if request.method == "POST" and form.is_valid():
+        try:
+            expense = update_expense(
+                expense, **_expense_form_data(form), actor=request.user, request=request
+            )
+        except FinanceError as error:
+            form.add_error(None, str(error))
+        else:
+            messages.success(request, _("Expense updated."))
+            _warn_parts_duplicate(request, expense)
+            return redirect("finance:expense_list")
+    return render(
+        request,
+        "finance/expense_form.html",
+        {"form": form, "expense": expense, "title": _("Edit expense"), "is_edit": True},
+    )
+
+
+@owner_required
+@require_GET
+def expense_category_list(request):
+    categories = ExpenseCategory.objects.all()
+    return render(
+        request,
+        "finance/expense_category_list.html",
+        {"categories": categories},
+    )
+
+
+@owner_required
+@require_http_methods(["GET", "POST"])
+def expense_category_create(request):
+    form = ExpenseCategoryForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        category = form.save()
+        record_audit(
+            action=AuditLog.Action.CREATE,
+            entity_type="finance.ExpenseCategory",
+            entity_id=category.pk,
+            actor=request.user,
+            after=snapshot(category, ["name", "is_active", "sort_order"]),
+            request=request,
+        )
+        messages.success(request, _("Expense category created."))
+        return redirect("finance:expense_category_list")
+    return render(
+        request,
+        "finance/expense_category_form.html",
+        {"form": form, "title": _("New expense category"), "is_edit": False},
+    )
+
+
+@owner_required
+@require_http_methods(["GET", "POST"])
+def expense_category_edit(request, pk: int):
+    category = get_object_or_404(ExpenseCategory, pk=pk)
+    form = ExpenseCategoryForm(request.POST or None, instance=category)
+    if request.method == "POST" and form.is_valid():
+        before = snapshot(category, ["name", "is_active", "sort_order"])
+        category = form.save()
+        record_audit(
+            action=AuditLog.Action.UPDATE,
+            entity_type="finance.ExpenseCategory",
+            entity_id=category.pk,
+            actor=request.user,
+            before=before,
+            after=snapshot(category, ["name", "is_active", "sort_order"]),
+            request=request,
+        )
+        messages.success(request, _("Expense category updated."))
+        return redirect("finance:expense_category_list")
+    return render(
+        request,
+        "finance/expense_category_form.html",
+        {"form": form, "category": category, "title": _("Edit expense category"), "is_edit": True},
+    )
+
+
+def _month_start(day):
+    return day.replace(day=1)
+
+
+def _previous_month_start(day):
+    first = _month_start(day)
+    if first.month == 1:
+        return first.replace(year=first.year - 1, month=12)
+    return first.replace(month=first.month - 1)
+
+
+def _previous_month_end(day):
+    return _month_start(day) - timedelta(days=1)
+
+
+@owner_required
+@require_GET
+def financial_summary(request):
+    today = timezone.localdate()
+    period = request.GET.get("period", "this_month")
+    form = SummaryPeriodForm(request.GET or None)
+    start = form.cleaned_data.get("start") if form.is_valid() else None
+    end = form.cleaned_data.get("end") if form.is_valid() else None
+    if start is None or end is None:
+        if period == "last_month":
+            start = _previous_month_start(today)
+            end = _previous_month_end(today)
+        elif period == "this_year":
+            start = today.replace(month=1, day=1)
+            end = today
+        elif period == "last_30_days":
+            start = today - timedelta(days=29)
+            end = today
+        else:
+            period = "this_month"
+            start = _month_start(today)
+            end = today
+    else:
+        period = "custom"
+
+    summary = period_summary(start, end)
+    return render(
+        request,
+        "finance/summary.html",
+        {
+            "form": form,
+            "period": period,
+            "summary": summary,
+            "breakdown": expense_breakdown(start, end),
+            "job_profits": invoice_period_jobs(start, end, limit=10),
+        },
+    )

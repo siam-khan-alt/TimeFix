@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ title }} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{{ title }}</h1>
+      {% if is_edit %}<p class="tf-muted">{{ expense.expense_date|date:"d M Y" }} · ৳ {{ expense.amount }}</p>{% endif %}
+    </div>
+    <a class="tf-button tf-button-secondary" href="{% url 'finance:expense_list' %}">{% translate "Cancel" %}</a>
+  </div>
+
+  <form method="post" class="tf-form tf-card">
+    {% csrf_token %}
+    {% include "components/form.html" with form=form %}
+    <p class="tf-help">
+      {% translate "An expense linked to a job counts as a direct job cost. Others are operating expenses." %}
+    </p>
+    <div class="tf-actions">
+      <button type="submit" class="tf-button">
+        {% if is_edit %}{% translate "Save changes" %}{% else %}{% translate "Record expense" %}{% endif %}
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

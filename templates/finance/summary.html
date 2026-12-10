@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Financial summary" %} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{% translate "Financial summary" %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{% translate "Financial summary" %}</h1>
+      <p class="tf-muted">{{ summary.start|date:"d M Y" }} – {{ summary.end|date:"d M Y" }}</p>
+    </div>
+    <div class="tf-actions">
+      <a class="tf-button tf-button-secondary" href="{% url 'finance:expense_list' %}">{% translate "Expenses" %}</a>
+      <a class="tf-button tf-button-secondary" href="{% url 'finance:invoice_list' %}">{% translate "Invoices" %}</a>
+    </div>
+  </div>
+
+  <div class="tf-actions">
+    <a class="tf-button tf-button-sm {% if period == 'this_month' %}{% else %}tf-button-ghost{% endif %}" href="?period=this_month">{% translate "This month" %}</a>
+    <a class="tf-button tf-button-sm {% if period == 'last_month' %}{% else %}tf-button-ghost{% endif %}" href="?period=last_month">{% translate "Last month" %}</a>
+    <a class="tf-button tf-button-sm {% if period == 'last_30_days' %}{% else %}tf-button-ghost{% endif %}" href="?period=last_30_days">{% translate "Last 30 days" %}</a>
+    <a class="tf-button tf-button-sm {% if period == 'this_year' %}{% else %}tf-button-ghost{% endif %}" href="?period=this_year">{% translate "This year" %}</a>
+  </div>
+
+  <form method="get" class="tf-filter-bar">
+    <input type="hidden" name="period" value="custom">
+    {% if form.errors %}
+    <div class="tf-alert tf-alert--danger" role="alert">
+      {% for field, errors in form.errors.items %}{% for error in errors %}<p>{{ error }}</p>{% endfor %}{% endfor %}
+    </div>
+    {% endif %}
+    <div>
+      <label for="{{ form.start.id_for_label }}">{{ form.start.label }}</label>
+      {{ form.start }}
+    </div>
+    <div>
+      <label for="{{ form.end.id_for_label }}">{{ form.end.label }}</label>
+      {{ form.end }}
+    </div>
+    <button type="submit" class="tf-button tf-button-secondary tf-button-sm">{% translate "Apply" %}</button>
+  </form>
+
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <section class="tf-card">
+      <h2>{% translate "Invoiced revenue" %}</h2>
+      <p class="text-2xl font-semibold">৳ {{ summary.invoiced_revenue }}</p>
+      <p class="tf-muted">{% blocktranslate count counter=summary.invoice_count %}{{ counter }} invoice issued{% plural %}{{ counter }} invoices issued{% endblocktranslate %}</p>
+    </section>
+    <section class="tf-card">
+      <h2>{% translate "Refunds" %}</h2>
+      <p class="text-2xl font-semibold">৳ {{ summary.refunds }}</p>
+      <p class="tf-muted">{% translate "Refunds issued in this period." %}</p>
+    </section>
+    <section class="tf-card">
+      <h2>{% translate "Net revenue" %}</h2>
+      <p class="text-2xl font-semibold">৳ {{ summary.net_revenue }}</p>
+      <p class="tf-muted">{% translate "Invoiced revenue minus refunds." %}</p>
+    </section>
+    <section class="tf-card">
+      <h2>{% translate "Cash collected" %}</h2>
+      <p class="text-2xl font-semibold">৳ {{ summary.cash_collected }}</p>
+      <p class="tf-muted">{% translate "Payments minus refunds. This is cash-flow, not profit." %}</p>
+    </section>
+    <section class="tf-card">
+      <h2>{% translate "Direct job costs" %}</h2>
+      <p class="text-2xl font-semibold">৳ {{ summary.direct_costs }}</p>
+      <p class="tf-muted">{% translate "Business parts and job-linked expenses." %}</p>
+    </section>
+    <section class="tf-card">
+      <h2>{% translate "Gross profit" %}</h2>
+      <p class="text-2xl font-semibold">৳ {{ summary.gross_profit }}</p>
+      <p class="tf-muted">{% translate "Net revenue minus direct job costs." %}</p>
+    </section>
+    <section class="tf-card">
+      <h2>{% translate "Operating expenses" %}</h2>
+      <p class="text-2xl font-semibold">৳ {{ summary.operating_expenses }}</p>
+      <p class="tf-muted">{% translate "Expenses not linked to a job." %}</p>
+    </section>
+    <section class="tf-card">
+      <h2>{% translate "Net profit" %}</h2>
+      <p class="text-2xl font-semibold">৳ {{ summary.net_profit }}</p>
+      <p class="tf-muted">{% translate "Gross profit minus operating expenses." %}</p>
+    </section>
+    <section class="tf-card">
+      <h2>{% translate "Receivables" %}</h2>
+      <p class="text-2xl font-semibold">৳ {{ summary.receivables }}</p>
+      <p class="tf-muted">{% translate "Outstanding balances right now." %}</p>
+    </section>
+  </div>
+
+  <section class="tf-card">
+    <div class="tf-card-head">
+      <h2>{% translate "Expenses by category" %}</h2>
+      <span class="tf-muted">{% translate "Direct costs follow the invoice period." %}</span>
+    </div>
+    <div class="tf-table-wrap">
+      <table class="tf-table">
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Category" %}</th>
+            <th scope="col">{% translate "Direct job costs" %}</th>
+            <th scope="col">{% translate "Operating" %}</th>
+            <th scope="col">{% translate "Total" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in breakdown %}
+          <tr>
+            <td>{{ row.category.name }}</td>
+            <td>৳ {{ row.direct }}</td>
+            <td>৳ {{ row.operating }}</td>
+            <td>৳ {{ row.total }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4" class="tf-empty-cell">{% translate "No expenses in this period." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tf-card">
+    <div class="tf-card-head">
+      <h2>{% translate "Job profit" %}</h2>
+      <span class="tf-muted">{% translate "Jobs invoiced in this period." %}</span>
+    </div>
+    <div class="tf-table-wrap">
+      <table class="tf-table">
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Job" %}</th>
+            <th scope="col">{% translate "Customer" %}</th>
+            <th scope="col">{% translate "Net revenue" %}</th>
+            <th scope="col">{% translate "Direct cost" %}</th>
+            <th scope="col">{% translate "Profit" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in job_profits %}
+          <tr>
+            <td><a href="{% url 'jobs:detail' row.job.pk %}">{{ row.job.job_number }}</a></td>
+            <td>{{ row.job.customer.name }}</td>
+            <td>৳ {{ row.net_revenue }}</td>
+            <td>৳ {{ row.direct_cost }}</td>
+            <td>৳ {{ row.gross_profit }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5" class="tf-empty-cell">{% translate "No issued invoices in this period." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="tf-help">
+    {% translate "Customer-purchased parts are excluded from revenue and cost. Cash collected is not revenue; the invoice is the revenue document." %}
+  </p>
+</div>
+{% endblock %}

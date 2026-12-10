@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Expense categories" %} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{% translate "Expense categories" %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{% translate "Expense categories" %}</h1>
+      <p class="tf-muted">{% translate "Rename or disable categories. Existing expenses keep their category." %}</p>
+    </div>
+    <div class="tf-actions">
+      <a class="tf-button tf-button-secondary" href="{% url 'finance:expense_list' %}">{% translate "Expenses" %}</a>
+      <a class="tf-button" href="{% url 'finance:expense_category_create' %}">{% translate "New category" %}</a>
+    </div>
+  </div>
+
+  <div class="tf-table-wrap">
+    <table class="tf-table">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Name" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+          <th scope="col">{% translate "Sort order" %}</th>
+          <th scope="col"><span class="tf-visually-hidden">{% translate "Actions" %}</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for category in categories %}
+        <tr>
+          <td>{{ category.name }}</td>
+          <td>
+            {% if category.is_active %}
+            {% translate "Active" as active_label %}
+            {% include "components/status_badge.html" with status="paid" label=active_label %}
+            {% else %}
+            {% translate "Disabled" as disabled_label %}
+            {% include "components/status_badge.html" with status="void" label=disabled_label %}
+            {% endif %}
+          </td>
+          <td>{{ category.sort_order }}</td>
+          <td><a class="tf-button tf-button-ghost tf-button-sm" href="{% url 'finance:expense_category_edit' category.pk %}">{% translate "Edit" %}</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="tf-empty-cell">{% translate "No expense categories yet." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

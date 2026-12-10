@@ -114,8 +114,14 @@ msgstr "সব"
 msgid "All actions"
 msgstr "সব কার্যক্রম"
 
+msgid "All categories"
+msgstr "সব ক্যাটাগরি"
+
 msgid "All dates"
 msgstr "সব তারিখ"
+
+msgid "All expenses"
+msgstr "সব খরচ"
 
 msgid "All statuses"
 msgstr "সব অবস্থা"
@@ -125,6 +131,12 @@ msgstr "বিকল্প মোবাইল"
 
 msgid "Amount"
 msgstr "পরিমাণ"
+
+msgid "Amount must be greater than zero."
+msgstr "টাকার পরিমাণ শূন্যের বেশি হতে হবে।"
+
+msgid "An expense linked to a job counts as a direct job cost. Others are operating expenses."
+msgstr "কাজের সাথে যুক্ত খরচ সরাসরি কাজের খরচ হিসেবে গণ্য হয়। বাকিগুলো পরিচালন ব্যয়।"
 
 msgid "An invoice draft is created automatically when the job is completed."
 msgstr "কাজ সম্পন্ন হলে স্বয়ংক্রিয়ভাবে একটি চালানের খসড়া তৈরি হয়।"
@@ -216,6 +228,9 @@ msgstr "ব্রেকারের রেটিং যথাযথ"
 msgid "Buffer"
 msgstr "বিরতি"
 
+msgid "Business parts and job-linked expenses."
+msgstr "ব্যবসার কেনা যন্ত্রাংশ ও কাজের সাথে যুক্ত খরচ।"
+
 msgid "Business purchased"
 msgstr "ব্যবসা কিনেছে"
 
@@ -255,6 +270,9 @@ msgstr "ধারণক্ষমতা, বিরতি, সময় ও যো
 msgid "Cash"
 msgstr "ক্যাশ"
 
+msgid "Cash collected"
+msgstr "নগদ আদায়"
+
 msgid "Catalog item"
 msgstr "ক্যাটালগ আইটেম"
 
@@ -273,6 +291,12 @@ msgstr "ক্যাটালগ আইটেম"
 msgid "Catalog items and module enable/disable."
 msgstr "ক্যাটালগ আইটেম ও মডিউল চালু/বন্ধ।"
 
+msgid "Categories"
+msgstr "ক্যাটাগরি"
+
+msgid "Category"
+msgstr "ক্যাটাগরি"
+
 msgid "Change password"
 msgstr "পাসওয়ার্ড পরিবর্তন"
 
@@ -290,6 +314,9 @@ msgstr "উপরের তালিকা দেখুন। ভিন্ন �
 
 msgid "Checklist"
 msgstr "চেকলিস্ট"
+
+msgid "Choose an expense category."
+msgstr "একটি খরচের ক্যাটাগরি বাছুন।"
 
 msgid "Circuit points"
 msgstr "সার্কিট পয়েন্ট"
@@ -372,6 +399,9 @@ msgstr "তৈরি করুন"
 msgid "Create a job"
 msgstr "কাজ তৈরি করুন"
 
+msgid "Create category"
+msgstr "ক্যাটাগরি তৈরি করুন"
+
 msgid "Created"
 msgstr "তৈরি"
 
@@ -413,6 +443,9 @@ msgstr "গ্রাহক হালনাগাদ হয়েছে।"
 
 msgid "Customer visible notes"
 msgstr "গ্রাহকের জন্য নোট"
+
+msgid "Customer-purchased parts are excluded from revenue and cost. Cash collected is not revenue; the invoice is the revenue document."
+msgstr "গ্রাহকের কেনা যন্ত্রাংশ আয় ও ব্যয় থেকে বাদ। নগদ আদায় আয় নয়; চালানই আয়ের দলিল।"
 
 msgid "Customer-purchased parts never affect revenue, cost or invoices."
 msgstr "গ্রাহকের কেনা যন্ত্রাংশ কখনো আয়, খরচ বা চালানে প্রভাব ফেলে না।"
@@ -461,6 +494,21 @@ msgstr "পদবি"
 
 msgid "Diagnosis"
 msgstr "রোগ নির্ণয়"
+
+msgid "Direct cost"
+msgstr "সরাসরি খরচ"
+
+msgid "Direct costs are never counted twice."
+msgstr "সরাসরি খরচ কখনো দুইবার গণনা হয় না।"
+
+msgid "Direct costs follow the invoice period."
+msgstr "সরাসরি খরচ চালানের সময়কাল অনুসরণ করে।"
+
+msgid "Direct job costs"
+msgstr "সরাসরি কাজের খরচ"
+
+msgid "Direct job costs and operating expenses."
+msgstr "সরাসরি কাজের খরচ ও পরিচালন ব্যয়।"
 
 msgid "Disable"
 msgstr "বন্ধ করুন"
@@ -522,6 +570,12 @@ msgstr "খসড়া চালান সম্পাদনা"
 msgid "Edit employee"
 msgstr "কর্মী সম্পাদনা"
 
+msgid "Edit expense"
+msgstr "খরচ সম্পাদনা"
+
+msgid "Edit expense category"
+msgstr "খরচের ক্যাটাগরি সম্পাদনা"
+
 msgid "Edit job record"
 msgstr "কাজের তথ্য সম্পাদনা"
 
@@ -548,6 +602,9 @@ msgstr "বিদ্যুৎ মডিউল"
 
 msgid "Email"
 msgstr "ইমেইল"
+
+msgid "Employee"
+msgstr "কর্মী"
 
 msgid "Employee added."
 msgstr "কর্মী যোগ হয়েছে।"
@@ -588,6 +645,33 @@ msgstr "আনুমানিক সময়কাল (মিনিট)"
 msgid "Estimated duration must be between 15 and 480 minutes."
 msgstr "আনুমানিক সময়কাল 15 থেকে 480 মিনিটের মধ্যে হতে হবে।"
 
+msgid "Expense amount must be greater than zero."
+msgstr "খরচের পরিমাণ শূন্যের বেশি হতে হবে।"
+
+msgid "Expense categories"
+msgstr "খরচের ক্যাটাগরি"
+
+msgid "Expense category created."
+msgstr "খরচের ক্যাটাগরি তৈরি হয়েছে।"
+
+msgid "Expense category updated."
+msgstr "খরচের ক্যাটাগরি হালনাগাদ হয়েছে।"
+
+msgid "Expense recorded."
+msgstr "খরচ যোগ হয়েছে।"
+
+msgid "Expense updated."
+msgstr "খরচ হালনাগাদ হয়েছে।"
+
+msgid "Expenses"
+msgstr "খরচ"
+
+msgid "Expenses by category"
+msgstr "ক্যাটাগরি অনুযায়ী খরচ"
+
+msgid "Expenses not linked to a job."
+msgstr "কাজের সাথে যুক্ত নয় এমন খরচ।"
+
 msgid "Expired"
 msgstr "মেয়াদোত্তীর্ণ"
 
@@ -605,6 +689,15 @@ msgstr "ফিল্টার ও কয়েল পরিষ্কার স�
 
 msgid "Finance"
 msgstr "হিসাব"
+
+msgid "Financial summary"
+msgstr "আর্থিক সারসংক্ষেপ"
+
+msgid "For salary or advance payments."
+msgstr "বেতন বা অগ্রিম প্রদানের জন্য।"
+
+msgid "For salary/advance payments."
+msgstr "বেতন/অগ্রিম প্রদানের জন্য।"
 
 msgid "Foundation"
 msgstr "ভিত্তি"
@@ -626,6 +719,12 @@ msgstr "চালানের খসড়া তৈরি করুন"
 
 msgid "Go to today"
 msgstr "আজকের পাতায় যান"
+
+msgid "Gross profit"
+msgstr "মোট মুনাফা"
+
+msgid "Gross profit minus operating expenses."
+msgstr "মোট মুনাফা থেকে পরিচালন ব্যয় বাদ।"
 
 msgid "Home"
 msgstr "হোম"
@@ -675,6 +774,12 @@ msgstr "চালান হালনাগাদ করা হয়েছে।
 msgid "Invoice voided."
 msgstr "চালান বাতিল করা হয়েছে।"
 
+msgid "Invoiced revenue"
+msgstr "চালানকৃত আয়"
+
+msgid "Invoiced revenue minus refunds."
+msgstr "চালানকৃত আয় থেকে ফেরত বাদ।"
+
 msgid "Invoices"
 msgstr "চালান"
 
@@ -705,6 +810,9 @@ msgstr "কাজের ইতিহাস"
 msgid "Job number, customer, phone"
 msgstr "কাজের নম্বর, গ্রাহক, মোবাইল"
 
+msgid "Job profit"
+msgstr "কাজের মুনাফা"
+
 msgid "Job record updated."
 msgstr "কাজের তথ্য হালনাগাদ হয়েছে।"
 
@@ -716,6 +824,9 @@ msgstr "কাজের অবস্থা %(status)s এ হালনাগা�
 
 msgid "Jobs"
 msgstr "কাজ"
+
+msgid "Jobs invoiced in this period."
+msgstr "এই সময়ে চালানকৃত কাজ।"
 
 msgid "Kind"
 msgstr "ধরন"
@@ -729,8 +840,14 @@ msgstr "শ্রম চার্জ"
 msgid "Landmark"
 msgstr "ল্যান্ডমার্ক"
 
+msgid "Last 30 days"
+msgstr "গত ৩০ দিন"
+
 msgid "Last login"
 msgstr "সর্বশেষ লগইন"
+
+msgid "Last month"
+msgstr "গত মাস"
 
 msgid "Leak location"
 msgstr "লিকের স্থান"
@@ -767,6 +884,12 @@ msgstr "লাইনের মোট"
 
 msgid "Lines"
 msgstr "লাইনসমূহ"
+
+msgid "Linked to a job."
+msgstr "কাজের সাথে যুক্ত।"
+
+msgid "Linking a job makes this a direct job cost."
+msgstr "কাজের সাথে যুক্ত করলে এটি সরাসরি কাজের খরচ হবে।"
 
 msgid "Login"
 msgstr "লগইন"
@@ -846,6 +969,24 @@ msgstr "নাম, মোবাইল বা এলাকা"
 msgid "Needs attention"
 msgstr "মনোযোগ প্রয়োজন"
 
+msgid "Net profit"
+msgstr "নিট মুনাফা"
+
+msgid "Net revenue"
+msgstr "নিট আয়"
+
+msgid "Net revenue minus direct job costs."
+msgstr "নিট আয় থেকে সরাসরি কাজের খরচ বাদ।"
+
+msgid "New category"
+msgstr "নতুন ক্যাটাগরি"
+
+msgid "New expense"
+msgstr "নতুন খরচ"
+
+msgid "New expense category"
+msgstr "নতুন খরচের ক্যাটাগরি"
+
 msgid "New job"
 msgstr "নতুন কাজ"
 
@@ -882,14 +1023,29 @@ msgstr "এখনো কোনো চেকলিস্ট নেই।"
 msgid "No customers found. Add the first customer to create a job."
 msgstr "কোনো গ্রাহক পাওয়া যায়নি। প্রথম গ্রাহক যোগ করে কাজ তৈরি করুন।"
 
+msgid "No description"
+msgstr "বিবরণ নেই"
+
 msgid "No employees yet."
 msgstr "এখনো কোনো কর্মী নেই।"
+
+msgid "No expense categories yet."
+msgstr "এখনো কোনো খরচের ক্যাটাগরি নেই।"
+
+msgid "No expenses in this period."
+msgstr "এই সময়ে কোনো খরচ নেই।"
+
+msgid "No expenses match these filters."
+msgstr "এই ফিল্টারে কোনো খরচ মেলেনি।"
 
 msgid "No history entries."
 msgstr "কোনো ইতিহাস নেই।"
 
 msgid "No invoices match these filters."
 msgstr "এই ফিল্টারে কোনো চালান মেলেনি।"
+
+msgid "No issued invoices in this period."
+msgstr "এই সময়ে কোনো চালান ইস্যু হয়নি।"
 
 msgid "No jobs for this customer yet."
 msgstr "এই গ্রাহকের কোনো কাজ নেই।"
@@ -933,6 +1089,9 @@ msgstr "সাধারণভাবে 'চলছে' থেকে সম্প�
 msgid "Not invoiced"
 msgstr "চালান হয়নি"
 
+msgid "Not linked to a job."
+msgstr "কাজের সাথে যুক্ত নয়।"
+
 msgid "Not scheduled"
 msgstr "সময় নির্ধারিত নয়"
 
@@ -972,6 +1131,12 @@ msgstr "কাজ খুলুন"
 msgid "Open the job list"
 msgstr "কাজের তালিকা খুলুন"
 
+msgid "Operating"
+msgstr "পরিচালন"
+
+msgid "Operating expenses"
+msgstr "পরিচালন ব্যয়"
+
 msgid "Operational staff records. A login link is optional."
 msgstr "কর্মীর তথ্য। লগইন সংযোগ ঐচ্ছিক।"
 
@@ -992,6 +1157,9 @@ msgstr "অন্যান্য চার্জ"
 
 msgid "Outstanding"
 msgstr "বকেয়া"
+
+msgid "Outstanding balances right now."
+msgstr "এখনকার বাকি টাকা।"
 
 msgid "Overdue"
 msgstr "মেয়াদোত্তীর্ণ"
@@ -1032,6 +1200,9 @@ msgstr "পরিশোধিত"
 msgid "Paid at"
 msgstr "পরিশোধের সময়"
 
+msgid "Paid to"
+msgstr "যাকে দেওয়া হয়েছে"
+
 msgid "Part"
 msgstr "পার্টস"
 
@@ -1067,6 +1238,9 @@ msgstr "পেমেন্টের অবস্থা"
 
 msgid "Payments and refunds"
 msgstr "পেমেন্ট ও রিফান্ড"
+
+msgid "Payments minus refunds. This is cash-flow, not profit."
+msgstr "পেমেন্ট থেকে ফেরত বাদ। এটি নগদ প্রবাহ, মুনাফা নয়।"
 
 msgid "Permission change"
 msgstr "অনুমতি পরিবর্তন"
@@ -1158,6 +1332,9 @@ msgstr "প্রোফাইল ও পছন্দ"
 msgid "Profile updated."
 msgstr "প্রোফাইল হালনাগাদ হয়েছে।"
 
+msgid "Profit"
+msgstr "মুনাফা"
+
 msgid "Provisional inputs. The invoice is the financial source of truth in a later milestone."
 msgstr "সাময়িক ইনপুট। পরের মাইলফলকে চালানই অর্থের নির্ভরযোগ্য উৎস।"
 
@@ -1194,8 +1371,14 @@ msgstr "কারণ"
 msgid "Receipt"
 msgstr "রসিদ"
 
+msgid "Receivables"
+msgstr "প্রাপ্য"
+
 msgid "Received by"
 msgstr "গ্রহণকারী"
+
+msgid "Record expense"
+msgstr "খরচ যোগ করুন"
 
 msgid "Record payment"
 msgstr "পেমেন্ট লিপিবদ্ধ করুন"
@@ -1236,6 +1419,12 @@ msgstr "রিফান্ড লিপিবদ্ধ করা হয়েছ
 msgid "Refunded"
 msgstr "ফেরত দেওয়া হয়েছে"
 
+msgid "Refunds"
+msgstr "ফেরত"
+
+msgid "Refunds issued in this period."
+msgstr "এই সময়ে ফেরত দেওয়া হয়েছে।"
+
 msgid "Rejected"
 msgstr "প্রত্যাখ্যাত"
 
@@ -1247,6 +1436,9 @@ msgstr "সংশ্লিষ্ট সেটিংস"
 
 msgid "Remove"
 msgstr "সরান"
+
+msgid "Rename or disable categories. Existing expenses keep their category."
+msgstr "ক্যাটাগরির নাম বদলান বা বন্ধ করুন। পুরনো খরচ নিজের ক্যাটাগরি ধরে রাখে।"
 
 msgid "Repair completed"
 msgstr "মেরামত সম্পন্ন"
@@ -1289,6 +1481,9 @@ msgstr "আবার চেষ্টা করুন"
 
 msgid "Returning customer"
 msgstr "পুরোনো গ্রাহক"
+
+msgid "Revenue, costs, profit and receivables."
+msgstr "আয়, ব্যয়, মুনাফা ও প্রাপ্য।"
 
 msgid "Review sensitive changes."
 msgstr "সংবেদনশীল পরিবর্তন দেখুন।"
@@ -1398,6 +1593,9 @@ msgstr "মূল বিষয়বস্তুতে যান"
 msgid "Something went wrong"
 msgstr "কিছু একটা ভুল হয়েছে"
 
+msgid "Sort order"
+msgstr "ক্রম"
+
 msgid "Source"
 msgstr "উৎস"
 
@@ -1418,6 +1616,9 @@ msgstr "অবস্থা পরিবর্তন"
 
 msgid "Subtotal"
 msgstr "সাবটোটাল"
+
+msgid "Summary"
+msgstr "সারসংক্ষেপ"
 
 msgid "Supply voltage verified"
 msgstr "সরবরাহ ভোল্টেজ যাচাই করা হয়েছে"
@@ -1454,6 +1655,9 @@ msgstr "ক্যাটালগ আইটেমটি নির্বাচি�
 
 msgid "The daily job limit is reached. Only the owner can override with a reason."
 msgstr "দৈনিক কাজের সীমা পূর্ণ। শুধু মালিক কারণসহ অনুমোদন করতে পারেন।"
+
+msgid "The end date cannot be before the start date."
+msgstr "শেষ তারিখ শুরুর তারিখের আগে হতে পারে না।"
 
 msgid "The original job must be completed before a warranty visit."
 msgstr "ওয়ারেন্টি ভিজিটের আগে মূল কাজ সম্পন্ন হতে হবে।"
@@ -1506,6 +1710,12 @@ msgstr "এই ঠিকানা অন্য গ্রাহকের।"
 msgid "This catalog item belongs to another module."
 msgstr "এই ক্যাটালগ আইটেম অন্য মডিউলের।"
 
+msgid "This expense category is disabled."
+msgstr "এই খরচের ক্যাটাগরি বন্ধ আছে।"
+
+msgid "This job already records business-purchased parts. Do not count the same purchase twice as a parts expense."
+msgstr "এই কাজে ব্যবসার কেনা যন্ত্রাংশ আগেই আছে। একই কেনাকাটা আবার যন্ত্রাংশ খরচ হিসেবে গুনবেন না।"
+
 msgid "This job is closed and cannot change status."
 msgstr "এই কাজ বন্ধ, অবস্থা পরিবর্তন করা যাবে না।"
 
@@ -1523,6 +1733,9 @@ msgstr "এই টেকনিশিয়ানের ওই সময়ে �
 
 msgid "This week"
 msgstr "এই সপ্তাহ"
+
+msgid "This year"
+msgstr "এই বছর"
 
 msgid "Time"
 msgstr "সময়"
@@ -1577,6 +1790,9 @@ msgstr "ইউনিটের ধরন"
 
 msgid "Unit type and tonnage confirmed"
 msgstr "ইউনিটের ধরন ও টনেজ নিশ্চিত করা হয়েছে"
+
+msgid "Unknown payment method."
+msgstr "অজানা পেমেন্ট পদ্ধতি।"
 
 msgid "Unpaid"
 msgstr "অপরিশোধিত"
@@ -1767,6 +1983,9 @@ msgstr "ক্যাটালগ আইটেম"
 msgid "catalog items"
 msgstr "ক্যাটালগ আইটেম"
 
+msgid "category"
+msgstr "ক্যাটাগরি"
+
 msgid "changed by"
 msgstr "পরিবর্তন করেছেন"
 
@@ -1820,6 +2039,9 @@ msgstr "গ্রাহক"
 
 msgid "daily job limit"
 msgstr "দৈনিক কাজের সীমা"
+
+msgid "date"
+msgstr "তারিখ"
 
 msgid "date joined"
 msgstr "যোগদানের তারিখ"
@@ -1893,6 +2115,9 @@ msgstr "যেমন: R134a, R600a"
 msgid "e.g. R32, R410A, R22"
 msgstr "যেমন: R32, R410A, R22"
 
+msgid "e.g. Transport to Mirpur job"
+msgstr "যেমন: মিরপুরের কাজে যাতায়াত"
+
 msgid "e.g. concealed, surface"
 msgstr "যেমন: কনসিলড, সারফেস"
 
@@ -1952,6 +2177,18 @@ msgstr "আনুমানিক একক মূল্য"
 
 msgid "event type"
 msgstr "ইভেন্টের ধরন"
+
+msgid "expense"
+msgstr "খরচ"
+
+msgid "expense categories"
+msgstr "খরচের ক্যাটাগরিগুলো"
+
+msgid "expense category"
+msgstr "খরচের ক্যাটাগরি"
+
+msgid "expenses"
+msgstr "খরচ"
 
 msgid "follow-up date"
 msgstr "ফলো-আপ তারিখ"
@@ -2096,6 +2333,9 @@ msgstr "মালিকের নাম"
 
 msgid "paid at"
 msgstr "পরিশোধের সময়"
+
+msgid "paid to"
+msgstr "যাকে দেওয়া হয়েছে"
 
 msgid "part name"
 msgstr "যন্ত্রাংশের নাম"
@@ -2309,10 +2549,20 @@ msgid_plural "{{ counter }} customers"
 msgstr[0] "{{ counter }} গ্রাহক"
 msgstr[1] "{{ counter }} গ্রাহক"
 
+msgid "{{ counter }} expense"
+msgid_plural "{{ counter }} expenses"
+msgstr[0] "{{ counter }} খরচ"
+msgstr[1] "{{ counter }} খরচ"
+
 msgid "{{ counter }} invoice"
 msgid_plural "{{ counter }} invoices"
 msgstr[0] "{{ counter }} চালান"
 msgstr[1] "{{ counter }} চালান"
+
+msgid "{{ counter }} invoice issued"
+msgid_plural "{{ counter }} invoices issued"
+msgstr[0] "{{ counter }} চালান ইস্যু"
+msgstr[1] "{{ counter }} চালান ইস্যু"
 
 msgid "{{ counter }} job"
 msgid_plural "{{ counter }} jobs"

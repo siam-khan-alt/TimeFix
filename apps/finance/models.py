@@ -393,3 +393,93 @@ class Payment(models.Model):
                 on_date=timezone.localdate(self.paid_at),
             )
         super().save(*args, **kwargs)
+
+
+class ExpenseCategory(models.Model):
+    """Owner-editable expense category (DATABASE.md §8.6, FINANCE.md §8)."""
+
+    name = models.CharField(_("name"), max_length=100, unique=True)
+    is_active = models.BooleanField(_("active"), default=True)
+    sort_order = models.PositiveSmallIntegerField(_("sort order"), default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = _("expense category")
+        verbose_name_plural = _("expense categories")
+        ordering = ["sort_order", "name"]
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class Expense(models.Model):
+    """An expense row: job-linked = direct cost, otherwise operating (FINANCE.md §8)."""
+
+    expense_date = models.DateField(_("date"), default=timezone.localdate, db_index=True)
+    category = models.ForeignKey(
+        ExpenseCategory,
+        verbose_name=_("category"),
+        on_delete=models.PROTECT,
+        related_name="expenses",
+    )
+    amount = models.DecimalField(_("amount"), max_digits=12, decimal_places=2)
+    paid_to = models.CharField(_("paid to"), max_length=150, blank=True)
+    method = models.CharField(
+        _("method"), max_length=20, choices=Payment.Method.choices, default=Payment.Method.CASH
+    )
+    description = models.CharField(_("description"), max_length=255, blank=True)
+    job = models.ForeignKey(
+        "jobs.Job",
+        verbose_name=_("job"),
+        null=True,
+        blank=True,
+        on_delete=models.PROTECT,
+        related_name="expenses",
+        help_text=_("Linking a job makes this a direct job cost."),
+    )
+    employee = models.ForeignKey(
+        "core.Employee",
+        verbose_name=_("employee"),
+        null=True,
+        blank=True,
+        on_delete=models.PROTECT,
+        related_name="expenses",
+        help_text=_("For salary/advance payments."),
+    )
+    recorded_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        verbose_name=_("recorded by"),
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = _("expense")
+        verbose_name_plural = _("expenses")
+        ordering = ["-expense_date", "-id"]
+        indexes = [
+            models.Index(fields=["expense_date"]),
+            models.Index(fields=["category", "expense_date"]),
+            models.Index(fields=["job"]),
+        ]
+        constraints = [
+            models.CheckConstraint(condition=Q(amount__gt=0), name="expense_amount_positive"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.expense_date} · {self.category} · {self.amount}"
+
+    @property
+    def is_direct_cost(self) -> bool:
+        return self.job_id is not None
+
+    def delete(self, *args, **kwargs):
+        """No hard deletions: corrections are audited edits (FINANCE.md §8)."""
+        from apps.finance.services.exceptions import FinanceError
+
+        raise FinanceError("Expenses cannot be deleted; correct the amount instead.")

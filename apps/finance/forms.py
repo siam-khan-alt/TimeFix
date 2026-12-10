@@ -7,7 +7,15 @@ from django.forms import inlineformset_factory
 from django.utils.translation import gettext_lazy as _
 
 from apps.core.models import Employee
-from apps.finance.models import Invoice, InvoiceLine, Payment, Quotation, QuotationLine
+from apps.finance.models import (
+    Expense,
+    ExpenseCategory,
+    Invoice,
+    InvoiceLine,
+    Payment,
+    Quotation,
+    QuotationLine,
+)
 
 
 class QuotationForm(forms.ModelForm):
@@ -177,3 +185,124 @@ class InvoiceFilterForm(forms.Form):
         required=False,
         choices=[("", _("All statuses")), *Invoice.Status.choices],
     )
+
+
+class ExpenseCategoryForm(forms.ModelForm):
+    class Meta:
+        model = ExpenseCategory
+        fields = ["name", "is_active", "sort_order"]
+        labels = {
+            "name": _("Name"),
+            "is_active": _("Active"),
+            "sort_order": _("Sort order"),
+        }
+        widgets = {"sort_order": forms.NumberInput(attrs={"min": "0"})}
+
+
+class ExpenseForm(forms.ModelForm):
+    class Meta:
+        model = Expense
+        fields = [
+            "expense_date",
+            "category",
+            "amount",
+            "method",
+            "paid_to",
+            "job",
+            "employee",
+            "description",
+        ]
+        labels = {
+            "expense_date": _("Date"),
+            "category": _("Category"),
+            "amount": _("Amount"),
+            "method": _("Method"),
+            "paid_to": _("Paid to"),
+            "job": _("Related job"),
+            "employee": _("Employee"),
+            "description": _("Description"),
+        }
+        widgets = {
+            "expense_date": forms.DateInput(attrs={"type": "date"}),
+            "amount": forms.NumberInput(attrs={"step": "0.01", "min": "0.01"}),
+            "description": forms.TextInput(
+                attrs={"placeholder": _("e.g. Transport to Mirpur job")}
+            ),
+        }
+        help_texts = {
+            "job": _("Linking a job makes this a direct job cost."),
+            "employee": _("For salary or advance payments."),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        from django.db.models import Q
+
+        from apps.jobs.models import Job
+
+        categories = ExpenseCategory.objects.filter(is_active=True)
+        if self.instance.pk and self.instance.category_id:
+            categories = ExpenseCategory.objects.filter(
+                Q(is_active=True) | Q(pk=self.instance.category_id)
+            )
+        self.fields["category"].queryset = categories
+        self.fields["job"].required = False
+        self.fields["employee"].required = False
+        self.fields["job"].queryset = Job.objects.select_related("customer").order_by("-created_at")
+        self.fields["employee"].queryset = Employee.objects.filter(is_active=True)
+
+    def clean_amount(self):
+        amount = self.cleaned_data.get("amount")
+        if amount is not None and amount <= 0:
+            raise forms.ValidationError(_("Amount must be greater than zero."))
+        return amount
+
+
+class ExpenseFilterForm(forms.Form):
+    q = forms.CharField(label=_("Search"), required=False, max_length=100)
+    category = forms.ModelChoiceField(
+        label=_("Category"),
+        queryset=ExpenseCategory.objects.all(),
+        required=False,
+        empty_label=_("All categories"),
+    )
+    scope = forms.ChoiceField(
+        label=_("Type"),
+        required=False,
+        choices=[
+            ("", _("All expenses")),
+            ("direct", _("Direct job costs")),
+            ("operating", _("Operating expenses")),
+        ],
+    )
+    date_from = forms.DateField(
+        label=_("From"), required=False, widget=forms.DateInput(attrs={"type": "date"})
+    )
+    date_to = forms.DateField(
+        label=_("To"), required=False, widget=forms.DateInput(attrs={"type": "date"})
+    )
+
+    def clean(self):
+        cleaned = super().clean()
+        date_from = cleaned.get("date_from")
+        date_to = cleaned.get("date_to")
+        if date_from and date_to and date_to < date_from:
+            self.add_error("date_to", _("The end date cannot be before the start date."))
+        return cleaned
+
+
+class SummaryPeriodForm(forms.Form):
+    start = forms.DateField(
+        label=_("From"), required=False, widget=forms.DateInput(attrs={"type": "date"})
+    )
+    end = forms.DateField(
+        label=_("To"), required=False, widget=forms.DateInput(attrs={"type": "date"})
+    )
+
+    def clean(self):
+        cleaned = super().clean()
+        start = cleaned.get("start")
+        end = cleaned.get("end")
+        if start and end and end < start:
+            self.add_error("end", _("The end date cannot be before the start date."))
+        return cleaned

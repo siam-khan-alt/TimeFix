@@ -123,6 +123,12 @@ msgstr "সব অবস্থা"
 msgid "Alternate phone"
 msgstr "বিকল্প মোবাইল"
 
+msgid "Amount"
+msgstr "পরিমাণ"
+
+msgid "An invoice draft is created automatically when the job is completed."
+msgstr "কাজ সম্পন্ন হলে স্বয়ংক্রিয়ভাবে একটি চালানের খসড়া তৈরি হয়।"
+
 msgid "Append-only records of sensitive changes."
 msgstr "সংবেদনশীল পরিবর্তনের অপরিবর্তনীয় রেকর্ড।"
 
@@ -171,6 +177,12 @@ msgstr "নির্ধারণ পরিবর্তিত"
 msgid "Audit log"
 msgstr "অডিট লগ"
 
+msgid "Back to invoice"
+msgstr "চালানে ফিরে যান"
+
+msgid "Back to invoices"
+msgstr "চালান তালিকায় ফিরে যান"
+
 msgid "Back to quotations"
 msgstr "কোটেশনে ফিরে যান"
 
@@ -180,8 +192,17 @@ msgstr "পেছনের তারিখের কারণ"
 msgid "Bad request"
 msgstr "ভুল অনুরোধ"
 
+msgid "Balance"
+msgstr "ব্যালেন্স"
+
+msgid "Bank"
+msgstr "ব্যাংক"
+
 msgid "Bengali"
 msgstr "বাংলা"
+
+msgid "Bills, payments, refunds and outstanding balances."
+msgstr "বিল, পেমেন্ট, রিফান্ড ও বকেয়া ব্যালেন্স।"
 
 msgid "Bracket, level and vacuum steps recorded"
 msgstr "ব্র্যাকেট, লেভেল ও ভ্যাকুয়াম ধাপ লিপিবদ্ধ"
@@ -230,6 +251,9 @@ msgstr "প্রতিটি বুকিংয়ে ধারণক্ষম�
 
 msgid "Capacity, buffer, hours and contact details."
 msgstr "ধারণক্ষমতা, বিরতি, সময় ও যোগাযোগের তথ্য।"
+
+msgid "Cash"
+msgstr "ক্যাশ"
 
 msgid "Catalog item"
 msgstr "ক্যাটালগ আইটেম"
@@ -281,6 +305,9 @@ msgstr "কোড"
 
 msgid "Complete job"
 msgstr "কাজ সম্পন্ন"
+
+msgid "Complete the job before generating an invoice."
+msgstr "চালান তৈরির আগে কাজটি সম্পন্ন করুন।"
 
 msgid "Completed"
 msgstr "সম্পন্ন"
@@ -459,8 +486,14 @@ msgstr "ডোর সিল ও কনডেনসার পরীক্ষা �
 msgid "Draft"
 msgstr "খসড়া"
 
+msgid "Draft invoice"
+msgstr "খসড়া চালান"
+
 msgid "Drain line checked"
 msgstr "ড্রেন লাইন যাচাই করা হয়েছে"
+
+msgid "Due date"
+msgstr "পরিশোধের শেষ তারিখ"
 
 msgid "Duration"
 msgstr "সময়কাল"
@@ -479,6 +512,12 @@ msgstr "ক্যাটালগ আইটেম সম্পাদনা"
 
 msgid "Edit customer"
 msgstr "গ্রাহক সম্পাদনা"
+
+msgid "Edit draft"
+msgstr "খসড়া সম্পাদনা"
+
+msgid "Edit draft invoice"
+msgstr "খসড়া চালান সম্পাদনা"
 
 msgid "Edit employee"
 msgstr "কর্মী সম্পাদনা"
@@ -537,6 +576,9 @@ msgstr "চেকলিস্ট আইটেম লিখুন।"
 msgid "Enter a value between %(low)s and %(high)s."
 msgstr "%(low)s থেকে %(high)s এর মধ্যে একটি মান দিন।"
 
+msgid "Enter a void reason."
+msgstr "বাতিলের কারণ লিখুন।"
+
 msgid "Entity"
 msgstr "সত্তা"
 
@@ -579,6 +621,9 @@ msgstr "গ্যাসের ধরন"
 msgid "Gas type recorded"
 msgstr "গ্যাসের ধরন লিপিবদ্ধ করা হয়েছে"
 
+msgid "Generate invoice draft"
+msgstr "চালানের খসড়া তৈরি করুন"
+
 msgid "Go to today"
 msgstr "আজকের পাতায় যান"
 
@@ -615,14 +660,38 @@ msgstr "ইনসুলেশন টেস্টের ফলাফল"
 msgid "Internal notes"
 msgstr "অভ্যন্তরীণ নোট"
 
-msgid "Invoicing, payments and profit arrive in the finance milestone. These values are provisional."
-msgstr "চালান, পেমেন্ট ও লাভ অর্থ মাইলফলকে আসবে। এই মানগুলো সাময়িক।"
+msgid "Invoice"
+msgstr "চালান"
+
+msgid "Invoice draft ready."
+msgstr "চালানের খসড়া প্রস্তুত।"
+
+msgid "Invoice issued."
+msgstr "চালান ইস্যু করা হয়েছে।"
+
+msgid "Invoice updated."
+msgstr "চালান হালনাগাদ করা হয়েছে।"
+
+msgid "Invoice voided."
+msgstr "চালান বাতিল করা হয়েছে।"
+
+msgid "Invoices"
+msgstr "চালান"
+
+msgid "Issue"
+msgstr "ইস্যু"
 
 msgid "Issue date"
 msgstr "ইস্যুর তারিখ"
 
+msgid "Issue invoice"
+msgstr "চালান ইস্যু করুন"
+
 msgid "Issue type"
 msgstr "সমস্যার ধরন"
+
+msgid "Issued"
+msgstr "ইস্যু করা হয়েছে"
 
 msgid "Job"
 msgstr "কাজ"
@@ -647,6 +716,9 @@ msgstr "কাজের অবস্থা %(status)s এ হালনাগা�
 
 msgid "Jobs"
 msgstr "কাজ"
+
+msgid "Kind"
+msgstr "ধরন"
 
 msgid "Labor"
 msgstr "শ্রম"
@@ -677,6 +749,9 @@ msgstr "লিক টেস্টের ফলাফল"
 
 msgid "Leak, pipe and pressure checks for this plumbing job."
 msgstr "এই প্লাম্বিং কাজের লিক, পাইপ ও প্রেসার যাচাই।"
+
+msgid "Leave a row blank to skip it."
+msgstr "বাদ দিতে সারিটি খালি রাখুন।"
 
 msgid "Leave a row blank to skip it. The total is calculated when you save."
 msgstr "একটি লাইন বাদ দিতে সেটি ফাঁকা রাখুন। সংরক্ষণের সময় মোট হিসাব হবে।"
@@ -735,6 +810,9 @@ msgstr "গ্রাহক অনুপস্থিত চিহ্নিত ক
 msgid "Mark rejected"
 msgstr "প্রত্যাখ্যাত হিসেবে চিহ্নিত করুন"
 
+msgid "Method"
+msgstr "মাধ্যম"
+
 msgid "Model"
 msgstr "মডেল"
 
@@ -752,6 +830,9 @@ msgstr "মডিউল চালু হয়েছে। নতুন কা�
 
 msgid "More"
 msgstr "আরও"
+
+msgid "Nagad"
+msgstr "নগদ"
 
 msgid "Name"
 msgstr "নাম"
@@ -807,6 +888,9 @@ msgstr "এখনো কোনো কর্মী নেই।"
 msgid "No history entries."
 msgstr "কোনো ইতিহাস নেই।"
 
+msgid "No invoices match these filters."
+msgstr "এই ফিল্টারে কোনো চালান মেলেনি।"
+
 msgid "No jobs for this customer yet."
 msgstr "এই গ্রাহকের কোনো কাজ নেই।"
 
@@ -824,6 +908,9 @@ msgstr "এখনো কোনো লগইন অ্যাকাউন্ট �
 
 msgid "No parts recorded yet."
 msgstr "এখনো কোনো যন্ত্রাংশ যোগ হয়নি।"
+
+msgid "No payments yet."
+msgstr "এখনো কোনো পেমেন্ট নেই।"
 
 msgid "No quotations match these filters."
 msgstr "এই ফিল্টারে কোনো কোটেশন নেই।"
@@ -843,6 +930,9 @@ msgstr "সাধারণ"
 msgid "Normal completion starts from 'in progress'. An owner correction reason is required."
 msgstr "সাধারণভাবে 'চলছে' থেকে সম্পন্ন হয়। মালিকের সংশোধনের কারণ দরকার।"
 
+msgid "Not invoiced"
+msgstr "চালান হয়নি"
+
 msgid "Not scheduled"
 msgstr "সময় নির্ধারিত নয়"
 
@@ -854,6 +944,9 @@ msgstr "এই মুহূর্তে জরুরি কিছু নেই�
 
 msgid "Offline"
 msgstr "অফলাইন"
+
+msgid "Only a draft invoice can be edited."
+msgstr "শুধুমাত্র খসড়া চালান সম্পাদনা করা যায়।"
 
 msgid "Only draft or sent quotations can be edited."
 msgstr "শুধু খসড়া বা পাঠানো কোটেশন সম্পাদনা করা যায়।"
@@ -869,6 +962,9 @@ msgstr "খুলুন"
 
 msgid "Open administration"
 msgstr "প্রশাসন খুলুন"
+
+msgid "Open invoice draft"
+msgstr "খসড়া চালান খুলুন"
 
 msgid "Open job"
 msgstr "কাজ খুলুন"
@@ -893,6 +989,12 @@ msgstr "অন্যান্য"
 
 msgid "Other charge"
 msgstr "অন্যান্য চার্জ"
+
+msgid "Outstanding"
+msgstr "বকেয়া"
+
+msgid "Overdue"
+msgstr "মেয়াদোত্তীর্ণ"
 
 msgid "Override"
 msgstr "অনুমোদন"
@@ -924,11 +1026,23 @@ msgstr "পৃষ্ঠা পাওয়া যায়নি"
 msgid "Page {{ number }} of {{ total }}"
 msgstr "পৃষ্ঠা {{ number }} / {{ total }}"
 
+msgid "Paid"
+msgstr "পরিশোধিত"
+
+msgid "Paid at"
+msgstr "পরিশোধের সময়"
+
+msgid "Part"
+msgstr "পার্টস"
+
 msgid "Part recorded: %(name)s"
 msgstr "যন্ত্রাংশ যোগ হয়েছে: %(name)s"
 
 msgid "Part time"
 msgstr "খণ্ডকালীন"
+
+msgid "Partially paid"
+msgstr "আংশিক পরিশোধিত"
 
 msgid "Parts and materials"
 msgstr "যন্ত্রাংশ ও উপকরণ"
@@ -941,6 +1055,18 @@ msgstr "পাসওয়ার্ড"
 
 msgid "Password reset. Existing sessions are invalidated."
 msgstr "পাসওয়ার্ড রিসেট হয়েছে। আগের সেশন বাতিল হয়েছে।"
+
+msgid "Payment"
+msgstr "পেমেন্ট"
+
+msgid "Payment recorded."
+msgstr "পেমেন্ট লিপিবদ্ধ করা হয়েছে।"
+
+msgid "Payment status"
+msgstr "পেমেন্টের অবস্থা"
+
+msgid "Payments and refunds"
+msgstr "পেমেন্ট ও রিফান্ড"
 
 msgid "Permission change"
 msgstr "অনুমতি পরিবর্তন"
@@ -1065,6 +1191,21 @@ msgstr "কোটেশন আয় নয়। শুধু ইস্যু �
 msgid "Reason"
 msgstr "কারণ"
 
+msgid "Receipt"
+msgstr "রসিদ"
+
+msgid "Received by"
+msgstr "গ্রহণকারী"
+
+msgid "Record payment"
+msgstr "পেমেন্ট লিপিবদ্ধ করুন"
+
+msgid "Record refund"
+msgstr "রিফান্ড লিপিবদ্ধ করুন"
+
+msgid "Reference"
+msgstr "রেফারেন্স"
+
 msgid "Referral"
 msgstr "রেফারেল"
 
@@ -1082,6 +1223,18 @@ msgstr "রেফ্রিজারেটর"
 
 msgid "Refrigerator module"
 msgstr "রেফ্রিজারেটর মডিউল"
+
+msgid "Refund"
+msgstr "রিফান্ড"
+
+msgid "Refund all payments before voiding this invoice."
+msgstr "এই চালান বাতিল করার আগে সব পেমেন্ট ফেরত দিন।"
+
+msgid "Refund recorded."
+msgstr "রিফান্ড লিপিবদ্ধ করা হয়েছে।"
+
+msgid "Refunded"
+msgstr "ফেরত দেওয়া হয়েছে"
 
 msgid "Rejected"
 msgstr "প্রত্যাখ্যাত"
@@ -1163,6 +1316,9 @@ msgstr "পরিবর্তন সংরক্ষণ"
 
 msgid "Save customer"
 msgstr "গ্রাহক সংরক্ষণ"
+
+msgid "Save draft"
+msgstr "খসড়া সংরক্ষণ"
 
 msgid "Save electrical details"
 msgstr "বিদ্যুতের বিবরণ সংরক্ষণ করুন"
@@ -1341,6 +1497,9 @@ msgstr "ওয়ারেন্টির কাজটি অন্য গ্র
 msgid "Theme"
 msgstr "থিম"
 
+msgid "These values feed the invoice draft. The discount is applied when the draft is created."
+msgstr "এই মানগুলো চালানের খসড়ায় যাবে। খসড়া তৈরির সময় ছাড় প্রয়োগ হবে।"
+
 msgid "This address belongs to another customer."
 msgstr "এই ঠিকানা অন্য গ্রাহকের।"
 
@@ -1404,6 +1563,9 @@ msgstr "অনেকবার ভুল হয়েছে। কয়েক �
 msgid "Total"
 msgstr "মোট"
 
+msgid "Type"
+msgstr "ধরন"
+
 msgid "Unit price"
 msgstr "একক মূল্য"
 
@@ -1415,6 +1577,9 @@ msgstr "ইউনিটের ধরন"
 
 msgid "Unit type and tonnage confirmed"
 msgstr "ইউনিটের ধরন ও টনেজ নিশ্চিত করা হয়েছে"
+
+msgid "Unpaid"
+msgstr "অপরিশোধিত"
 
 msgid "Unscheduled"
 msgstr "অনির্ধারিত"
@@ -1442,6 +1607,18 @@ msgstr "বৈধতার শেষ তারিখ"
 
 msgid "Valid until cannot be before the issue date."
 msgstr "বৈধতার শেষ তারিখ ইস্যুর তারিখের আগে হতে পারে না।"
+
+msgid "View invoice"
+msgstr "চালান দেখুন"
+
+msgid "Void"
+msgstr "বাতিল"
+
+msgid "Void invoice"
+msgstr "চালান বাতিল করুন"
+
+msgid "Void reason"
+msgstr "বাতিলের কারণ"
 
 msgid "Voltage reading"
 msgstr "ভোল্টেজ রিডিং"
@@ -1524,6 +1701,12 @@ msgstr "পরে"
 msgid "alternate phone"
 msgstr "বিকল্প মোবাইল"
 
+msgid "amount"
+msgstr "পরিমাণ"
+
+msgid "amount paid"
+msgstr "পরিশোধিত পরিমাণ"
+
 msgid "appliance type"
 msgstr "যন্ত্রের ধরন"
 
@@ -1544,6 +1727,12 @@ msgstr "নিযুক্ত টেকনিশিয়ান"
 
 msgid "audit log"
 msgstr "অডিট লগ"
+
+msgid "bKash"
+msgstr "বিকাশ"
+
+msgid "balance"
+msgstr "ব্যালেন্স"
 
 msgid "before"
 msgstr "আগে"
@@ -1689,6 +1878,9 @@ msgstr "সম্পন্ন"
 msgid "done at"
 msgstr "সম্পন্নের সময়"
 
+msgid "due date"
+msgstr "পরিশোধের শেষ তারিখ"
+
 msgid "e.g. AC servicing, gas refill"
 msgstr "যেমন: এসি সার্ভিসিং, গ্যাস রিফিল"
 
@@ -1785,11 +1977,23 @@ msgstr "ইনসুলেশন টেস্টের ফলাফল"
 msgid "internal notes"
 msgstr "অভ্যন্তরীণ নোট"
 
+msgid "invoice"
+msgstr "চালান"
+
 msgid "invoice due days"
 msgstr "চালান পরিশোধের দিন"
 
 msgid "invoice footer"
 msgstr "চালানের ফুটার"
+
+msgid "invoice line"
+msgstr "চালানের লাইন"
+
+msgid "invoice lines"
+msgstr "চালানের লাইন"
+
+msgid "invoices"
+msgstr "চালান"
 
 msgid "issue date"
 msgstr "ইস্যুর তারিখ"
@@ -1824,6 +2028,9 @@ msgstr "কাজ"
 msgid "joined on"
 msgstr "যোগদান"
 
+msgid "kind"
+msgstr "ধরন"
+
 msgid "label"
 msgstr "লেবেল"
 
@@ -1853,6 +2060,9 @@ msgstr "লাইনের মোট"
 
 msgid "login account"
 msgstr "লগইন অ্যাকাউন্ট"
+
+msgid "method"
+msgstr "মাধ্যম"
 
 msgid "min"
 msgstr "মিনিট"
@@ -1884,8 +2094,17 @@ msgstr "অন্যান্য চার্জ"
 msgid "owner name"
 msgstr "মালিকের নাম"
 
+msgid "paid at"
+msgstr "পরিশোধের সময়"
+
 msgid "part name"
 msgstr "যন্ত্রাংশের নাম"
+
+msgid "payment"
+msgstr "পেমেন্ট"
+
+msgid "payments"
+msgstr "পেমেন্ট"
 
 msgid "period year"
 msgstr "সময়কালের বছর"
@@ -1940,6 +2159,15 @@ msgstr "কোটেশন"
 
 msgid "reason"
 msgstr "কারণ"
+
+msgid "received by"
+msgstr "গ্রহণকারী"
+
+msgid "recorded by"
+msgstr "লিপিবদ্ধকারী"
+
+msgid "reference"
+msgstr "রেফারেন্স"
 
 msgid "refrigeration job info"
 msgstr "রেফ্রিজারেশন কাজের তথ্য"
@@ -2016,6 +2244,9 @@ msgstr "টনেজ"
 msgid "total"
 msgstr "মোট"
 
+msgid "type"
+msgstr "ধরন"
+
 msgid "unit"
 msgstr "একক"
 
@@ -2036,6 +2267,12 @@ msgstr "ব্যবহারকারী"
 
 msgid "valid until"
 msgstr "বৈধতার শেষ তারিখ"
+
+msgid "void reason"
+msgstr "বাতিলের কারণ"
+
+msgid "voided at"
+msgstr "বাতিলের সময়"
 
 msgid "voltage reading"
 msgstr "ভোল্টেজ রিডিং"
@@ -2071,6 +2308,11 @@ msgid "{{ counter }} customer"
 msgid_plural "{{ counter }} customers"
 msgstr[0] "{{ counter }} গ্রাহক"
 msgstr[1] "{{ counter }} গ্রাহক"
+
+msgid "{{ counter }} invoice"
+msgid_plural "{{ counter }} invoices"
+msgstr[0] "{{ counter }} চালান"
+msgstr[1] "{{ counter }} চালান"
 
 msgid "{{ counter }} job"
 msgid_plural "{{ counter }} jobs"

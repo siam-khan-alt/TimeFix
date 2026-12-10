@@ -240,8 +240,33 @@
       <dt>{% translate "Labor charge" %}</dt><dd>৳ {{ job.labor_charge }}</dd>
       <dt>{% translate "Other charge" %}</dt><dd>৳ {{ job.other_charge }}</dd>
       <dt>{% translate "Discount" %}</dt><dd>৳ {{ job.discount_amount }}</dd>
+      {% if payment_status %}
+      <dt>{% translate "Payment status" %}</dt>
+      <dd>
+        {% if payment_status == "paid" %}<span class="tf-badge tf-badge--paid">{% translate "Paid" %}</span>
+        {% elif payment_status == "partial" %}<span class="tf-badge tf-badge--partial">{% translate "Partially paid" %}</span>
+        {% elif payment_status == "refunded" %}<span class="tf-badge tf-badge--refunded">{% translate "Refunded" %}</span>
+        {% elif payment_status == "unpaid" %}<span class="tf-badge tf-badge--unpaid">{% translate "Unpaid" %}</span>
+        {% else %}<span class="tf-badge tf-badge--draft">{% translate "Not invoiced" %}</span>{% endif %}
+      </dd>
+      {% endif %}
     </dl>
-    <p class="tf-muted">{% translate "Invoicing, payments and profit arrive in the finance milestone. These values are provisional." %}</p>
+    <p class="tf-muted">{% translate "These values feed the invoice draft. The discount is applied when the draft is created." %}</p>
+    {% if invoice %}
+    <p>
+      <a class="tf-button tf-button-secondary tf-button-sm" href="{% url 'finance:invoice_detail' invoice.pk %}">
+        {% if invoice.number %}{% translate "View invoice" %} {{ invoice.number }}{% else %}{% translate "Open invoice draft" %}{% endif %}
+      </a>
+      <span class="tf-muted">{{ invoice.get_status_display }} · {% translate "Balance" %} ৳ {{ invoice.balance }}</span>
+    </p>
+    {% elif job.status == "completed" %}
+    <form method="post" action="{% url 'finance:job_invoice' job.pk %}">
+      {% csrf_token %}
+      <button type="submit" class="tf-button tf-button-secondary tf-button-sm">{% translate "Generate invoice draft" %}</button>
+    </form>
+    {% else %}
+    <p class="tf-muted">{% translate "An invoice draft is created automatically when the job is completed." %}</p>
+    {% endif %}
   </section>
   {% endif %}
 

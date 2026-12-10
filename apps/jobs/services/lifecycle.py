@@ -9,6 +9,7 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from apps.core import hooks
 from apps.core.models import AuditLog, BusinessSettings
 from apps.core.permissions import is_owner
 from apps.core.services.audit import record_audit
@@ -222,6 +223,8 @@ def transition_job(
             reason=reason or correction_reason,
             request=request,
         )
+    if target == Job.Status.COMPLETED:
+        hooks.run("job_completed", job=job, actor=actor, request=request)
     return job
 
 

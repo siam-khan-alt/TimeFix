@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% if is_refund %}{% translate "Record refund" %}{% else %}{% translate "Record payment" %}{% endif %} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{% if is_refund %}{% translate "Record refund" %}{% else %}{% translate "Record payment" %}{% endif %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{% if is_refund %}{% translate "Record refund" %}{% else %}{% translate "Record payment" %}{% endif %}</h1>
+      <p class="tf-muted">
+        {% if invoice.number %}{{ invoice.number }}{% else %}{% translate "Draft invoice" %}{% endif %}
+        · {% translate "Balance" %} ৳ {{ invoice.balance }}
+      </p>
+    </div>
+    <a class="tf-button tf-button-secondary" href="{% url 'finance:invoice_detail' invoice.pk %}">{% translate "Cancel" %}</a>
+  </div>
+
+  <form method="post" class="tf-form tf-card">
+    {% csrf_token %}
+    {% include "components/form.html" with form=form %}
+    <div class="tf-actions">
+      <button type="submit" class="tf-button">
+        {% if is_refund %}{% translate "Record refund" %}{% else %}{% translate "Record payment" %}{% endif %}
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

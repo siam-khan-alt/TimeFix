@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% if invoice.number %}{{ invoice.number }}{% else %}{% translate "Draft invoice" %}{% endif %} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{% if invoice.number %}{{ invoice.number }}{% else %}{% translate "Draft invoice" %}{% endif %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{% if invoice.number %}{{ invoice.number }}{% else %}{% translate "Draft invoice" %}{% endif %}</h1>
+      <p class="tf-muted">
+        {% include "components/status_badge.html" with status=invoice.status label=invoice.get_status_display %}
+        {% if invoice.is_overdue %}<span class="tf-badge tf-badge--danger">{% translate "Overdue" %}</span>{% endif %}
+      </p>
+    </div>
+    <div class="tf-actions">
+      {% if can_edit %}
+      <a class="tf-button tf-button-secondary" href="{% url 'finance:invoice_edit' invoice.pk %}">{% translate "Edit draft" %}</a>
+      {% endif %}
+      <a class="tf-button tf-button-ghost" href="{% url 'finance:invoice_list' %}">{% translate "Back to invoices" %}</a>
+    </div>
+  </div>
+
+  <div class="tf-two-col">
+    <section class="tf-card">
+      <h2>{% translate "Customer" %}</h2>
+      <dl class="tf-details">
+        <dt>{% translate "Name" %}</dt><dd><a href="{% url 'customers:detail' invoice.customer.pk %}">{{ invoice.customer.name }}</a></dd>
+        <dt>{% translate "Phone" %}</dt><dd><a href="tel:{{ invoice.customer.phone }}">{{ invoice.customer.phone }}</a></dd>
+        <dt>{% translate "Job" %}</dt><dd><a href="{% url 'jobs:detail' invoice.job.pk %}">{{ invoice.job.job_number }}</a></dd>
+        {% if invoice.quotation %}<dt>{% translate "Quotation" %}</dt><dd><a href="{% url 'finance:quotation_detail' invoice.quotation.pk %}">{{ invoice.quotation.number }}</a></dd>{% endif %}
+        <dt>{% translate "Issue date" %}</dt><dd>{{ invoice.issue_date|date:"d M Y"|default:"—" }}</dd>
+        <dt>{% translate "Due date" %}</dt><dd>{{ invoice.due_date|date:"d M Y"|default:"—" }}</dd>
+      </dl>
+      {% if invoice.notes %}
+      <h3>{% translate "Notes" %}</h3>
+      <p class="tf-preline">{{ invoice.notes }}</p>
+      {% endif %}
+      {% if invoice.terms %}
+      <h3>{% translate "Terms" %}</h3>
+      <p class="tf-preline">{{ invoice.terms }}</p>
+      {% endif %}
+    </section>
+
+    <section class="tf-card">
+      <h2>{% translate "Actions" %}</h2>
+      <div class="tf-actions">
+        {% if can_issue %}
+        <form method="post" action="{% url 'finance:invoice_issue' invoice.pk %}">
+          {% csrf_token %}
+          <button type="submit" class="tf-button">{% translate "Issue invoice" %}</button>
+        </form>
+        {% endif %}
+        {% if can_pay %}
+        <a class="tf-button" href="{% url 'finance:payment_create' invoice.pk %}">{% translate "Record payment" %}</a>
+        {% endif %}
+        {% if can_refund %}
+        <a class="tf-button tf-button-secondary" href="{% url 'finance:refund_create' invoice.pk %}">{% translate "Record refund" %}</a>
+        {% endif %}
+      </div>
+      {% if can_void %}
+      <form method="post" action="{% url 'finance:invoice_void' invoice.pk %}" class="tf-form">
+        {% csrf_token %}
+        {% include "components/form.html" with form=void_form %}
+        <button type="submit" class="tf-button tf-button-danger tf-button-sm">{% translate "Void invoice" %}</button>
+      </form>
+      {% elif invoice.status == "issued" or invoice.status == "partially_paid" or invoice.status == "paid" %}
+      <p class="tf-muted">{% translate "Refund all payments before voiding this invoice." %}</p>
+      {% endif %}
+      {% if invoice.status == "void" %}
+      <p class="tf-muted">{% translate "Void reason" %}: {{ invoice.void_reason }}</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="tf-card">
+    <h2>{% translate "Lines" %}</h2>
+    <div class="tf-table-wrap">
+      <table class="tf-table">
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Kind" %}</th>
+            <th scope="col">{% translate "Description" %}</th>
+            <th scope="col">{% translate "Quantity" %}</th>
+            <th scope="col">{% translate "Unit price" %}</th>
+            <th scope="col">{% translate "Line total" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for line in lines %}
+          <tr>
+            <td>{{ line.get_kind_display }}</td>
+            <td>{{ line.description }}{% if line.job_part %}<br><span class="tf-muted">{{ line.job_part.part_name }}</span>{% endif %}</td>
+            <td>{{ line.quantity }}</td>
+            <td>৳ {{ line.unit_price }}</td>
+            <td>৳ {{ line.line_total }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5" class="tf-empty-cell">{% translate "No lines yet." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <dl class="tf-details tf-totals">
+      <dt>{% translate "Subtotal" %}</dt><dd>৳ {{ invoice.subtotal }}</dd>
+      <dt>{% translate "Discount" %}</dt><dd>৳ {{ invoice.discount_amount }}</dd>
+      <dt><strong>{% translate "Total" %}</strong></dt><dd><strong>৳ {{ invoice.total_amount }}</strong></dd>
+      <dt>{% translate "Paid" %}</dt><dd>৳ {{ invoice.amount_paid }}</dd>
+      <dt><strong>{% translate "Balance" %}</strong></dt><dd><strong>৳ {{ invoice.balance }}</strong></dd>
+    </dl>
+  </section>
+
+  <section class="tf-card">
+    <h2>{% translate "Payments and refunds" %}</h2>
+    <div class="tf-table-wrap">
+      <table class="tf-table">
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Receipt" %}</th>
+            <th scope="col">{% translate "Type" %}</th>
+            <th scope="col">{% translate "Amount" %}</th>
+            <th scope="col">{% translate "Method" %}</th>
+            <th scope="col">{% translate "Reference" %}</th>
+            <th scope="col">{% translate "Paid at" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for payment in payments %}
+          <tr>
+            <td>{{ payment.number }}</td>
+            <td>{{ payment.get_payment_type_display }}</td>
+            <td>৳ {{ payment.amount }}</td>
+            <td>{{ payment.get_method_display }}</td>
+            <td>{{ payment.reference|default:"—" }}</td>
+            <td>{{ payment.paid_at|date:"d M Y H:i" }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="6" class="tf-empty-cell">{% translate "No payments yet." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

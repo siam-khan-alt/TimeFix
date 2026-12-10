@@ -276,6 +276,10 @@ class AuditLog(models.Model):
         PERMISSION_CHANGE = "permission_change", _("Permission change")
         EXPORT = "export", _("Export")
         OVERRIDE = "override", _("Override")
+        ISSUE = "issue", _("Issue")
+        VOID = "void", _("Void")
+        PAYMENT = "payment", _("Payment")
+        REFUND = "refund", _("Refund")
 
     actor = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL)
     action = models.CharField(_("action"), max_length=30, choices=Action.choices)

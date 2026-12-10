@@ -14,4 +14,12 @@ urlpatterns = [
         views.quotation_status,
         name="quotation_status",
     ),
+    path("invoices/", views.invoice_list, name="invoice_list"),
+    path("invoices/<int:pk>/", views.invoice_detail, name="invoice_detail"),
+    path("invoices/<int:pk>/edit/", views.invoice_edit, name="invoice_edit"),
+    path("invoices/<int:pk>/issue/", views.invoice_issue, name="invoice_issue"),
+    path("invoices/<int:pk>/void/", views.invoice_void, name="invoice_void"),
+    path("invoices/<int:pk>/payments/new/", views.payment_create, name="payment_create"),
+    path("invoices/<int:pk>/refunds/new/", views.refund_create, name="refund_create"),
+    path("jobs/<int:job_pk>/invoice/", views.job_invoice_generate, name="job_invoice"),
 ]

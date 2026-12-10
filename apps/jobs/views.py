@@ -11,6 +11,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
+from apps.core import hooks
 from apps.core.models import BusinessSettings
 from apps.core.permissions import is_owner, owner_required, staff_required
 from apps.customers.models import Customer
@@ -263,6 +264,8 @@ def _job_detail_context(request, job: Job, *, module_form=None):
         "module_config": module_config,
         "module_extension": module_extension,
         "module_form": module_form,
+        "invoice": hooks.provide("job_invoice", job=job) if owner else None,
+        "payment_status": hooks.provide("job_payment_status", job=job) if owner else None,
     }
 
 

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Edit draft invoice" %} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{% translate "Edit draft invoice" %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{% translate "Edit draft invoice" %}</h1>
+      <p class="tf-muted">{{ invoice.customer.name }} · {{ invoice.job.job_number }}</p>
+    </div>
+    <a class="tf-button tf-button-secondary" href="{% url 'finance:invoice_detail' invoice.pk %}">{% translate "Cancel" %}</a>
+  </div>
+
+  <form method="post" class="tf-form">
+    {% csrf_token %}
+    {% include "components/form.html" with form=form %}
+
+    <section class="tf-card">
+      <h2>{% translate "Lines" %}</h2>
+      {{ formset.management_form }}
+      {% if formset.non_form_errors %}
+      <div class="tf-alert tf-alert--danger" role="alert">
+        {% for error in formset.non_form_errors %}<p>{{ error }}</p>{% endfor %}
+      </div>
+      {% endif %}
+      <div class="tf-table-wrap">
+        <table class="tf-table">
+          <thead>
+            <tr>
+              <th scope="col">{% translate "Kind" %}</th>
+              <th scope="col">{% translate "Description" %}</th>
+              <th scope="col">{% translate "Quantity" %}</th>
+              <th scope="col">{% translate "Unit price" %}</th>
+              <th scope="col">{% translate "Remove" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for line_form in formset %}
+            <tr>
+              <td>{{ line_form.id }}{{ line_form.kind }}</td>
+              <td>{{ line_form.description }}</td>
+              <td>{{ line_form.quantity }}</td>
+              <td>{{ line_form.unit_price }}</td>
+              <td>{% if line_form.instance.pk %}{{ line_form.DELETE }}{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="tf-muted">{% translate "Leave a row blank to skip it." %}</p>
+    </section>
+
+    <div class="tf-actions">
+      <button type="submit" class="tf-button">{% translate "Save draft" %}</button>
+      <a class="tf-button tf-button-ghost" href="{% url 'finance:invoice_detail' invoice.pk %}">{% translate "Back to invoice" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -25,6 +25,10 @@
       <h2>{% translate "Quotations" %}</h2>
       <p class="tf-muted">{% translate "Price offers for customers before work begins." %}</p>
     </a>
+    <a class="tf-card tf-card-link" href="{% url 'finance:invoice_list' %}">
+      <h2>{% translate "Invoices" %}</h2>
+      <p class="tf-muted">{% translate "Bills, payments, refunds and outstanding balances." %}</p>
+    </a>
     <a class="tf-card tf-card-link" href="{% url 'employee_list' %}">
       <h2>{% translate "Employees" %}</h2>
       <p class="tf-muted">{% translate "Staff records and technician assignment." %}</p>

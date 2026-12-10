@@ -627,6 +627,39 @@
     @apply border-info/40 bg-info-subtle text-info;
   }
 
+  .tf-badge--draft,
+  .tf-badge--expired {
+    @apply border-border-strong bg-surface-muted text-content-secondary;
+  }
+
+  .tf-badge--issued,
+  .tf-badge--sent {
+    @apply border-info/40 bg-info-subtle text-info;
+  }
+
+  .tf-badge--partially_paid {
+    @apply border-warning/40 bg-warning-subtle text-warning;
+  }
+
+  .tf-badge--paid,
+  .tf-badge--accepted {
+    @apply border-success/40 bg-success-subtle text-success;
+  }
+
+  .tf-badge--void,
+  .tf-badge--rejected {
+    @apply border-border-strong bg-surface-muted text-content-secondary;
+  }
+
+  .tf-badge--unpaid {
+    @apply border-danger/40 bg-danger-subtle text-danger;
+  }
+
+  .tf-badge--partial,
+  .tf-badge--refunded {
+    @apply border-warning/40 bg-warning-subtle text-warning;
+  }
+
   /* Data display ------------------------------------------------------- */
 
   .tf-details {

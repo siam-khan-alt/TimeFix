@@ -7,6 +7,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
+from apps.core import hooks
 from apps.core.models import AuditLog
 from apps.core.permissions import owner_required
 from apps.core.services.audit import record_audit, snapshot
@@ -113,7 +114,11 @@ def customer_detail(request, pk: int):
     return render(
         request,
         "customers/customer_detail.html",
-        {"customer": customer, "addresses": addresses},
+        {
+            "customer": customer,
+            "addresses": addresses,
+            "outstanding": hooks.provide("customer_outstanding", customer=customer),
+        },
     )
 
 

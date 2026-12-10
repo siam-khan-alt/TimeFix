@@ -55,8 +55,11 @@
         <a class="tf-nav-link{% if request.resolver_match.namespace == 'catalog' %} is-active{% endif %}" href="{% url 'catalog:service_settings' %}">
           {% translate "Services and modules" %}
         </a>
-        <a class="tf-nav-link{% if request.resolver_match.namespace == 'finance' %} is-active{% endif %}" href="{% url 'finance:quotation_list' %}">
+        <a class="tf-nav-link{% if request.resolver_match.namespace == 'finance' and request.resolver_match.url_name == 'quotation_list' %} is-active{% endif %}" href="{% url 'finance:quotation_list' %}">
           {% translate "Quotations" %}
+        </a>
+        <a class="tf-nav-link{% if request.resolver_match.namespace == 'finance' and request.resolver_match.url_name == 'invoice_list' %} is-active{% endif %}" href="{% url 'finance:invoice_list' %}">
+          {% translate "Invoices" %}
         </a>
         <a class="tf-nav-link{% if request.resolver_match.url_name == 'business_settings' %} is-active{% endif %}" href="{% url 'business_settings' %}">
           {% translate "Business settings" %}

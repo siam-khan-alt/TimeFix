@@ -1,0 +1,2 @@
+{% load i18n %}{% blocktranslate count counter=total %}{{ counter }} follow-up{% plural %}{{ counter }} follow-ups{% endblocktranslate %}
+{% if overdue_count %}· <strong>{{ overdue_count }}</strong> {% translate "overdue" %}{% endif %}

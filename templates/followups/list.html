@@ -9,10 +9,7 @@
   <div class="tf-page-head">
     <div>
       <h1>{% translate "Follow-ups" %}</h1>
-      <p class="tf-muted">
-        {% blocktranslate count counter=total %}{{ counter }} follow-up{% plural %}{{ counter }} follow-ups{% endblocktranslate %}
-        {% if overdue_count %}· <strong>{{ overdue_count }}</strong> {% translate "overdue" %}{% endif %}
-      </p>
+      <p class="tf-muted" id="followup-total">{% include "followups/_followup_count.html" %}</p>
     </div>
     <div class="tf-actions">
       <a class="tf-button tf-button-secondary" href="{% url 'followups:complaint_list' %}">{% translate "Complaints" %}</a>
@@ -20,7 +17,12 @@
     </div>
   </div>
 
-  <form method="get" class="tf-filter-bar">
+  <form method="get" class="tf-filter-bar"
+        hx-get="{% url 'followups:list' %}"
+        hx-target="#followup-results"
+        hx-swap="outerHTML"
+        hx-replace-url="true"
+        hx-trigger="submit, change from:select, keyup changed delay:350ms from:input[name='q']">
     <div class="tf-search-field">
       <label for="{{ form.q.id_for_label }}">{{ form.q.label }}</label>
       {{ form.q }}
@@ -37,59 +39,6 @@
     <a class="tf-button tf-button-ghost tf-button-sm" href="{% url 'followups:list' %}">{% translate "Clear" %}</a>
   </form>
 
-  <div class="tf-table-wrap tf-desktop-only">
-    <table class="tf-table">
-      <thead>
-        <tr>
-          <th scope="col">{% translate "Customer" %}</th>
-          <th scope="col">{% translate "Type" %}</th>
-          <th scope="col">{% translate "Due" %}</th>
-          <th scope="col">{% translate "Job" %}</th>
-          <th scope="col">{% translate "Assigned to" %}</th>
-          <th scope="col">{% translate "Status" %}</th>
-          <th scope="col"><span class="tf-visually-hidden">{% translate "Actions" %}</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for item in page_obj %}
-        <tr>
-          <td><a href="{% url 'customers:detail' item.customer.pk %}">{{ item.customer.name }}</a><br><span class="tf-muted">{{ item.customer.phone }}</span></td>
-          <td>{{ item.get_follow_up_type_display }}{% if item.is_warranty %} <span class="tf-badge tf-badge--info">{% translate "Warranty" %}</span>{% endif %}</td>
-          <td>
-            {{ item.due_date|date:"d M Y" }}
-            {% if item.is_overdue %}<span class="tf-badge tf-badge--danger">{% translate "Overdue" %}</span>{% endif %}
-          </td>
-          <td>{% if item.job %}<a href="{% url 'jobs:detail' item.job.pk %}">{{ item.job.job_number }}</a>{% else %}—{% endif %}</td>
-          <td>{{ item.assigned_to.full_name|default:"—" }}</td>
-          <td>{% include "components/status_badge.html" with status=item.status label=item.get_status_display %}</td>
-          <td>
-            {% if item.status == "pending" %}
-            <a class="tf-button tf-button-ghost tf-button-sm" href="{% url 'followups:complete' item.pk %}">{% translate "Complete" %}</a>
-            {% endif %}
-          </td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="7" class="tf-empty-cell">{% translate "No follow-ups match these filters." %}</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-
-  <div class="tf-mobile-only tf-job-cards">
-    {% for item in page_obj %}
-    <a class="tf-card tf-job-card" href="{% if item.status == 'pending' %}{% url 'followups:complete' item.pk %}{% else %}{% url 'customers:detail' item.customer.pk %}{% endif %}">
-      <div class="tf-card-head">
-        <strong>{{ item.customer.name }}</strong>
-        {% include "components/status_badge.html" with status=item.status label=item.get_status_display %}
-      </div>
-      <p>{{ item.get_follow_up_type_display }} · {{ item.due_date|date:"d M Y" }}</p>
-      {% if item.is_overdue %}<span class="tf-badge tf-badge--danger">{% translate "Overdue" %}</span>{% endif %}
-    </a>
-    {% empty %}
-    <p class="tf-muted">{% translate "No follow-ups match these filters." %}</p>
-    {% endfor %}
-  </div>
-
-  {% include "components/pagination.html" with page_obj=page_obj querystring=querystring %}
+  {% include "followups/_followup_results.html" %}
 </div>
 {% endblock %}

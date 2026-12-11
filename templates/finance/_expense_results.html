@@ -1,0 +1,84 @@
+{% load i18n %}
+<div id="expense-results" class="tf-results">
+  {% if oob_counts %}
+  <p class="tf-muted" id="expense-total" hx-swap-oob="innerHTML">{% blocktranslate count counter=total %}{{ counter }} expense{% plural %}{{ counter }} expenses{% endblocktranslate %}</p>
+  {% endif %}
+
+  <div class="tf-card-grid">
+    <section class="tf-card">
+      <h2>{% translate "Direct job costs" %}</h2>
+      <p class="text-2xl font-semibold">৳ {{ direct_total }}</p>
+      <p class="tf-muted">{% translate "Linked to a job." %}</p>
+    </section>
+    <section class="tf-card">
+      <h2>{% translate "Operating expenses" %}</h2>
+      <p class="text-2xl font-semibold">৳ {{ operating_total }}</p>
+      <p class="tf-muted">{% translate "Not linked to a job." %}</p>
+    </section>
+    <section class="tf-card">
+      <h2>{% translate "Total" %}</h2>
+      <p class="text-2xl font-semibold">৳ {{ grand_total }}</p>
+      <p class="tf-muted">{% translate "Direct costs are never counted twice." %}</p>
+    </section>
+  </div>
+
+  <div class="tf-table-wrap tf-desktop-only">
+    <table class="tf-table">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Date" %}</th>
+          <th scope="col">{% translate "Category" %}</th>
+          <th scope="col">{% translate "Description" %}</th>
+          <th scope="col">{% translate "Paid to" %}</th>
+          <th scope="col">{% translate "Job" %}</th>
+          <th scope="col">{% translate "Method" %}</th>
+          <th scope="col">{% translate "Amount" %}</th>
+          <th scope="col"><span class="tf-visually-hidden">{% translate "Actions" %}</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for expense in page_obj %}
+        <tr>
+          <td>{{ expense.expense_date|date:"d M Y" }}</td>
+          <td>{{ expense.category.name }}</td>
+          <td>{{ expense.description|default:"—" }}</td>
+          <td>{{ expense.paid_to|default:"—" }}</td>
+          <td>
+            {% if expense.job %}
+            <a href="{% url 'jobs:detail' expense.job.pk %}">{{ expense.job.job_number }}</a>
+            <span class="tf-badge tf-badge--info">{% translate "Direct cost" %}</span>
+            {% else %}
+            <span class="tf-muted">{% translate "Operating" %}</span>
+            {% endif %}
+          </td>
+          <td>{{ expense.get_method_display }}</td>
+          <td>৳ {{ expense.amount }}</td>
+          <td><a class="tf-button tf-button-ghost tf-button-sm" href="{% url 'finance:expense_edit' expense.pk %}">{% translate "Edit" %}</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" class="tf-empty-cell">{% translate "No expenses match these filters." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tf-mobile-only tf-job-cards">
+    {% for expense in page_obj %}
+    <a class="tf-card tf-job-card" href="{% url 'finance:expense_edit' expense.pk %}">
+      <div class="tf-card-head">
+        <strong>{{ expense.category.name }}</strong>
+        <span>৳ {{ expense.amount }}</span>
+      </div>
+      <p>{% if expense.description %}{{ expense.description }}{% else %}{% translate "No description" %}{% endif %}</p>
+      <p class="tf-muted">
+        {{ expense.expense_date|date:"d M Y" }}
+        {% if expense.job %}· {{ expense.job.job_number }}{% else %}· {% translate "Operating" %}{% endif %}
+      </p>
+    </a>
+    {% empty %}
+    <p class="tf-muted">{% translate "No expenses match these filters." %}</p>
+    {% endfor %}
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj querystring=querystring hx_target="expense-results" %}
+</div>

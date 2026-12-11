@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 
-from django.db.models import Avg, Count, Max, Sum
+from django.db.models import Avg, Count, Max, Q, Sum
 from django.db.models.functions import TruncMonth
 from django.utils import timezone
 
@@ -213,22 +213,29 @@ def operations_snapshot(start: date, end: date) -> OperationsSnapshot:
     start_dt, end_dt = report_bounds(start, end)
     today = timezone.localdate()
     pending = FollowUp.objects.filter(status=FollowUp.Status.PENDING)
+    pending_counts = pending.aggregate(
+        total=Count("id"),
+        overdue=Count("id", filter=Q(due_date__lt=today)),
+        due_today=Count("id", filter=Q(due_date=today)),
+        warranty=Count("id", filter=Q(follow_up_type=FollowUp.Type.WARRANTY)),
+    )
     complaints = Complaint.objects.exclude(status=Complaint.Status.CLOSED)
     feedback = Feedback.objects.filter(created_at__gte=start_dt, created_at__lt=end_dt)
     severity_rows = complaints.values("severity").annotate(total=Count("id")).order_by("-total")
     severity_labels = dict(Complaint.Severity.choices)
+    feedback_counts = feedback.aggregate(average=Avg("rating"), total=Count("id"))
     return OperationsSnapshot(
-        pending_follow_ups=pending.count(),
-        overdue_follow_ups=pending.filter(due_date__lt=today).count(),
-        due_today=pending.filter(due_date=today).count(),
-        warranty_pending=pending.filter(follow_up_type=FollowUp.Type.WARRANTY).count(),
-        open_complaints=complaints.count(),
+        pending_follow_ups=pending_counts["total"],
+        overdue_follow_ups=pending_counts["overdue"],
+        due_today=pending_counts["due_today"],
+        warranty_pending=pending_counts["warranty"],
+        open_complaints=sum(row["total"] for row in severity_rows),
         complaints_by_severity=[
             (str(severity_labels.get(row["severity"], row["severity"])), row["total"])
             for row in severity_rows
         ],
-        feedback_average=feedback.aggregate(value=Avg("rating"))["value"],
-        feedback_count=feedback.count(),
+        feedback_average=feedback_counts["average"],
+        feedback_count=feedback_counts["total"],
     )
 
 

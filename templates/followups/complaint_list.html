@@ -9,10 +9,7 @@
   <div class="tf-page-head">
     <div>
       <h1>{% translate "Complaints" %}</h1>
-      <p class="tf-muted">
-        {% blocktranslate count counter=total %}{{ counter }} complaint{% plural %}{{ counter }} complaints{% endblocktranslate %}
-        {% if open_count %}· <strong>{{ open_count }}</strong> {% translate "unresolved" %}{% endif %}
-      </p>
+      <p class="tf-muted" id="complaint-total">{% include "followups/_complaint_count.html" %}</p>
     </div>
     <div class="tf-actions">
       <a class="tf-button tf-button-secondary" href="{% url 'followups:list' %}">{% translate "Follow-ups" %}</a>
@@ -20,7 +17,12 @@
     </div>
   </div>
 
-  <form method="get" class="tf-filter-bar">
+  <form method="get" class="tf-filter-bar"
+        hx-get="{% url 'followups:complaint_list' %}"
+        hx-target="#complaint-results"
+        hx-swap="outerHTML"
+        hx-replace-url="true"
+        hx-trigger="submit, change from:select, keyup changed delay:350ms from:input[name='q']">
     <div class="tf-search-field">
       <label for="{{ form.q.id_for_label }}">{{ form.q.label }}</label>
       {{ form.q }}
@@ -37,35 +39,6 @@
     <a class="tf-button tf-button-ghost tf-button-sm" href="{% url 'followups:complaint_list' %}">{% translate "Clear" %}</a>
   </form>
 
-  <div class="tf-table-wrap">
-    <table class="tf-table">
-      <thead>
-        <tr>
-          <th scope="col">{% translate "Opened" %}</th>
-          <th scope="col">{% translate "Customer" %}</th>
-          <th scope="col">{% translate "Job" %}</th>
-          <th scope="col">{% translate "Severity" %}</th>
-          <th scope="col">{% translate "Status" %}</th>
-          <th scope="col">{% translate "Description" %}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for complaint in page_obj %}
-        <tr>
-          <td>{{ complaint.opened_at|date:"d M Y" }}</td>
-          <td><a href="{% url 'followups:complaint_detail' complaint.pk %}">{{ complaint.customer.name }}</a></td>
-          <td>{% if complaint.job %}<a href="{% url 'jobs:detail' complaint.job.pk %}">{{ complaint.job.job_number }}</a>{% else %}—{% endif %}</td>
-          <td>{% include "components/status_badge.html" with status=complaint.severity label=complaint.get_severity_display %}</td>
-          <td>{% include "components/status_badge.html" with status=complaint.status label=complaint.get_status_display %}</td>
-          <td>{{ complaint.description|truncatechars:60 }}</td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="6" class="tf-empty-cell">{% translate "No complaints match these filters." %}</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-
-  {% include "components/pagination.html" with page_obj=page_obj querystring=querystring %}
+  {% include "followups/_complaint_results.html" %}
 </div>
 {% endblock %}

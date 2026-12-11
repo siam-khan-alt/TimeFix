@@ -1,0 +1,54 @@
+{% load i18n %}
+<div id="invoice-results" class="tf-results">
+  {% if oob_counts %}
+  <p class="tf-muted" id="invoice-total" hx-swap-oob="innerHTML">{% blocktranslate count counter=total %}{{ counter }} invoice{% plural %}{{ counter }} invoices{% endblocktranslate %}</p>
+  {% endif %}
+
+  <div class="tf-table-wrap tf-desktop-only">
+    <table class="tf-table">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Invoice" %}</th>
+          <th scope="col">{% translate "Customer" %}</th>
+          <th scope="col">{% translate "Job" %}</th>
+          <th scope="col">{% translate "Issued" %}</th>
+          <th scope="col">{% translate "Total" %}</th>
+          <th scope="col">{% translate "Balance" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for invoice in page_obj %}
+        <tr>
+          <td><a href="{% url 'finance:invoice_detail' invoice.pk %}">{% if invoice.number %}{{ invoice.number }}{% else %}{% translate "Draft" %}{% endif %}</a></td>
+          <td>{{ invoice.customer.name }}<br><span class="tf-muted">{{ invoice.customer.phone }}</span></td>
+          <td><a href="{% url 'jobs:detail' invoice.job.pk %}">{{ invoice.job.job_number }}</a></td>
+          <td>{{ invoice.issue_date|date:"d M Y"|default:"—" }}</td>
+          <td>৳ {{ invoice.total_amount }}</td>
+          <td>৳ {{ invoice.balance }}{% if invoice.is_overdue %} <span class="tf-badge tf-badge--danger">{% translate "Overdue" %}</span>{% endif %}</td>
+          <td>{% include "components/status_badge.html" with status=invoice.status label=invoice.get_status_display %}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="tf-empty-cell">{% translate "No invoices match these filters." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tf-mobile-only tf-job-cards">
+    {% for invoice in page_obj %}
+    <a class="tf-card tf-job-card" href="{% url 'finance:invoice_detail' invoice.pk %}">
+      <div class="tf-card-head">
+        <strong>{% if invoice.number %}{{ invoice.number }}{% else %}{% translate "Draft" %}{% endif %}</strong>
+        {% include "components/status_badge.html" with status=invoice.status label=invoice.get_status_display %}
+      </div>
+      <p>{{ invoice.customer.name }} · {{ invoice.job.job_number }}</p>
+      <p class="tf-muted">৳ {{ invoice.total_amount }} · {% translate "Balance" %} ৳ {{ invoice.balance }}</p>
+    </a>
+    {% empty %}
+    <p class="tf-muted">{% translate "No invoices match these filters." %}</p>
+    {% endfor %}
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj querystring=querystring hx_target="invoice-results" %}
+</div>

@@ -10,6 +10,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
+from apps.core.htmx import is_htmx
 from apps.core.models import BusinessSettings
 from apps.core.permissions import owner_required
 from apps.followups.forms import (
@@ -76,20 +77,20 @@ def followup_list(request):
     page = paginator.get_page(request.GET.get("page"))
     query = request.GET.copy()
     query.pop("page", None)
-    return render(
-        request,
-        "followups/list.html",
-        {
-            "form": form,
-            "page_obj": page,
-            "total": paginator.count,
-            "scope": scope,
-            "querystring": query.urlencode(),
-            "overdue_count": FollowUp.objects.filter(
-                status=FollowUp.Status.PENDING, due_date__lt=today
-            ).count(),
-        },
-    )
+    context = {
+        "form": form,
+        "page_obj": page,
+        "total": paginator.count,
+        "scope": scope,
+        "querystring": query.urlencode(),
+        "overdue_count": FollowUp.objects.filter(
+            status=FollowUp.Status.PENDING, due_date__lt=today
+        ).count(),
+    }
+    if is_htmx(request):
+        context["oob_counts"] = True
+        return render(request, "followups/_followup_results.html", context)
+    return render(request, "followups/list.html", context)
 
 
 @owner_required
@@ -247,19 +248,19 @@ def complaint_list(request):
     page = paginator.get_page(request.GET.get("page"))
     query = request.GET.copy()
     query.pop("page", None)
-    return render(
-        request,
-        "followups/complaint_list.html",
-        {
-            "form": form,
-            "page_obj": page,
-            "total": paginator.count,
-            "querystring": query.urlencode(),
-            "open_count": Complaint.objects.exclude(
-                status__in=[Complaint.Status.RESOLVED, Complaint.Status.CLOSED]
-            ).count(),
-        },
-    )
+    context = {
+        "form": form,
+        "page_obj": page,
+        "total": paginator.count,
+        "querystring": query.urlencode(),
+        "open_count": Complaint.objects.exclude(
+            status__in=[Complaint.Status.RESOLVED, Complaint.Status.CLOSED]
+        ).count(),
+    }
+    if is_htmx(request):
+        context["oob_counts"] = True
+        return render(request, "followups/_complaint_results.html", context)
+    return render(request, "followups/complaint_list.html", context)
 
 
 @owner_required

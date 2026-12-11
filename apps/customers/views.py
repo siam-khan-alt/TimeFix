@@ -8,6 +8,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
 from apps.core import hooks
+from apps.core.htmx import is_htmx
 from apps.core.models import AuditLog
 from apps.core.permissions import owner_required
 from apps.core.services.audit import record_audit, snapshot
@@ -40,7 +41,7 @@ def _duplicates(form: CustomerForm):
 @require_GET
 def customer_list(request):
     form = CustomerSearchForm(request.GET or None)
-    customers = Customer.objects.all()
+    customers = Customer.objects.prefetch_related("addresses")
     if form.is_valid():
         q = form.cleaned_data.get("q")
         status = form.cleaned_data.get("status")
@@ -58,11 +59,18 @@ def customer_list(request):
             customers = customers.filter(is_active=False)
     paginator = Paginator(customers.order_by("name"), 25)
     page = paginator.get_page(request.GET.get("page"))
-    return render(
-        request,
-        "customers/customer_list.html",
-        {"form": form, "page_obj": page, "total": paginator.count},
-    )
+    params = request.GET.copy()
+    params.pop("page", None)
+    context = {
+        "form": form,
+        "page_obj": page,
+        "total": paginator.count,
+        "querystring": params.urlencode(),
+    }
+    if is_htmx(request):
+        context["oob_counts"] = True
+        return render(request, "customers/_customer_results.html", context)
+    return render(request, "customers/customer_list.html", context)
 
 
 @owner_required

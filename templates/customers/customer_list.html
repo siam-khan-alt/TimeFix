@@ -9,12 +9,17 @@
   <div class="tf-page-head">
     <div>
       <h1>{% translate "Customers" %}</h1>
-      <p class="tf-muted">{% blocktranslate count counter=total %}{{ counter }} customer{% plural %}{{ counter }} customers{% endblocktranslate %}</p>
+      <p class="tf-muted" id="customer-total">{% blocktranslate count counter=total %}{{ counter }} customer{% plural %}{{ counter }} customers{% endblocktranslate %}</p>
     </div>
     <a class="tf-button" href="{% url 'customers:create' %}">{% translate "Add customer" %}</a>
   </div>
 
-  <form method="get" class="tf-filter-bar">
+  <form method="get" class="tf-filter-bar"
+        hx-get="{% url 'customers:list' %}"
+        hx-target="#customer-results"
+        hx-swap="outerHTML"
+        hx-replace-url="true"
+        hx-trigger="submit, change from:select, keyup changed delay:350ms from:input[name='q']">
     <div class="tf-search-field">
       <label for="{{ form.q.id_for_label }}">{{ form.q.label }}</label>
       {{ form.q }}
@@ -27,40 +32,6 @@
     <a class="tf-button tf-button-ghost tf-button-sm" href="{% url 'customers:list' %}">{% translate "Clear" %}</a>
   </form>
 
-  <div class="tf-table-wrap">
-    <table class="tf-table">
-      <thead>
-        <tr>
-          <th scope="col">{% translate "Code" %}</th>
-          <th scope="col">{% translate "Name" %}</th>
-          <th scope="col">{% translate "Phone" %}</th>
-          <th scope="col">{% translate "Area" %}</th>
-          <th scope="col">{% translate "Status" %}</th>
-          <th scope="col"><span class="tf-visually-hidden">{% translate "Actions" %}</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for customer in page_obj %}
-        <tr>
-          <td>{{ customer.code }}</td>
-          <td><a href="{% url 'customers:detail' customer.pk %}">{{ customer.name }}</a></td>
-          <td>{{ customer.phone }}</td>
-          <td>{{ customer.primary_address.area|default:"—" }}</td>
-          <td>
-            {% if customer.is_active %}
-            <span class="tf-badge tf-badge--completed">{% translate "Active" %}</span>
-            {% else %}
-            <span class="tf-badge tf-badge--cancelled">{% translate "Archived" %}</span>
-            {% endif %}
-          </td>
-          <td class="tf-table-actions"><a href="{% url 'customers:detail' customer.pk %}">{% translate "Open" %}</a></td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="6" class="tf-empty-cell">{% translate "No customers found. Add the first customer to create a job." %}</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-  {% include "components/pagination.html" with page_obj=page_obj querystring=request.GET.urlencode %}
+  {% include "customers/_customer_results.html" %}
 </div>
 {% endblock %}

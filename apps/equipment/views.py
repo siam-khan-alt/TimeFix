@@ -7,6 +7,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
+from apps.core.htmx import is_htmx
 from apps.core.permissions import owner_required
 from apps.equipment.forms import (
     AssignForm,
@@ -66,16 +67,16 @@ def equipment_list(request):
     page = paginator.get_page(request.GET.get("page"))
     query = request.GET.copy()
     query.pop("page", None)
-    return render(
-        request,
-        "equipment/list.html",
-        {
-            "form": form,
-            "page_obj": page,
-            "total": paginator.count,
-            "querystring": query.urlencode(),
-        },
-    )
+    context = {
+        "form": form,
+        "page_obj": page,
+        "total": paginator.count,
+        "querystring": query.urlencode(),
+    }
+    if is_htmx(request):
+        context["oob_counts"] = True
+        return render(request, "equipment/_equipment_results.html", context)
+    return render(request, "equipment/list.html", context)
 
 
 @owner_required

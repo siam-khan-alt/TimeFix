@@ -73,7 +73,12 @@ class Customer(models.Model):
 
     @property
     def primary_address(self):
-        return self.addresses.filter(is_primary=True, is_active=True).first()
+        # Iterate the prefetched relation when the caller prefetched
+        # ``addresses`` (list pages); falls back to one query otherwise.
+        for address in self.addresses.all():
+            if address.is_primary and address.is_active:
+                return address
+        return None
 
 
 class CustomerAddress(models.Model):

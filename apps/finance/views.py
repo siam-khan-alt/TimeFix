@@ -10,6 +10,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
+from apps.core.htmx import is_htmx
 from apps.core.models import AuditLog
 from apps.core.permissions import owner_required
 from apps.core.services.audit import record_audit, snapshot
@@ -96,17 +97,20 @@ def quotation_list(request):
         )
     paginator = Paginator(quotations, 25)
     page = paginator.get_page(request.GET.get("page"))
-    return render(
-        request,
-        "finance/quotation_list.html",
-        {
-            "page_obj": page,
-            "total": paginator.count,
-            "statuses": Quotation.Status.choices,
-            "current_status": status,
-            "query": query,
-        },
-    )
+    params = request.GET.copy()
+    params.pop("page", None)
+    context = {
+        "page_obj": page,
+        "total": paginator.count,
+        "statuses": Quotation.Status.choices,
+        "current_status": status,
+        "query": query,
+        "querystring": params.urlencode(),
+    }
+    if is_htmx(request):
+        context["oob_counts"] = True
+        return render(request, "finance/_quotation_results.html", context)
+    return render(request, "finance/quotation_list.html", context)
 
 
 @owner_required
@@ -285,11 +289,18 @@ def invoice_list(request):
             invoices = invoices.filter(status=status)
     paginator = Paginator(invoices, 25)
     page = paginator.get_page(request.GET.get("page"))
-    return render(
-        request,
-        "finance/invoice_list.html",
-        {"form": form, "page_obj": page, "total": paginator.count},
-    )
+    params = request.GET.copy()
+    params.pop("page", None)
+    context = {
+        "form": form,
+        "page_obj": page,
+        "total": paginator.count,
+        "querystring": params.urlencode(),
+    }
+    if is_htmx(request):
+        context["oob_counts"] = True
+        return render(request, "finance/_invoice_results.html", context)
+    return render(request, "finance/invoice_list.html", context)
 
 
 @owner_required
@@ -501,19 +512,19 @@ def expense_list(request):
     page = paginator.get_page(request.GET.get("page"))
     query = request.GET.copy()
     query.pop("page", None)
-    return render(
-        request,
-        "finance/expense_list.html",
-        {
-            "form": form,
-            "page_obj": page,
-            "total": paginator.count,
-            "direct_total": direct_total,
-            "operating_total": operating_total,
-            "grand_total": money(direct_total + operating_total),
-            "querystring": query.urlencode(),
-        },
-    )
+    context = {
+        "form": form,
+        "page_obj": page,
+        "total": paginator.count,
+        "direct_total": direct_total,
+        "operating_total": operating_total,
+        "grand_total": money(direct_total + operating_total),
+        "querystring": query.urlencode(),
+    }
+    if is_htmx(request):
+        context["oob_counts"] = True
+        return render(request, "finance/_expense_results.html", context)
+    return render(request, "finance/expense_list.html", context)
 
 
 def _expense_form_data(form):

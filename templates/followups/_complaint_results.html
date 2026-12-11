@@ -1,0 +1,37 @@
+{% load i18n %}
+<div id="complaint-results" class="tf-results">
+  {% if oob_counts %}
+  <p class="tf-muted" id="complaint-total" hx-swap-oob="innerHTML">{% include "followups/_complaint_count.html" %}</p>
+  {% endif %}
+
+  <div class="tf-table-wrap">
+    <table class="tf-table">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Opened" %}</th>
+          <th scope="col">{% translate "Customer" %}</th>
+          <th scope="col">{% translate "Job" %}</th>
+          <th scope="col">{% translate "Severity" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+          <th scope="col">{% translate "Description" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for complaint in page_obj %}
+        <tr>
+          <td>{{ complaint.opened_at|date:"d M Y" }}</td>
+          <td><a href="{% url 'followups:complaint_detail' complaint.pk %}">{{ complaint.customer.name }}</a></td>
+          <td>{% if complaint.job %}<a href="{% url 'jobs:detail' complaint.job.pk %}">{{ complaint.job.job_number }}</a>{% else %}—{% endif %}</td>
+          <td>{% include "components/status_badge.html" with status=complaint.severity label=complaint.get_severity_display %}</td>
+          <td>{% include "components/status_badge.html" with status=complaint.status label=complaint.get_status_display %}</td>
+          <td>{{ complaint.description|truncatechars:60 }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="tf-empty-cell">{% translate "No complaints match these filters." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj querystring=querystring hx_target="complaint-results" %}
+</div>

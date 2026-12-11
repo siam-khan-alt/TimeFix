@@ -1,0 +1,51 @@
+{% load i18n %}
+<div id="equipment-results" class="tf-results">
+  {% if oob_counts %}
+  <p class="tf-muted" id="equipment-total" hx-swap-oob="innerHTML">{% blocktranslate count counter=total %}{{ counter }} item{% plural %}{{ counter }} items{% endblocktranslate %}</p>
+  {% endif %}
+
+  <div class="tf-table-wrap tf-desktop-only">
+    <table class="tf-table">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Code" %}</th>
+          <th scope="col">{% translate "Name" %}</th>
+          <th scope="col">{% translate "Category" %}</th>
+          <th scope="col">{% translate "Assigned to" %}</th>
+          <th scope="col">{% translate "Condition" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in page_obj %}
+        <tr>
+          <td><a href="{% url 'equipment:detail' item.pk %}">{{ item.code }}</a></td>
+          <td>{{ item.name }}{% if item.brand %} <span class="tf-muted">· {{ item.brand }}</span>{% endif %}</td>
+          <td>{{ item.get_category_display }}</td>
+          <td>{{ item.assigned_employee.full_name|default:"—" }}</td>
+          <td>{{ item.get_condition_display }}</td>
+          <td>{% include "components/status_badge.html" with status=item.status label=item.get_status_display %}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="tf-empty-cell">{% translate "No equipment matches these filters." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tf-mobile-only tf-job-cards">
+    {% for item in page_obj %}
+    <a class="tf-card tf-job-card" href="{% url 'equipment:detail' item.pk %}">
+      <div class="tf-card-head">
+        <strong>{{ item.name }}</strong>
+        {% include "components/status_badge.html" with status=item.status label=item.get_status_display %}
+      </div>
+      <p class="tf-muted">{{ item.code }} · {{ item.get_category_display }}</p>
+    </a>
+    {% empty %}
+    <p class="tf-muted">{% translate "No equipment matches these filters." %}</p>
+    {% endfor %}
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj querystring=querystring hx_target="equipment-results" %}
+</div>

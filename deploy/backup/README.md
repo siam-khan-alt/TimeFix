@@ -58,6 +58,15 @@ Before Phase 4 (invoicing/payments) and then every quarter:
 - Confirm the app boots against the scratch database.
 - Delete the scratch database afterwards.
 
+**Drill log:**
+
+- 2026-12-11 — `backup.sh` + `restore.sh` against PostgreSQL 18 on a scratch
+  database. Source and restored row counts matched for `core_user`,
+  `customers_customer`, `jobs_job`, `finance_invoice`, `finance_payment`,
+  `finance_expense`, `followups_followup` and `equipment_equipment`; the restored
+  `JOB-2026-0001` and `INV-2026-0001` values matched. 38 migrations restored.
+  The scratch database was dropped afterwards.
+
 A backup that has never been restored is not a backup. Treat a failed nightly
 job as an incident (`docs/DEPLOYMENT.md` §7).
 

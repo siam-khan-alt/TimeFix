@@ -1,10 +1,13 @@
 # AGENTS.md — TimeFix Coding Agent Entry Point
 
 **Read this file first. Then read the canonical docs before touching code.**
-The Phase 0 blueprint is approved and **Milestone 2 — roadmap Phase 1 + Phase 2**
-is implemented (auth, employees, settings, modules, customers, UI shell, i18n,
-audit, PWA, backup, catalog, jobs, scheduling, lifecycle, dashboard).
-Do not start Phase 3 until the owner reviews M2 and gives explicit approval.
+The Phase 0 blueprint is approved and **all roadmap phases (1–5) are
+implemented**: auth, employees, settings, modules, customers, UI shell, i18n,
+audit, PWA, backup, catalog, jobs, scheduling, lifecycle, dashboard, finance
+(quotations, invoices, payments, expenses, profit), operations (equipment,
+follow-ups, complaints, feedback), reports and CSV exports.
+Real use still needs owner sign-off and a production deployment. Do not change
+business rules, money behavior or scope without explicit approval.
 
 ## Required Reading Order
 

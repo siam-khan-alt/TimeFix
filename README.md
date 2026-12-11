@@ -3,19 +3,23 @@
 Service-business management and operational control system for a small technical
 service business (electrical, refrigerator, AC, plumbing).
 
-**Current status: Milestone 2 — roadmap Phase 1 + Phase 2 implemented,
-awaiting owner review; Phase 3 (all four module detail forms + example
-catalog items) is implemented and awaiting review; Phase 4A in progress
-(quotations implemented, invoices/payments next).** Working today: phone/password login with throttling,
+**Current status: roadmap Phases 0–5 implemented and awaiting owner
+acceptance.** Phase 1–2 (secure shell, customers, scheduling and jobs), Phase 3
+(all four module detail forms + example catalog items), Phase 4A (quotations,
+invoices, payments, refunds, expenses, profit), Phase 4B (equipment, follow-ups,
+complaints, feedback) and Phase 5 (reports, audited CSV exports, PWA polish,
+security headers, performance indexes) are in place. 252 automated tests pass,
+along with ruff, Django checks, production `check --deploy`, migration drift and
+a real backup/restore drill. Working today: phone/password login with throttling,
 employees and roles, business settings, module toggles, customers and addresses
 with duplicate warnings, the Bengali-ready mobile UI shell (light/dark), audit
-log, PWA manifest/service worker, health endpoint, and backup/restore scripts.
-Scheduling is live: service catalog, jobs with annual numbering, server-side
-capacity/buffer/working-hours validation with a per-day advisory lock (no
-overbooking), owner-only audited overrides, the full status workflow, job tasks
-and parts, customer job history, the Today dashboard, and filtered job lists.
-Invoicing/payments (Phase 4A) require explicit owner approval before
-implementation.
+log, PWA manifest/service worker with an update banner, health endpoint, and
+backup/restore scripts. Scheduling is live: service catalog, jobs with annual
+numbering, server-side capacity/buffer/working-hours validation with a per-day
+advisory lock (no overbooking), owner-only audited overrides, the full status
+workflow, job tasks and parts, customer job history, the Today dashboard, and
+filtered job lists. Real use still requires the owner walkthrough, final
+branding/answers in `docs/OPEN_QUESTIONS.md`, and a deployment with HSTS/HTTPS.
 
 ## Local development
 
@@ -80,16 +84,23 @@ Requirements: Python 3.13+, PostgreSQL 16+, Node.js 20+.
 - Plumbing module details (pipe material, leak location, pressure test) on the job page
 - Example catalog items for all four trades (owner edits names, prices, warranty)
 - Quotations with lines, discounts, statuses and audit (not revenue)
+- Invoices with atomic numbering, locking, partial payments, refunds, voiding
+- Expenses (direct vs operating), financial summary, receivables and job profit
+- Equipment register with assignment, retirement and maintenance history
+- Follow-ups, contact log, complaints, feedback and dashboard alerts
+- Reports: revenue, on-time arrival, repeat customers, outstanding invoices,
+  operations snapshot and audited CSV exports
 - Today dashboard, customer job history, filtered/paginated job lists
 - Bengali/English interface via gettext, light/dark/system theme, installable PWA
 - Append-only audit log, health endpoint, backup/restore scripts
 
-## Planned next (not started)
+## Remaining before real business use
 
-- Phase 4A: invoices, partial payments/refunds, expenses, receivables, profit
-  (quotations are done)
-- Phase 4B: equipment/tools register, follow-ups, complaints, feedback
-- Phase 5: reports, CSV export, PWA polish, hardening
+- Owner walkthrough and sign-off for Phases 3–5.
+- Answer the open questions that affect money/privacy/branding
+  (`docs/OPEN_QUESTIONS.md`).
+- Choose a host, enable HTTPS/HSTS and complete the pre-launch checklist
+  (`docs/DEPLOYMENT.md`), then enter data through `bootstrap_owner`.
 
 ## Documentation
 
@@ -120,5 +131,6 @@ The canonical blueprint is in [`docs/`](docs/README.md). Start with:
 ## For AI coding agents
 
 Read [`AGENTS.md`](AGENTS.md) and [`docs/AI_RULES.md`](docs/AI_RULES.md) before
-doing anything. Milestone 2 (Phase 1 + Phase 2) is implemented; do not start
-Phase 3 until the owner reviews it and gives explicit approval.
+doing anything. Roadmap Phases 0–5 are implemented. Do not change business
+rules, money behavior or scope without owner approval; real use still needs
+owner sign-off and a production deployment.

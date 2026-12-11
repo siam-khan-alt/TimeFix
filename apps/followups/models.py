@@ -82,6 +82,7 @@ class FollowUp(models.Model):
             models.Index(fields=["status", "due_date"]),
             models.Index(fields=["customer", "status"]),
             models.Index(fields=["job"]),
+            models.Index(fields=["follow_up_type", "status"]),
         ]
         constraints = [
             models.CheckConstraint(
@@ -271,6 +272,7 @@ class Feedback(models.Model):
         verbose_name = _("feedback")
         verbose_name_plural = _("feedback")
         ordering = ["-created_at", "-id"]
+        indexes = [models.Index(fields=["created_at"])]
         constraints = [
             models.CheckConstraint(
                 condition=Q(rating__gte=1) & Q(rating__lte=5), name="feedback_rating_range"

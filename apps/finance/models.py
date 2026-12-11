@@ -206,6 +206,7 @@ class Invoice(models.Model):
             models.Index(fields=["status", "issue_date"]),
             models.Index(fields=["customer", "status"]),
             models.Index(fields=["due_date"]),
+            models.Index(fields=["status", "balance"]),
         ]
         constraints = [
             models.UniqueConstraint(

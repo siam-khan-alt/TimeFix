@@ -166,6 +166,7 @@ class Job(models.Model):
             models.Index(fields=["assigned_technician", "scheduled_start"]),
             models.Index(fields=["customer", "created_at"]),
             models.Index(fields=["service_module", "completed_at"]),
+            models.Index(fields=["status", "completed_at"]),
         ]
         constraints = [
             models.CheckConstraint(

@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ equipment.name }} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{{ equipment.name }}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{{ equipment.name }}</h1>
+      <p class="tf-muted">{{ equipment.code }} · {{ equipment.get_category_display }}</p>
+    </div>
+    <div class="tf-actions">
+      <a class="tf-button tf-button-secondary" href="{% url 'equipment:list' %}">{% translate "Back" %}</a>
+      {% if not equipment.is_retired %}
+      <a class="tf-button" href="{% url 'equipment:edit' equipment.pk %}">{% translate "Edit" %}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <section class="tf-card">
+      <h2>{% translate "Status" %}</h2>
+      <p>{% include "components/status_badge.html" with status=equipment.status label=equipment.get_status_display %}</p>
+      <p class="tf-muted">{% translate "Condition" %}: {{ equipment.get_condition_display }}</p>
+      <p class="tf-muted">{% translate "Assigned to" %}: {{ equipment.assigned_employee.full_name|default:"—" }}</p>
+    </section>
+    <section class="tf-card">
+      <h2>{% translate "Details" %}</h2>
+      <p class="tf-muted">{% translate "Brand" %}: {{ equipment.brand|default:"—" }}</p>
+      <p class="tf-muted">{% translate "Model" %}: {{ equipment.model|default:"—" }}</p>
+      <p class="tf-muted">{% translate "Serial number" %}: {{ equipment.serial_number|default:"—" }}</p>
+    </section>
+    <section class="tf-card">
+      <h2>{% translate "Purchase" %}</h2>
+      <p class="tf-muted">{% translate "Date" %}: {{ equipment.purchase_date|date:"d M Y"|default:"—" }}</p>
+      <p class="tf-muted">{% translate "Price" %}: {% if equipment.purchase_price %}৳ {{ equipment.purchase_price }}{% else %}—{% endif %}</p>
+      <p class="tf-help">{% translate "Purchase price is informational; record an expense to affect profit." %}</p>
+    </section>
+  </div>
+
+  {% if not equipment.is_retired %}
+  <div class="tf-two-col">
+    <section class="tf-card">
+      <div class="tf-card-head">
+        <h2>{% translate "Assign to employee" %}</h2>
+      </div>
+      <form method="post" action="{% url 'equipment:assign' equipment.pk %}" class="tf-form">
+        {% csrf_token %}
+        {% include "components/form.html" with form=assign_form %}
+        <div class="tf-actions">
+          <button type="submit" class="tf-button tf-button-secondary tf-button-sm">{% translate "Save assignment" %}</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="tf-card">
+      <div class="tf-card-head">
+        <h2>{% translate "Retire" %}</h2>
+      </div>
+      <p class="tf-muted">{% translate "Retirement keeps the maintenance history; the item cannot take new work." %}</p>
+      <form method="post" action="{% url 'equipment:retire' equipment.pk %}" class="tf-form">
+        {% csrf_token %}
+        {% include "components/form.html" with form=retire_form %}
+        <div class="tf-actions">
+          <button type="submit" class="tf-button tf-button-danger tf-button-sm">{% translate "Retire equipment" %}</button>
+        </div>
+      </form>
+    </section>
+  </div>
+  {% endif %}
+
+  <section class="tf-card">
+    <div class="tf-card-head">
+      <h2>{% translate "Maintenance history" %}</h2>
+      {% if not equipment.is_retired %}
+      <a class="tf-button tf-button-secondary tf-button-sm" href="{% url 'equipment:maintenance_create' equipment.pk %}">{% translate "Record maintenance" %}</a>
+      {% endif %}
+    </div>
+    <div class="tf-table-wrap">
+      <table class="tf-table">
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Date" %}</th>
+            <th scope="col">{% translate "Type" %}</th>
+            <th scope="col">{% translate "Description" %}</th>
+            <th scope="col">{% translate "Vendor" %}</th>
+            <th scope="col">{% translate "Cost" %}</th>
+            <th scope="col">{% translate "Next due" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for record in records %}
+          <tr>
+            <td>{{ record.performed_on|date:"d M Y" }}</td>
+            <td>{{ record.get_maintenance_type_display }}</td>
+            <td>{{ record.description|default:"—" }}</td>
+            <td>{{ record.vendor|default:"—" }}</td>
+            <td>৳ {{ record.cost }}</td>
+            <td>{{ record.next_due_date|date:"d M Y"|default:"—" }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="6" class="tf-empty-cell">{% translate "No maintenance recorded yet." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {% if equipment.notes %}
+  <section class="tf-card">
+    <h2>{% translate "Notes" %}</h2>
+    <p>{{ equipment.notes|linebreaksbr }}</p>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

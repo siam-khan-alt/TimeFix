@@ -447,6 +447,15 @@ class Expense(models.Model):
         related_name="expenses",
         help_text=_("For salary/advance payments."),
     )
+    equipment = models.ForeignKey(
+        "equipment.Equipment",
+        verbose_name=_("equipment"),
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="expenses",
+        help_text=_("Informational link; the expense is the profit record."),
+    )
     recorded_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         verbose_name=_("recorded by"),

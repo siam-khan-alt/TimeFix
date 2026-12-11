@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Record maintenance" %} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{% translate "Record maintenance" %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{% translate "Record maintenance" %}</h1>
+      <p class="tf-muted">{{ equipment.code }} · {{ equipment.name }}</p>
+    </div>
+    <a class="tf-button tf-button-secondary" href="{% url 'equipment:detail' equipment.pk %}">{% translate "Cancel" %}</a>
+  </div>
+
+  <form method="post" class="tf-form tf-card">
+    {% csrf_token %}
+    {% include "components/form.html" with form=form %}
+    <p class="tf-help">
+      {% translate "This row is operational history. Record a separate expense if the cost should affect profit." %}
+    </p>
+    <div class="tf-actions">
+      <button type="submit" class="tf-button">{% translate "Save maintenance" %}</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

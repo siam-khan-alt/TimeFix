@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Complete follow-up" %} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{% translate "Complete follow-up" %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{% translate "Complete follow-up" %}</h1>
+      <p class="tf-muted">
+        {{ follow_up.customer.name }} · {{ follow_up.get_follow_up_type_display }} · {{ follow_up.due_date|date:"d M Y" }}
+        {% if follow_up.is_overdue %}<span class="tf-badge tf-badge--danger">{% translate "Overdue" %}</span>{% endif %}
+      </p>
+    </div>
+    <a class="tf-button tf-button-secondary" href="{% url 'followups:list' %}">{% translate "Back" %}</a>
+  </div>
+
+  {% if follow_up.job %}
+  <section class="tf-card">
+    <h2>{% translate "Related job" %}</h2>
+    <p><a href="{% url 'jobs:detail' follow_up.job.pk %}">{{ follow_up.job.job_number }}</a> · {{ follow_up.customer.phone }}</p>
+  </section>
+  {% endif %}
+
+  <form method="post" class="tf-form tf-card">
+    {% csrf_token %}
+    {% include "components/form.html" with form=form %}
+    <p class="tf-help">{% translate "Completing this follow-up also writes a contact-log entry." %}</p>
+    <div class="tf-actions">
+      <button type="submit" class="tf-button">{% translate "Mark completed" %}</button>
+    </div>
+  </form>
+
+  <section class="tf-card">
+    <h2>{% translate "Skip this follow-up" %}</h2>
+    <form method="post" action="{% url 'followups:skip' follow_up.pk %}" class="tf-form">
+      {% csrf_token %}
+      <div class="tf-field">
+        <label for="skip-reason">{% translate "Reason" %} <span class="tf-required" aria-hidden="true">*</span></label>
+        <textarea id="skip-reason" name="reason" rows="2" required></textarea>
+      </div>
+      <div class="tf-actions">
+        <button type="submit" class="tf-button tf-button-secondary tf-button-sm">{% translate "Skip follow-up" %}</button>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

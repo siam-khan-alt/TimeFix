@@ -210,6 +210,7 @@ class ExpenseForm(forms.ModelForm):
             "paid_to",
             "job",
             "employee",
+            "equipment",
             "description",
         ]
         labels = {
@@ -220,6 +221,7 @@ class ExpenseForm(forms.ModelForm):
             "paid_to": _("Paid to"),
             "job": _("Related job"),
             "employee": _("Employee"),
+            "equipment": _("Equipment"),
             "description": _("Description"),
         }
         widgets = {
@@ -232,6 +234,7 @@ class ExpenseForm(forms.ModelForm):
         help_texts = {
             "job": _("Linking a job makes this a direct job cost."),
             "employee": _("For salary or advance payments."),
+            "equipment": _("Optional link for tool or maintenance spending."),
         }
 
     def __init__(self, *args, **kwargs):
@@ -250,6 +253,10 @@ class ExpenseForm(forms.ModelForm):
         self.fields["employee"].required = False
         self.fields["job"].queryset = Job.objects.select_related("customer").order_by("-created_at")
         self.fields["employee"].queryset = Employee.objects.filter(is_active=True)
+        self.fields["equipment"].required = False
+        from apps.equipment.models import Equipment
+
+        self.fields["equipment"].queryset = Equipment.objects.exclude(status="retired")
 
     def clean_amount(self):
         amount = self.cleaned_data.get("amount")

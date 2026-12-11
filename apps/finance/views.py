@@ -526,6 +526,7 @@ def _expense_form_data(form):
         "description": form.cleaned_data.get("description", ""),
         "job": form.cleaned_data.get("job"),
         "employee": form.cleaned_data.get("employee"),
+        "equipment": form.cleaned_data.get("equipment"),
     }
 
 

@@ -26,6 +26,7 @@ _AUDIT_FIELDS = [
     "description",
     "job_id",
     "employee_id",
+    "equipment_id",
 ]
 
 _PARTS_WORDS = ("part", "material", "যন্ত্রাংশ", "ম্যাটেরিয়াল")
@@ -41,6 +42,7 @@ def create_expense(
     description: str = "",
     job=None,
     employee=None,
+    equipment=None,
     actor=None,
     request=None,
 ) -> Expense:
@@ -58,6 +60,7 @@ def create_expense(
             description=(description or "").strip(),
             job=job,
             employee=employee,
+            equipment=equipment,
             recorded_by=actor if getattr(actor, "is_authenticated", False) else None,
         )
         record_audit(
@@ -82,6 +85,7 @@ def update_expense(
     description: str = "",
     job=None,
     employee=None,
+    equipment=None,
     actor=None,
     request=None,
 ) -> Expense:
@@ -98,6 +102,7 @@ def update_expense(
         expense.description = (description or "").strip()
         expense.job = job
         expense.employee = employee
+        expense.equipment = equipment
         expense.save()
         record_audit(
             action=AuditLog.Action.UPDATE,

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Complaint" %} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{% translate "Complaint" %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{% translate "Complaint" %}</h1>
+      <p class="tf-muted">
+        {{ complaint.customer.name }} · {{ complaint.opened_at|date:"d M Y H:i" }}
+        · {% include "components/status_badge.html" with status=complaint.severity label=complaint.get_severity_display %}
+      </p>
+    </div>
+    <a class="tf-button tf-button-secondary" href="{% url 'followups:complaint_list' %}">{% translate "Back" %}</a>
+  </div>
+
+  <div class="tf-two-col">
+    <section class="tf-card">
+      <h2>{% translate "Details" %}</h2>
+      <p>{% include "components/status_badge.html" with status=complaint.status label=complaint.get_status_display %}</p>
+      <p>{{ complaint.description|linebreaksbr }}</p>
+      {% if complaint.job %}
+      <p class="tf-muted">{% translate "Job" %}: <a href="{% url 'jobs:detail' complaint.job.pk %}">{{ complaint.job.job_number }}</a></p>
+      {% endif %}
+      {% if complaint.resolved_at %}
+      <p class="tf-muted">{% translate "Resolved" %}: {{ complaint.resolved_at|date:"d M Y H:i" }}{% if complaint.resolved_by %} · {{ complaint.resolved_by.get_short_name }}{% endif %}</p>
+      <p>{{ complaint.resolution_notes|linebreaksbr }}</p>
+      {% endif %}
+    </section>
+
+    <section class="tf-card">
+      <h2>{% translate "Update status" %}</h2>
+      <form method="post" class="tf-form">
+        {% csrf_token %}
+        {% include "components/form.html" with form=form %}
+        <div class="tf-actions">
+          <button type="submit" class="tf-button">{% translate "Save status" %}</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}

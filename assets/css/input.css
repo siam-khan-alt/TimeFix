@@ -660,6 +660,39 @@
     @apply border-warning/40 bg-warning-subtle text-warning;
   }
 
+  /* Equipment, follow-up and complaint states ------------------------- */
+
+  .tf-badge--available,
+  .tf-badge--resolved {
+    @apply border-success/40 bg-success-subtle text-success;
+  }
+
+  .tf-badge--assigned {
+    @apply border-info/40 bg-info-subtle text-info;
+  }
+
+  .tf-badge--in_maintenance,
+  .tf-badge--pending,
+  .tf-badge--medium,
+  .tf-badge--investigating {
+    @apply border-warning/40 bg-warning-subtle text-warning;
+  }
+
+  .tf-badge--retired,
+  .tf-badge--skipped,
+  .tf-badge--closed {
+    @apply border-border-strong bg-surface-muted text-content-secondary;
+  }
+
+  .tf-badge--low {
+    @apply border-info/40 bg-info-subtle text-info;
+  }
+
+  .tf-badge--high,
+  .tf-badge--open {
+    @apply border-danger/40 bg-danger-subtle text-danger;
+  }
+
   /* Data display ------------------------------------------------------- */
 
   .tf-details {

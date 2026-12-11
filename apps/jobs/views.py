@@ -76,10 +76,12 @@ def dashboard(request):
         status=Job.Status.REQUESTED,
     )[:5]
     completed_today = jobs.filter(status=Job.Status.COMPLETED).count()
+    attention_data = hooks.provide("dashboard_attention") or {}
     return render(
         request,
         "jobs/dashboard.html",
         {
+            "attention_data": attention_data,
             "settings_obj": settings_obj,
             "today": today,
             "jobs": jobs.order_by("scheduled_start"),
@@ -266,6 +268,8 @@ def _job_detail_context(request, job: Job, *, module_form=None):
         "module_form": module_form,
         "invoice": hooks.provide("job_invoice", job=job) if owner else None,
         "payment_status": hooks.provide("job_payment_status", job=job) if owner else None,
+        "followup_suggestion": hooks.provide("job_followup_suggestion", job=job) if owner else None,
+        "feedback": hooks.provide("job_feedback", job=job) if owner else None,
     }
 
 

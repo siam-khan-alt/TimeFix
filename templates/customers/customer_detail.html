@@ -85,6 +85,55 @@
     </ul>
   </section>
 
+  <section class="tf-card">
+    <div class="tf-card-head">
+      <h2>{% translate "Follow-ups and contact log" %}</h2>
+      <div class="tf-actions">
+        <a class="tf-button tf-button-secondary tf-button-sm" href="{% url 'followups:contact_create' %}?customer={{ customer.pk }}">{% translate "Log contact" %}</a>
+        <a class="tf-button tf-button-secondary tf-button-sm" href="{% url 'followups:create' %}?customer={{ customer.pk }}">{% translate "New follow-up" %}</a>
+      </div>
+    </div>
+    {% if open_follow_ups %}
+    <ul class="tf-address-list">
+      {% for item in open_follow_ups %}
+      <li>
+        <div>
+          <strong><a href="{% url 'followups:complete' item.pk %}">{{ item.get_follow_up_type_display }}</a></strong>
+          <p class="tf-muted">{{ item.due_date|date:"d M Y" }}{% if item.is_overdue %} · <span class="tf-badge tf-badge--danger">{% translate "Overdue" %}</span>{% endif %}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="tf-muted">{% translate "No pending follow-ups." %}</p>
+    {% endif %}
+    {% if open_complaints %}
+    <ul class="tf-address-list">
+      {% for complaint in open_complaints %}
+      <li>
+        <div>
+          <strong><a href="{% url 'followups:complaint_detail' complaint.pk %}">{% translate "Complaint" %}</a></strong>
+          <p class="tf-muted">{{ complaint.opened_at|date:"d M Y" }} · {{ complaint.get_severity_display }} · {{ complaint.get_status_display }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <ul class="tf-address-list">
+      {% for entry in contact_log %}
+      <li>
+        <div>
+          <strong>{{ entry.get_channel_display }} · {{ entry.get_direction_display }}</strong>
+          <p>{{ entry.summary }}</p>
+          <p class="tf-muted">{{ entry.contacted_at|date:"d M Y H:i" }}{% if entry.outcome %} · {{ entry.outcome }}{% endif %}</p>
+        </div>
+      </li>
+      {% empty %}
+      <li class="tf-muted">{% translate "No contact logged yet." %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
   <section class="tf-card tf-danger-zone">
     <h2>{% translate "Archive" %}</h2>
     <p class="tf-muted">{% translate "Archiving hides the customer from new jobs but keeps all history and financial records." %}</p>

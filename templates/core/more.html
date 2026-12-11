@@ -37,6 +37,18 @@
       <h2>{% translate "Financial summary" %}</h2>
       <p class="tf-muted">{% translate "Revenue, costs, profit and receivables." %}</p>
     </a>
+    <a class="tf-card tf-card-link" href="{% url 'followups:list' %}">
+      <h2>{% translate "Follow-ups" %}</h2>
+      <p class="tf-muted">{% translate "Due and overdue customer follow-ups." %}</p>
+    </a>
+    <a class="tf-card tf-card-link" href="{% url 'followups:complaint_list' %}">
+      <h2>{% translate "Complaints" %}</h2>
+      <p class="tf-muted">{% translate "Unresolved issues and their resolutions." %}</p>
+    </a>
+    <a class="tf-card tf-card-link" href="{% url 'equipment:list' %}">
+      <h2>{% translate "Equipment" %}</h2>
+      <p class="tf-muted">{% translate "Tools, assignment and maintenance history." %}</p>
+    </a>
     <a class="tf-card tf-card-link" href="{% url 'employee_list' %}">
       <h2>{% translate "Employees" %}</h2>
       <p class="tf-muted">{% translate "Staff records and technician assignment." %}</p>

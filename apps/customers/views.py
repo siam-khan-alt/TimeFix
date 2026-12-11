@@ -118,6 +118,11 @@ def customer_detail(request, pk: int):
             "customer": customer,
             "addresses": addresses,
             "outstanding": hooks.provide("customer_outstanding", customer=customer),
+            "contact_log": hooks.provide("customer_contact_log", customer=customer, limit=5) or [],
+            "open_follow_ups": hooks.provide("customer_open_follow_ups", customer=customer, limit=5)
+            or [],
+            "open_complaints": hooks.provide("customer_open_complaints", customer=customer, limit=5)
+            or [],
         },
     )
 

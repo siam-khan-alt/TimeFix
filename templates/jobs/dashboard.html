@@ -98,7 +98,26 @@
           <a href="{% url 'jobs:detail' job.pk %}">{{ job.job_number }} · {{ job.customer.name }}</a>
         </li>
         {% endfor %}
+        {% for item in attention_data.overdue_follow_ups %}
+        <li>
+          <span class="tf-badge tf-badge--danger">{% translate "Follow-up overdue" %}</span>
+          <a href="{% url 'followups:complete' item.pk %}">{{ item.customer.name }} · {{ item.due_date|date:"d M Y" }}</a>
+        </li>
+        {% endfor %}
+        {% for complaint in attention_data.open_complaints %}
+        <li>
+          <span class="tf-badge tf-badge--warning">{% translate "Complaint" %}</span>
+          <a href="{% url 'followups:complaint_detail' complaint.pk %}">{{ complaint.customer.name }} · {{ complaint.get_severity_display }}</a>
+        </li>
+        {% endfor %}
       </ul>
+      {% if attention_data.overdue_follow_up_count or attention_data.due_today_follow_up_count or attention_data.open_complaint_count %}
+      <p class="tf-muted">
+        {% translate "Follow-ups overdue" %}: {{ attention_data.overdue_follow_up_count }}
+        · {% translate "due today" %}: {{ attention_data.due_today_follow_up_count }}
+        · {% translate "open complaints" %}: {{ attention_data.open_complaint_count }}
+      </p>
+      {% endif %}
     </section>
 
     <section class="tf-card">
@@ -106,6 +125,9 @@
       <ul class="tf-link-list">
         <li><a href="{% url 'jobs:create' %}">{% translate "Create a job" %}</a></li>
         <li><a href="{% url 'customers:create' %}">{% translate "Add a customer" %}</a></li>
+        <li><a href="{% url 'followups:list' %}">{% translate "Follow-ups" %}</a></li>
+        <li><a href="{% url 'followups:complaint_list' %}">{% translate "Complaints" %}</a></li>
+        <li><a href="{% url 'finance:expense_create' %}">{% translate "Record an expense" %}</a></li>
         <li><a href="{% url 'jobs:list' %}">{% translate "Open the job list" %}</a></li>
       </ul>
     </section>

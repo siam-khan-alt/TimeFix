@@ -270,6 +270,36 @@
   </section>
   {% endif %}
 
+  {% if is_owner and job.status == "completed" %}
+  <section class="tf-card">
+    <div class="tf-card-head">
+      <h2>{% translate "Follow-up and feedback" %}</h2>
+      {% if feedback %}
+      <span class="tf-badge tf-badge--paid">{{ feedback.rating }} / 5</span>
+      {% endif %}
+    </div>
+    {% if feedback %}
+    <p class="tf-muted">{% translate "Feedback recorded on" %} {{ feedback.created_at|date:"d M Y" }}{% if feedback.comments %} · {{ feedback.comments }}{% endif %}</p>
+    {% else %}
+    <p class="tf-muted">{% translate "No customer feedback recorded yet." %}</p>
+    <div class="tf-actions">
+      <a class="tf-button tf-button-secondary tf-button-sm" href="{% url 'followups:feedback_create' %}?job={{ job.pk }}">{% translate "Record feedback" %}</a>
+    </div>
+    {% endif %}
+    {% if followup_suggestion %}
+    <p class="tf-muted">
+      {% blocktranslate with days=settings_obj.follow_up_default_days %}Suggested follow-up {{ days }} day(s) after completion.{% endblocktranslate %}
+    </p>
+    <div class="tf-actions">
+      <a class="tf-button tf-button-sm" href="{% url 'followups:create' %}?customer={{ job.customer.pk }}&amp;job={{ job.pk }}&amp;type=post_service&amp;due={{ followup_suggestion.due_date|date:'Y-m-d' }}">{% translate "Create follow-up" %}</a>
+    </div>
+    {% endif %}
+    <div class="tf-actions">
+      <a class="tf-button tf-button-ghost tf-button-sm" href="{% url 'followups:complaint_create' %}?customer={{ job.customer.pk }}&amp;job={{ job.pk }}">{% translate "Record a complaint" %}</a>
+    </div>
+  </section>
+  {% endif %}
+
   <section class="tf-card">
     <h2>{% translate "Timeline" %}</h2>
     <ol class="tf-history">

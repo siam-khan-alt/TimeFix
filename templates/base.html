@@ -70,6 +70,15 @@
         <a class="tf-nav-link{% if request.resolver_match.url_name == 'business_settings' %} is-active{% endif %}" href="{% url 'business_settings' %}">
           {% translate "Business settings" %}
         </a>
+        <a class="tf-nav-link{% if request.resolver_match.namespace == 'followups' and request.resolver_match.url_name == 'list' %} is-active{% endif %}" href="{% url 'followups:list' %}">
+          {% translate "Follow-ups" %}
+        </a>
+        <a class="tf-nav-link{% if request.resolver_match.namespace == 'followups' and request.resolver_match.url_name == 'complaint_list' %} is-active{% endif %}" href="{% url 'followups:complaint_list' %}">
+          {% translate "Complaints" %}
+        </a>
+        <a class="tf-nav-link{% if request.resolver_match.namespace == 'equipment' %} is-active{% endif %}" href="{% url 'equipment:list' %}">
+          {% translate "Equipment" %}
+        </a>
         <a class="tf-nav-link{% if request.resolver_match.url_name == 'employee_list' %} is-active{% endif %}" href="{% url 'employee_list' %}">
           {% translate "Employees" %}
         </a>

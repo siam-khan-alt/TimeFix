@@ -11,23 +11,7 @@
   <link rel="icon" href="{% static 'icons/favicon.png' %}" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="{% static 'icons/icon-192.png' %}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
-  <script>
-    (() => {
-      const key = "timefix-theme";
-      let stored = null;
-      try { stored = localStorage.getItem(key); } catch (error) { stored = null; }
-      const server = document.documentElement.dataset.theme;
-      let theme = stored;
-      if (theme !== "light" && theme !== "dark") {
-        if (server === "light" || server === "dark") {
-          theme = server;
-        } else {
-          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        }
-      }
-      document.documentElement.dataset.theme = theme;
-    })();
-  </script>
+  <script src="{% static 'js/theme-boot.js' %}"></script>
   {% block extra_head %}{% endblock %}
 </head>
 <body class="min-h-screen bg-background text-content">
@@ -133,7 +117,7 @@
         {% include "components/messages.html" %}
         <div class="tf-alert tf-alert--info" hidden data-update-banner role="status">
           <p>{% translate "A new version of TimeFix is available." %}</p>
-          <button type="button" class="tf-button tf-button-sm" onclick="window.location.reload()">
+          <button type="button" class="tf-button tf-button-sm" data-update-reload>
             {% translate "Refresh" %}
           </button>
         </div>

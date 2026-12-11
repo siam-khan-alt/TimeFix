@@ -70,6 +70,8 @@
     media.addEventListener("change", onSystemChange);
   }
 
+  let swRegistration = null;
+
   function registerServiceWorker() {
     if (!("serviceWorker" in navigator) || !window.isSecureContext) {
       return;
@@ -77,6 +79,7 @@
     navigator.serviceWorker
       .register("/sw.js", { scope: "/" })
       .then((registration) => {
+        swRegistration = registration;
         registration.addEventListener("updatefound", () => {
           const worker = registration.installing;
           if (!worker) {
@@ -126,5 +129,22 @@
     if (banner) {
       banner.removeAttribute("hidden");
     }
+  });
+
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-update-reload]");
+    if (!button) {
+      return;
+    }
+    if (swRegistration && swRegistration.waiting) {
+      navigator.serviceWorker.addEventListener(
+        "controllerchange",
+        () => window.location.reload(),
+        { once: true }
+      );
+      swRegistration.waiting.postMessage("SKIP_WAITING");
+      return;
+    }
+    window.location.reload();
   });
 })();

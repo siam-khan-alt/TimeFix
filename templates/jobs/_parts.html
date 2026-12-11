@@ -1,0 +1,31 @@
+{% load i18n %}
+<section class="tf-card" id="job-parts">
+  <h2>{% translate "Parts and materials" %}</h2>
+  <ul class="tf-part-list">
+    {% for part in parts %}
+    <li>
+      <div>
+        <strong>{{ part.part_name }}</strong>
+        <span class="tf-badge {% if part.purchaser == 'customer' %}tf-badge--confirmed{% else %}tf-badge--info{% endif %}">
+          {{ part.get_purchaser_display }}
+        </span>
+        <p class="tf-muted">{{ part.quantity }} {{ part.unit }}{% if part.brand %} · {{ part.brand }}{% endif %}{% if part.model_spec %} · {{ part.model_spec }}{% endif %}</p>
+        {% if is_owner and part.purchaser == 'business' %}
+        <p class="tf-muted">
+          {% translate "Cost" %}: {{ part.actual_unit_price|default:part.estimated_unit_price|default:"—" }}
+          {% if part.customer_unit_price %} · {% translate "Customer price" %}: {{ part.customer_unit_price }}{% endif %}
+        </p>
+        {% endif %}
+      </div>
+    </li>
+    {% empty %}
+    <li class="tf-muted">{% translate "No parts recorded yet." %}</li>
+    {% endfor %}
+  </ul>
+  <form method="post" action="{% url 'jobs:part_add' job.pk %}" class="tf-form tf-form-compact" hx-post="{% url 'jobs:part_add' job.pk %}" hx-target="#job-parts" hx-swap="outerHTML" hx-disabled-elt="find button">
+    {% csrf_token %}
+    {% include "components/form.html" with form=part_form %}
+    <p class="tf-help">{% translate "Customer-purchased parts never affect revenue, cost or invoices." %}</p>
+    <button type="submit" class="tf-button tf-button-secondary tf-button-sm">{% translate "Add part" %}</button>
+  </form>
+</section>

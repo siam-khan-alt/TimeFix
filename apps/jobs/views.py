@@ -12,6 +12,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
 from apps.core import hooks
+from apps.core.htmx import is_htmx
 from apps.core.models import BusinessSettings
 from apps.core.permissions import is_owner, owner_required, staff_required
 from apps.customers.models import Customer
@@ -153,17 +154,17 @@ def job_list(request):
     page = paginator.get_page(request.GET.get("page"))
     query = request.GET.copy()
     query.pop("page", None)
-    return render(
-        request,
-        "jobs/job_list.html",
-        {
-            "form": form,
-            "page_obj": page,
-            "total": paginator.count,
-            "querystring": query.urlencode(),
-            "is_owner": is_owner(request.user),
-        },
-    )
+    context = {
+        "form": form,
+        "page_obj": page,
+        "total": paginator.count,
+        "querystring": query.urlencode(),
+        "is_owner": is_owner(request.user),
+    }
+    if is_htmx(request):
+        context["oob_counts"] = True
+        return render(request, "jobs/_job_results.html", context)
+    return render(request, "jobs/job_list.html", context)
 
 
 @owner_required
@@ -273,6 +274,36 @@ def _job_detail_context(request, job: Job, *, module_form=None):
     }
 
 
+def _detail_response(request, job: Job, *, module_form=None):
+    """Render only the job-detail body for an htmx action."""
+    return render(
+        request,
+        "jobs/_detail_response.html",
+        _job_detail_context(request, job, module_form=module_form),
+    )
+
+
+def _checklist_response(request, job: Job, *, task_form=None):
+    return render(
+        request,
+        "jobs/_checklist_response.html",
+        {"job": job, "tasks": job.tasks.all(), "task_form": task_form or TaskForm()},
+    )
+
+
+def _parts_response(request, job: Job, *, part_form=None):
+    return render(
+        request,
+        "jobs/_parts_response.html",
+        {
+            "job": job,
+            "parts": job.parts.all(),
+            "part_form": part_form or PartForm(include_prices=is_owner(request.user)),
+            "is_owner": is_owner(request.user),
+        },
+    )
+
+
 @staff_required
 @require_POST
 def job_module_details(request, pk: int):
@@ -291,7 +322,11 @@ def job_module_details(request, pk: int):
             form.add_error(None, str(error))
         else:
             messages.success(request, _("Module details saved."))
+            if is_htmx(request):
+                return _detail_response(request, job)
             return redirect("jobs:detail", pk=job.pk)
+    if is_htmx(request):
+        return _detail_response(request, job, module_form=form)
     return render(
         request,
         "jobs/job_detail.html",
@@ -398,6 +433,8 @@ def job_status_action(request, pk: int):
     form = StatusActionForm(data=request.POST)
     if not form.is_valid():
         messages.error(request, _("Check the entered values and try again."))
+        if is_htmx(request):
+            return _detail_response(request, job)
         return redirect("jobs:detail", pk=job.pk)
     try:
         transition_job(
@@ -418,6 +455,8 @@ def job_status_action(request, pk: int):
         messages.success(
             request, _("Job status updated to %(status)s.") % {"status": job.get_status_display()}
         )
+    if is_htmx(request):
+        return _detail_response(request, job)
     return redirect("jobs:detail", pk=job.pk)
 
 
@@ -426,6 +465,7 @@ def job_status_action(request, pk: int):
 def job_part_add(request, pk: int):
     job = get_object_or_404(_visible_jobs(request.user), pk=pk)
     form = PartForm(data=request.POST, include_prices=is_owner(request.user))
+    part_form = form
     if form.is_valid():
         try:
             part = job_services.add_part(
@@ -435,8 +475,11 @@ def job_part_add(request, pk: int):
             messages.error(request, str(error))
         else:
             messages.success(request, _("Part recorded: %(name)s") % {"name": part.part_name})
+            part_form = None
     else:
         messages.error(request, _("Could not add the part. Check the values."))
+    if is_htmx(request):
+        return _parts_response(request, job, part_form=part_form)
     return redirect("jobs:detail", pk=job.pk)
 
 
@@ -445,6 +488,7 @@ def job_part_add(request, pk: int):
 def job_task_add(request, pk: int):
     job = get_object_or_404(_visible_jobs(request.user), pk=pk)
     form = TaskForm(data=request.POST)
+    task_form = form
     if form.is_valid():
         job_services.add_task(
             job,
@@ -453,8 +497,11 @@ def job_task_add(request, pk: int):
             notes=form.cleaned_data.get("notes", ""),
             request=request,
         )
+        task_form = None
     else:
         messages.error(request, _("Could not add the checklist item."))
+    if is_htmx(request):
+        return _checklist_response(request, job, task_form=task_form)
     return redirect("jobs:detail", pk=job.pk)
 
 
@@ -464,6 +511,8 @@ def job_task_toggle(request, pk: int, task_pk: int):
     job = get_object_or_404(_visible_jobs(request.user), pk=pk)
     task = get_object_or_404(JobTask, pk=task_pk, job=job)
     job_services.toggle_task(task, actor=request.user, request=request)
+    if is_htmx(request):
+        return _checklist_response(request, job)
     return redirect("jobs:detail", pk=job.pk)
 
 

@@ -3,7 +3,7 @@
 <p class="tf-muted">
   {% translate "Technical readings and safety checks for this electrical job." %}
 </p>
-<form method="post" action="{% url 'jobs:module_details' job.pk %}" class="tf-form">
+<form method="post" action="{% url 'jobs:module_details' job.pk %}" class="tf-form" hx-post="{% url 'jobs:module_details' job.pk %}" hx-target="#job-detail-body" hx-swap="outerHTML" hx-disabled-elt="find button">
   {% csrf_token %}
   {% include "components/form.html" with form=form %}
   <button type="submit" class="tf-button tf-button-sm">

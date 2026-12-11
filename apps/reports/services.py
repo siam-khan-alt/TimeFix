@@ -103,9 +103,7 @@ def module_breakdown(start: date, end: date) -> list[ModuleRow]:
     start_dt, end_dt = report_bounds(start, end)
     scheduled = {
         row["service_module__name"]: row["total"]
-        for row in Job.objects.filter(
-            scheduled_start__gte=start_dt, scheduled_start__lt=end_dt
-        )
+        for row in Job.objects.filter(scheduled_start__gte=start_dt, scheduled_start__lt=end_dt)
         .values("service_module__name")
         .annotate(total=Count("id"))
     }
@@ -217,9 +215,7 @@ def operations_snapshot(start: date, end: date) -> OperationsSnapshot:
     pending = FollowUp.objects.filter(status=FollowUp.Status.PENDING)
     complaints = Complaint.objects.exclude(status=Complaint.Status.CLOSED)
     feedback = Feedback.objects.filter(created_at__gte=start_dt, created_at__lt=end_dt)
-    severity_rows = (
-        complaints.values("severity").annotate(total=Count("id")).order_by("-total")
-    )
+    severity_rows = complaints.values("severity").annotate(total=Count("id")).order_by("-total")
     severity_labels = dict(Complaint.Severity.choices)
     return OperationsSnapshot(
         pending_follow_ups=pending.count(),
@@ -245,9 +241,7 @@ def revenue_trend(*, months: int = 6, end: date | None = None) -> list[MonthPoin
 
     start_dt, end_dt = report_bounds(first, end)
     revenue_rows = (
-        Invoice.objects.filter(
-            status__in=BILLED_STATUSES, issue_date__range=(first, end)
-        )
+        Invoice.objects.filter(status__in=BILLED_STATUSES, issue_date__range=(first, end))
         .annotate(month=TruncMonth("issue_date"))
         .values("month")
         .annotate(total=Sum("total_amount"))

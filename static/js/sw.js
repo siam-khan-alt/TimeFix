@@ -1,7 +1,7 @@
 /* TimeFix service worker — static shell only, never authenticated HTML. */
 "use strict";
 
-const CACHE_VERSION = "v0.2.0";
+const CACHE_VERSION = "v0.3.0";
 const STATIC_CACHE = `timefix-static-${CACHE_VERSION}`;
 const OFFLINE_URL = "/offline/";
 

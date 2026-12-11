@@ -147,4 +147,19 @@
     }
     window.location.reload();
   });
+
+  // Fall back to a full page when an htmx request fails so the server-rendered
+  // error page (or the offline page) is shown instead of a silent no-op.
+  document.addEventListener("htmx:responseError", (event) => {
+    const status = event.detail && event.detail.xhr ? event.detail.xhr.status : 0;
+    if (status >= 400) {
+      window.location.reload();
+    }
+  });
+
+  document.addEventListener("htmx:sendError", () => {
+    if (!navigator.onLine) {
+      window.location.assign("/offline/");
+    }
+  });
 })();

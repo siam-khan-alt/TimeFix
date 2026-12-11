@@ -183,6 +183,48 @@
     @apply rounded-md border border-border bg-surface p-5 sm:p-6;
   }
 
+  /* Request progress bar for boosted htmx navigation ------------------- */
+
+  .tf-progress {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 50;
+    height: 3px;
+    background: var(--tf-color-primary);
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: opacity 120ms ease-out;
+    pointer-events: none;
+  }
+
+  .tf-progress.htmx-request {
+    opacity: 1;
+    animation: tf-progress-grow 1.4s ease-out forwards;
+  }
+
+  @keyframes tf-progress-grow {
+    0% {
+      transform: scaleX(0);
+    }
+
+    55% {
+      transform: scaleX(0.55);
+    }
+
+    100% {
+      transform: scaleX(0.9);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tf-progress.htmx-request {
+      animation: none;
+      transform: scaleX(0.9);
+    }
+  }
+
   .tf-card-head {
     @apply mb-3 flex flex-wrap items-center justify-between gap-2;
   }

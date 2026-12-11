@@ -12,9 +12,12 @@
   <link rel="apple-touch-icon" href="{% static 'icons/icon-192.png' %}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   <script src="{% static 'js/theme-boot.js' %}"></script>
+  <script src="{% static 'js/vendor/htmx.min.js' %}" defer></script>
+  <script src="{% static 'js/app.js' %}" defer></script>
   {% block extra_head %}{% endblock %}
 </head>
-<body class="min-h-screen bg-background text-content">
+<body class="min-h-screen bg-background text-content" hx-boost="true" hx-indicator="#tf-htmx-indicator">
+  <div id="tf-htmx-indicator" class="tf-progress" aria-hidden="true"></div>
   <a href="#main-content" class="tf-skip-link">{% translate "Skip to main content" %}</a>
 
   {% if user.is_authenticated %}
@@ -114,7 +117,7 @@
       </header>
 
       <main id="main-content" class="tf-content">
-        {% include "components/messages.html" %}
+        <div id="tf-messages">{% include "components/messages.html" %}</div>
         <div class="tf-alert tf-alert--info" hidden data-update-banner role="status">
           <p>{% translate "A new version of TimeFix is available." %}</p>
           <button type="button" class="tf-button tf-button-sm" data-update-reload>
@@ -148,14 +151,12 @@
       <a href="{% url 'login' %}" class="tf-brand">{% translate "TimeFix" %}</a>
     </header>
     <main id="main-content" class="tf-auth-main">
-      {% include "components/messages.html" %}
+      <div id="tf-messages">{% include "components/messages.html" %}</div>
       {% block public_content %}{% endblock %}
     </main>
   </div>
   {% endif %}
 
-  <script src="{% static 'js/vendor/htmx.min.js' %}" defer></script>
-  <script src="{% static 'js/app.js' %}" defer></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

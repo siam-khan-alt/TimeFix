@@ -1,13 +1,17 @@
 {% load i18n %}{% if page_obj.paginator.num_pages > 1 %}
 <nav class="tf-pagination" aria-label="{% translate 'Pagination' %}">
   {% if page_obj.has_previous %}
-  <a class="tf-button tf-button-secondary tf-button-sm" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}">{% translate "Previous" %}</a>
+  <a class="tf-button tf-button-secondary tf-button-sm"
+     href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}"
+     {% if hx_target %}hx-get="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}" hx-target="#{{ hx_target }}" hx-swap="outerHTML" hx-push-url="true"{% endif %}>{% translate "Previous" %}</a>
   {% endif %}
   <span class="tf-pagination-info">
     {% blocktranslate with number=page_obj.number total=page_obj.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktranslate %}
   </span>
   {% if page_obj.has_next %}
-  <a class="tf-button tf-button-secondary tf-button-sm" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}">{% translate "Next" %}</a>
+  <a class="tf-button tf-button-secondary tf-button-sm"
+     href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}"
+     {% if hx_target %}hx-get="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}" hx-target="#{{ hx_target }}" hx-swap="outerHTML" hx-push-url="true"{% endif %}>{% translate "Next" %}</a>
   {% endif %}
 </nav>
 {% endif %}

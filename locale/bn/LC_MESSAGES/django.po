@@ -225,6 +225,9 @@ msgstr "অডিট লগ"
 msgid "Available"
 msgstr "উপলব্ধ"
 
+msgid "Average feedback"
+msgstr "গড় মতামত"
+
 msgid "Back"
 msgstr "ফিরে যান"
 
@@ -396,6 +399,9 @@ msgstr "অভিযোগ হালনাগাদ হয়েছে।"
 msgid "Complaints"
 msgstr "অভিযোগ"
 
+msgid "Complaints by severity"
+msgstr "তীব্রতা অনুযায়ী অভিযোগ"
+
 msgid "Complete"
 msgstr "সম্পন্ন করুন"
 
@@ -410,6 +416,12 @@ msgstr "চালান তৈরির আগে কাজটি সম্প�
 
 msgid "Completed"
 msgstr "সম্পন্ন"
+
+msgid "Completed in this period"
+msgstr "এই সময়ে সম্পন্ন"
+
+msgid "Completed jobs"
+msgstr "সম্পন্ন কাজ"
 
 msgid "Completed-job correction"
 msgstr "সম্পন্ন কাজের সংশোধন"
@@ -501,6 +513,9 @@ msgstr "তৈরি"
 msgid "Created by"
 msgstr "তৈরি করেছেন"
 
+msgid "Current balances, oldest due first"
+msgstr "বর্তমান বাকি, আগে মেয়াদোত্তীর্ণ"
+
 msgid "Custom range"
 msgstr "কাস্টম রেঞ্জ"
 
@@ -555,6 +570,9 @@ msgstr "ডার্ক"
 msgid "Date"
 msgstr "তারিখ"
 
+msgid "Days overdue"
+msgstr "মেয়াদোত্তীর্ণ দিন"
+
 msgid "Deactivate"
 msgstr "নিষ্ক্রিয় করুন"
 
@@ -591,14 +609,23 @@ msgstr "বিস্তারিত"
 msgid "Diagnosis"
 msgstr "রোগ নির্ণয়"
 
+msgid "Direct"
+msgstr "প্রত্যক্ষ"
+
 msgid "Direct cost"
 msgstr "সরাসরি খরচ"
 
 msgid "Direct costs are never counted twice."
 msgstr "সরাসরি খরচ কখনো দুইবার গণনা হয় না।"
 
+msgid "Direct costs follow the invoice period"
+msgstr "প্রত্যক্ষ খরচ ইনভয়েসের সময় অনুসরণ করে"
+
 msgid "Direct costs follow the invoice period."
 msgstr "সরাসরি খরচ চালানের সময়কাল অনুসরণ করে।"
+
+msgid "Direct job cost"
+msgstr "কাজের প্রত্যক্ষ খরচ"
 
 msgid "Direct job costs"
 msgstr "সরাসরি কাজের খরচ"
@@ -780,6 +807,9 @@ msgstr "আনুমানিক সময়কাল (মিনিট)"
 msgid "Estimated duration must be between 15 and 480 minutes."
 msgstr "আনুমানিক সময়কাল 15 থেকে 480 মিনিটের মধ্যে হতে হবে।"
 
+msgid "Every figure comes from invoice, payment, expense and job rows. Customer-purchased parts are excluded from revenue and cost. CSV exports are audited."
+msgstr "প্রতিটি সংখ্যা ইনভয়েস, পেমেন্ট, খরচ ও কাজের সারি থেকে আসে। গ্রাহকের কেনা যন্ত্রাংশ আয় ও খরচ থেকে বাদ। CSV এক্সপোর্ট অডিট করা হয়।"
+
 msgid "Expense amount must be greater than zero."
 msgstr "খরচের পরিমাণ শূন্যের বেশি হতে হবে।"
 
@@ -812,6 +842,18 @@ msgstr "মেয়াদোত্তীর্ণ"
 
 msgid "Export"
 msgstr "রপ্তানি"
+
+msgid "Export expenses (CSV)"
+msgstr "খরচ এক্সপোর্ট (CSV)"
+
+msgid "Export invoices (CSV)"
+msgstr "ইনভয়েস এক্সপোর্ট (CSV)"
+
+msgid "Export jobs (CSV)"
+msgstr "কাজ এক্সপোর্ট (CSV)"
+
+msgid "Export receivables (CSV)"
+msgstr "বাকি এক্সপোর্ট (CSV)"
 
 msgid "Fair"
 msgstr "মাঝারি"
@@ -1032,6 +1074,9 @@ msgstr "কাজের অবস্থা %(status)s এ হালনাগা�
 msgid "Jobs"
 msgstr "কাজ"
 
+msgid "Jobs by module"
+msgstr "মডিউল অনুযায়ী কাজ"
+
 msgid "Jobs invoiced in this period."
 msgstr "এই সময়ে চালানকৃত কাজ।"
 
@@ -1049,6 +1094,12 @@ msgstr "ল্যান্ডমার্ক"
 
 msgid "Last 30 days"
 msgstr "গত ৩০ দিন"
+
+msgid "Last 6 months (invoice dates)"
+msgstr "গত ৬ মাস (ইনভয়েসের তারিখ)"
+
+msgid "Last job"
+msgstr "সর্বশেষ কাজ"
 
 msgid "Last login"
 msgstr "সর্বশেষ লগইন"
@@ -1097,6 +1148,9 @@ msgstr "কাজের সাথে যুক্ত।"
 
 msgid "Linking a job makes this a direct job cost."
 msgstr "কাজের সাথে যুক্ত করলে এটি সরাসরি কাজের খরচ হবে।"
+
+msgid "Live workload, not limited to the period"
+msgstr "বর্তমান কাজের চাপ, সময়সীমার বাইরে"
 
 msgid "Log contact"
 msgstr "যোগাযোগ লগ করুন"
@@ -1314,6 +1368,9 @@ msgstr "এই সময়ে কোনো চালান ইস্যু হ�
 msgid "No jobs for this customer yet."
 msgstr "এই গ্রাহকের কোনো কাজ নেই।"
 
+msgid "No jobs in this period."
+msgstr "এই সময়ে কোনো কাজ নেই।"
+
 msgid "No jobs match these filters."
 msgstr "এই ফিল্টারে কোনো কাজ নেই।"
 
@@ -1328,6 +1385,9 @@ msgstr "এখনো কোনো লগইন অ্যাকাউন্ট �
 
 msgid "No maintenance recorded yet."
 msgstr "এখনো কোনো রক্ষণাবেক্ষণ রেকর্ড হয়নি।"
+
+msgid "No outstanding invoices."
+msgstr "কোনো বাকি ইনভয়েস নেই।"
 
 msgid "No parts recorded yet."
 msgstr "এখনো কোনো যন্ত্রাংশ যোগ হয়নি।"
@@ -1344,6 +1404,9 @@ msgstr "এই ফিল্টারে কোনো কোটেশন নে�
 msgid "No quotations yet."
 msgstr "এখনো কোনো কোটেশন নেই।"
 
+msgid "No repeat customers yet."
+msgstr "এখনো কোনো পুনরায় গ্রাহক নেই।"
+
 msgid "No show"
 msgstr "গ্রাহক অনুপস্থিত"
 
@@ -1352,6 +1415,9 @@ msgstr "অনুপস্থিতির কারণ"
 
 msgid "Nobody (mark available)"
 msgstr "কেউ না (উপলব্ধ হিসেবে চিহ্নিত করুন)"
+
+msgid "None open."
+msgstr "কোনোটি খোলা নেই।"
 
 msgid "Normal"
 msgstr "সাধারণ"
@@ -1377,6 +1443,9 @@ msgstr "এই মুহূর্তে জরুরি কিছু নেই�
 msgid "Offline"
 msgstr "অফলাইন"
 
+msgid "On-time arrival"
+msgstr "সময়মতো পৌঁছানো"
+
 msgid "Only a draft invoice can be edited."
 msgstr "শুধুমাত্র খসড়া চালান সম্পাদনা করা যায়।"
 
@@ -1400,6 +1469,9 @@ msgstr "খুলুন"
 
 msgid "Open administration"
 msgstr "প্রশাসন খুলুন"
+
+msgid "Open complaints"
+msgstr "খোলা অভিযোগ"
 
 msgid "Open invoice draft"
 msgstr "খসড়া চালান খুলুন"
@@ -1455,8 +1527,14 @@ msgstr "বকেয়া"
 msgid "Outstanding balances right now."
 msgstr "এখনকার বাকি টাকা।"
 
+msgid "Outstanding invoices"
+msgstr "বাকি ইনভয়েস"
+
 msgid "Overdue"
 msgstr "মেয়াদোত্তীর্ণ"
+
+msgid "Overdue follow-ups"
+msgstr "মেয়াদোত্তীর্ণ ফলো-আপ"
 
 msgid "Override"
 msgstr "অনুমোদন"
@@ -1541,6 +1619,9 @@ msgstr "পেমেন্ট থেকে ফেরত বাদ। এটি �
 
 msgid "Pending"
 msgstr "অপেক্ষমাণ"
+
+msgid "Pending follow-ups"
+msgstr "অপেক্ষমাণ ফলো-আপ"
 
 msgid "Performed on"
 msgstr "সম্পাদনের তারিখ"
@@ -1812,6 +1893,12 @@ msgstr "মেরামত"
 msgid "Repair completed"
 msgstr "মেরামত সম্পন্ন"
 
+msgid "Repeat customers"
+msgstr "পুনরায় গ্রাহক"
+
+msgid "Reports"
+msgstr "রিপোর্ট"
+
 msgid "Requested"
 msgstr "অনুরোধ"
 
@@ -1887,8 +1974,14 @@ msgstr "আবার চেষ্টা করুন"
 msgid "Returning customer"
 msgstr "পুরোনো গ্রাহক"
 
+msgid "Revenue trend"
+msgstr "আয়ের প্রবণতা"
+
 msgid "Revenue, costs, profit and receivables."
 msgstr "আয়, ব্যয়, মুনাফা ও প্রাপ্য।"
+
+msgid "Revenue, on-time rate, repeat customers and CSV exports."
+msgstr "আয়, সময়ানুবর্তিতা, পুনরায় গ্রাহক ও CSV এক্সপোর্ট।"
 
 msgid "Review sensitive changes."
 msgstr "সংবেদনশীল পরিবর্তন দেখুন।"
@@ -1967,6 +2060,9 @@ msgstr "সময়সূচি"
 
 msgid "Schedule override"
 msgstr "সময়সূচি অনুমোদন"
+
+msgid "Scheduled"
+msgstr "নির্ধারিত"
 
 msgid "Scheduled start"
 msgstr "নির্ধারিত শুরু"
@@ -2238,6 +2334,9 @@ msgstr "সরঞ্জাম, বরাদ্দ ও রক্ষণাবে�
 msgid "Total"
 msgstr "মোট"
 
+msgid "Two or more completed jobs"
+msgstr "দুই বা তার বেশি সম্পন্ন কাজ"
+
 msgid "Type"
 msgstr "ধরন"
 
@@ -2348,6 +2447,9 @@ msgstr "ওয়ারেন্টি"
 
 msgid "Warranty days"
 msgstr "ওয়ারেন্টি দিন"
+
+msgid "Warranty follow-ups"
+msgstr "ওয়ারেন্টি ফলো-আপ"
 
 msgid "Warranty note"
 msgstr "ওয়ারেন্টি নোট"
@@ -2537,6 +2639,9 @@ msgstr "সম্পন্নের সময়"
 
 msgid "completed by"
 msgstr "সম্পন্ন করেছেন"
+
+msgid "completed jobs"
+msgstr "সম্পন্ন কাজ"
 
 msgid "compressor check"
 msgstr "কম্প্রেসর যাচাই"
@@ -2996,6 +3101,9 @@ msgstr "কোটেশন"
 
 msgid "rating"
 msgstr "রেটিং"
+
+msgid "ratings in this period"
+msgstr "এই সময়ের রেটিং"
 
 msgid "reason"
 msgstr "কারণ"

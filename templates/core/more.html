@@ -37,6 +37,10 @@
       <h2>{% translate "Financial summary" %}</h2>
       <p class="tf-muted">{% translate "Revenue, costs, profit and receivables." %}</p>
     </a>
+    <a class="tf-card tf-card-link" href="{% url 'reports:overview' %}">
+      <h2>{% translate "Reports" %}</h2>
+      <p class="tf-muted">{% translate "Revenue, on-time rate, repeat customers and CSV exports." %}</p>
+    </a>
     <a class="tf-card tf-card-link" href="{% url 'followups:list' %}">
       <h2>{% translate "Follow-ups" %}</h2>
       <p class="tf-muted">{% translate "Due and overdue customer follow-ups." %}</p>

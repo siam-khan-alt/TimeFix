@@ -1157,6 +1157,48 @@ BENGALI: dict[str, str] = {
     "{{ counter }} quotation": "{{ counter }} কোটেশন",
     "{{ counter }} quotations": "{{ counter }} কোটেশন",
     "{{ counter }} complaints": "{{ counter }} অভিযোগ",
+    # Phase 5 — reports and CSV exports.
+    "Reports": "রিপোর্ট",
+    "Revenue, on-time rate, repeat customers and CSV exports.": (
+        "আয়, সময়ানুবর্তিতা, পুনরায় গ্রাহক ও CSV এক্সপোর্ট।"
+    ),
+    "On-time arrival": "সময়মতো পৌঁছানো",
+    "completed jobs": "সম্পন্ন কাজ",
+    "Completed jobs": "সম্পন্ন কাজ",
+    "Completed in this period": "এই সময়ে সম্পন্ন",
+    "Jobs by module": "মডিউল অনুযায়ী কাজ",
+    "No jobs in this period.": "এই সময়ে কোনো কাজ নেই।",
+    "Revenue trend": "আয়ের প্রবণতা",
+    "Last 6 months (invoice dates)": "গত ৬ মাস (ইনভয়েসের তারিখ)",
+    "Live workload, not limited to the period": "বর্তমান কাজের চাপ, সময়সীমার বাইরে",
+    "Pending follow-ups": "অপেক্ষমাণ ফলো-আপ",
+    "Overdue follow-ups": "মেয়াদোত্তীর্ণ ফলো-আপ",
+    "Warranty follow-ups": "ওয়ারেন্টি ফলো-আপ",
+    "Open complaints": "খোলা অভিযোগ",
+    "Average feedback": "গড় মতামত",
+    "ratings in this period": "এই সময়ের রেটিং",
+    "Complaints by severity": "তীব্রতা অনুযায়ী অভিযোগ",
+    "None open.": "কোনোটি খোলা নেই।",
+    "Outstanding invoices": "বাকি ইনভয়েস",
+    "Current balances, oldest due first": "বর্তমান বাকি, আগে মেয়াদোত্তীর্ণ",
+    "Days overdue": "মেয়াদোত্তীর্ণ দিন",
+    "No outstanding invoices.": "কোনো বাকি ইনভয়েস নেই।",
+    "Repeat customers": "পুনরায় গ্রাহক",
+    "Two or more completed jobs": "দুই বা তার বেশি সম্পন্ন কাজ",
+    "Last job": "সর্বশেষ কাজ",
+    "No repeat customers yet.": "এখনো কোনো পুনরায় গ্রাহক নেই।",
+    "Export jobs (CSV)": "কাজ এক্সপোর্ট (CSV)",
+    "Export invoices (CSV)": "ইনভয়েস এক্সপোর্ট (CSV)",
+    "Export expenses (CSV)": "খরচ এক্সপোর্ট (CSV)",
+    "Export receivables (CSV)": "বাকি এক্সপোর্ট (CSV)",
+    "Scheduled": "নির্ধারিত",
+    "Direct": "প্রত্যক্ষ",
+    "Direct job cost": "কাজের প্রত্যক্ষ খরচ",
+    "Direct costs follow the invoice period": "প্রত্যক্ষ খরচ ইনভয়েসের সময় অনুসরণ করে",
+    "Every figure comes from invoice, payment, expense and job rows. Customer-purchased parts are excluded from revenue and cost. CSV exports are audited.": (
+        "প্রতিটি সংখ্যা ইনভয়েস, পেমেন্ট, খরচ ও কাজের সারি থেকে আসে। গ্রাহকের কেনা "
+        "যন্ত্রাংশ আয় ও খরচ থেকে বাদ। CSV এক্সপোর্ট অডিট করা হয়।"
+    ),
 }
 
 

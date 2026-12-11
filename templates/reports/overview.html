@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Reports" %} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{% translate "Reports" %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{% translate "Reports" %}</h1>
+      <p class="tf-muted">{{ start|date:"d M Y" }} – {{ end|date:"d M Y" }}</p>
+    </div>
+    <div class="tf-actions">
+      <a class="tf-button tf-button-sm tf-button-ghost" href="?period=this_month">{% translate "This month" %}</a>
+      <a class="tf-button tf-button-sm tf-button-ghost" href="?period=last_month">{% translate "Last month" %}</a>
+      <a class="tf-button tf-button-sm tf-button-ghost" href="?period=last_30_days">{% translate "Last 30 days" %}</a>
+      <a class="tf-button tf-button-sm tf-button-ghost" href="?period=this_year">{% translate "This year" %}</a>
+    </div>
+  </div>
+
+  <form method="get" class="tf-filter-bar">
+    <input type="hidden" name="period" value="custom">
+    {% if form.errors %}
+    <div class="tf-alert tf-alert--danger" role="alert">
+      {% for field, errors in form.errors.items %}{% for error in errors %}<p>{{ error }}</p>{% endfor %}{% endfor %}
+    </div>
+    {% endif %}
+    <div>
+      <label for="{{ form.start.id_for_label }}">{{ form.start.label }}</label>
+      {{ form.start }}
+    </div>
+    <div>
+      <label for="{{ form.end.id_for_label }}">{{ form.end.label }}</label>
+      {{ form.end }}
+    </div>
+    <button type="submit" class="tf-button tf-button-secondary tf-button-sm">{% translate "Apply" %}</button>
+  </form>
+
+  <div class="tf-actions">
+    <a class="tf-button tf-button-sm" href="{% url 'reports:export_jobs' %}?period={{ period }}&start={{ start|date:'Y-m-d' }}&end={{ end|date:'Y-m-d' }}">{% translate "Export jobs (CSV)" %}</a>
+    <a class="tf-button tf-button-sm" href="{% url 'reports:export_invoices' %}?period={{ period }}&start={{ start|date:'Y-m-d' }}&end={{ end|date:'Y-m-d' }}">{% translate "Export invoices (CSV)" %}</a>
+    <a class="tf-button tf-button-sm" href="{% url 'reports:export_expenses' %}?period={{ period }}&start={{ start|date:'Y-m-d' }}&end={{ end|date:'Y-m-d' }}">{% translate "Export expenses (CSV)" %}</a>
+    <a class="tf-button tf-button-sm" href="{% url 'reports:export_receivables' %}">{% translate "Export receivables (CSV)" %}</a>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <section class="tf-card">
+      <h2>{% translate "Invoiced revenue" %}</h2>
+      <p class="text-2xl font-semibold">৳ {{ data.summary.invoiced_revenue }}</p>
+    </section>
+    <section class="tf-card">
+      <h2>{% translate "Net profit" %}</h2>
+      <p class="text-2xl font-semibold">৳ {{ data.summary.net_profit }}</p>
+    </section>
+    <section class="tf-card">
+      <h2>{% translate "On-time arrival" %}</h2>
+      <p class="text-2xl font-semibold">{{ data.on_time.rate }}%</p>
+      <p class="tf-muted">{{ data.on_time.on_time }} / {{ data.on_time.total }} {% translate "completed jobs" %}</p>
+    </section>
+    <section class="tf-card">
+      <h2>{% translate "Receivables" %}</h2>
+      <p class="text-2xl font-semibold">৳ {{ data.summary.receivables }}</p>
+    </section>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <section class="tf-card">
+      <div class="tf-card-head">
+        <h2>{% translate "Jobs by module" %}</h2>
+        <span class="tf-muted">{% translate "Completed in this period" %}</span>
+      </div>
+      {% for row in data.modules %}
+      <div class="tf-capacity-head">
+        <span>{{ row.name|default:_("Unassigned") }}</span>
+        <span class="tf-muted">{{ row.completed }} / {{ row.scheduled }} {% translate "jobs" %}</span>
+      </div>
+      <div class="tf-meter"><span style="width: {% widthratio row.completed data.max_module_completed 100 %}%"></span></div>
+      {% empty %}
+      <p class="tf-muted">{% translate "No jobs in this period." %}</p>
+      {% endfor %}
+    </section>
+
+    <section class="tf-card">
+      <div class="tf-card-head">
+        <h2>{% translate "Revenue trend" %}</h2>
+        <span class="tf-muted">{% translate "Last 6 months (invoice dates)" %}</span>
+      </div>
+      {% for point in data.trend %}
+      <div class="tf-capacity-head">
+        <span>{{ point.month|date:"M Y" }}</span>
+        <span class="tf-muted">৳ {{ point.revenue }} · {{ point.completed_jobs }} {% translate "jobs" %}</span>
+      </div>
+      <div class="tf-meter"><span style="width: {% widthratio point.revenue data.max_trend_revenue 100 %}%"></span></div>
+      {% endfor %}
+    </section>
+  </div>
+
+  <section class="tf-card">
+    <div class="tf-card-head">
+      <h2>{% translate "Operations" %}</h2>
+      <span class="tf-muted">{% translate "Live workload, not limited to the period" %}</span>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <p class="tf-muted">{% translate "Pending follow-ups" %}</p>
+        <p class="text-xl font-semibold">{{ data.operations.pending_follow_ups }}</p>
+      </div>
+      <div>
+        <p class="tf-muted">{% translate "Overdue follow-ups" %}</p>
+        <p class="text-xl font-semibold">{{ data.operations.overdue_follow_ups }}</p>
+      </div>
+      <div>
+        <p class="tf-muted">{% translate "Warranty follow-ups" %}</p>
+        <p class="text-xl font-semibold">{{ data.operations.warranty_pending }}</p>
+      </div>
+      <div>
+        <p class="tf-muted">{% translate "Open complaints" %}</p>
+        <p class="text-xl font-semibold">{{ data.operations.open_complaints }}</p>
+      </div>
+      <div>
+        <p class="tf-muted">{% translate "Average feedback" %}</p>
+        <p class="text-xl font-semibold">
+          {% if data.operations.feedback_average %}{{ data.operations.feedback_average|floatformat:1 }} / 5{% else %}—{% endif %}
+        </p>
+        <p class="tf-muted">{{ data.operations.feedback_count }} {% translate "ratings in this period" %}</p>
+      </div>
+      <div>
+        <p class="tf-muted">{% translate "Complaints by severity" %}</p>
+        {% for label, count in data.operations.complaints_by_severity %}
+        <p>{{ label }}: {{ count }}</p>
+        {% empty %}
+        <p class="tf-muted">{% translate "None open." %}</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="tf-card">
+    <div class="tf-card-head">
+      <h2>{% translate "Outstanding invoices" %}</h2>
+      <span class="tf-muted">{% translate "Current balances, oldest due first" %}</span>
+    </div>
+    <div class="tf-table-wrap">
+      <table class="tf-table">
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Invoice" %}</th>
+            <th scope="col">{% translate "Customer" %}</th>
+            <th scope="col">{% translate "Due date" %}</th>
+            <th scope="col">{% translate "Balance" %}</th>
+            <th scope="col">{% translate "Days overdue" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in data.receivables %}
+          <tr>
+            <td><a href="{% url 'finance:invoice_detail' row.invoice.pk %}">{{ row.invoice.number }}</a></td>
+            <td>{{ row.invoice.customer.name }}</td>
+            <td>{{ row.invoice.due_date|date:"d M Y" }}</td>
+            <td>৳ {{ row.invoice.balance }}</td>
+            <td>{% if row.is_overdue %}<span class="tf-badge tf-badge--danger">{{ row.days_overdue }}</span>{% else %}—{% endif %}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5" class="tf-empty-cell">{% translate "No outstanding invoices." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <section class="tf-card">
+      <div class="tf-card-head">
+        <h2>{% translate "Repeat customers" %}</h2>
+        <span class="tf-muted">{% translate "Two or more completed jobs" %}</span>
+      </div>
+      <div class="tf-table-wrap">
+        <table class="tf-table">
+          <thead>
+            <tr>
+              <th scope="col">{% translate "Customer" %}</th>
+              <th scope="col">{% translate "Completed jobs" %}</th>
+              <th scope="col">{% translate "Last job" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in data.repeat %}
+            <tr>
+              <td><a href="{% url 'customers:detail' row.customer.pk %}">{{ row.customer.name }}</a></td>
+              <td>{{ row.completed_jobs }}</td>
+              <td>{{ row.last_completed|date:"d M Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3" class="tf-empty-cell">{% translate "No repeat customers yet." %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tf-card">
+      <div class="tf-card-head">
+        <h2>{% translate "Expenses by category" %}</h2>
+        <span class="tf-muted">{% translate "Direct costs follow the invoice period" %}</span>
+      </div>
+      <div class="tf-table-wrap">
+        <table class="tf-table">
+          <thead>
+            <tr>
+              <th scope="col">{% translate "Category" %}</th>
+              <th scope="col">{% translate "Direct" %}</th>
+              <th scope="col">{% translate "Operating" %}</th>
+              <th scope="col">{% translate "Total" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in data.breakdown %}
+            <tr>
+              <td>{{ row.category.name }}</td>
+              <td>৳ {{ row.direct }}</td>
+              <td>৳ {{ row.operating }}</td>
+              <td>৳ {{ row.total }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="tf-empty-cell">{% translate "No expenses in this period." %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <p class="tf-help">
+    {% translate "Every figure comes from invoice, payment, expense and job rows. Customer-purchased parts are excluded from revenue and cost. CSV exports are audited." %}
+  </p>
+</div>
+{% endblock %}

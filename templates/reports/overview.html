@@ -38,10 +38,10 @@
   </form>
 
   <div class="tf-actions">
-    <a class="tf-button tf-button-sm" href="{% url 'reports:export_jobs' %}?period={{ period }}&start={{ start|date:'Y-m-d' }}&end={{ end|date:'Y-m-d' }}">{% translate "Export jobs (CSV)" %}</a>
-    <a class="tf-button tf-button-sm" href="{% url 'reports:export_invoices' %}?period={{ period }}&start={{ start|date:'Y-m-d' }}&end={{ end|date:'Y-m-d' }}">{% translate "Export invoices (CSV)" %}</a>
-    <a class="tf-button tf-button-sm" href="{% url 'reports:export_expenses' %}?period={{ period }}&start={{ start|date:'Y-m-d' }}&end={{ end|date:'Y-m-d' }}">{% translate "Export expenses (CSV)" %}</a>
-    <a class="tf-button tf-button-sm" href="{% url 'reports:export_receivables' %}">{% translate "Export receivables (CSV)" %}</a>
+    <a class="tf-button tf-button-sm" hx-boost="false" href="{% url 'reports:export_jobs' %}?period={{ period }}&start={{ start|date:'Y-m-d' }}&end={{ end|date:'Y-m-d' }}">{% translate "Export jobs (CSV)" %}</a>
+    <a class="tf-button tf-button-sm" hx-boost="false" href="{% url 'reports:export_invoices' %}?period={{ period }}&start={{ start|date:'Y-m-d' }}&end={{ end|date:'Y-m-d' }}">{% translate "Export invoices (CSV)" %}</a>
+    <a class="tf-button tf-button-sm" hx-boost="false" href="{% url 'reports:export_expenses' %}?period={{ period }}&start={{ start|date:'Y-m-d' }}&end={{ end|date:'Y-m-d' }}">{% translate "Export expenses (CSV)" %}</a>
+    <a class="tf-button tf-button-sm" hx-boost="false" href="{% url 'reports:export_receivables' %}">{% translate "Export receivables (CSV)" %}</a>
   </div>
 
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

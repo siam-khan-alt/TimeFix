@@ -91,6 +91,8 @@ Requirements: Python 3.13+, PostgreSQL 16+, Node.js 20+.
 - Reports: revenue, on-time arrival, repeat customers, outstanding invoices,
   operations snapshot and audited CSV exports
 - Today dashboard, customer job history, filtered/paginated job lists
+- htmx partial updates: boosted navigation with a progress bar, live list
+  filtering/pagination, and in-place job status, checklist and parts actions
 - Bengali/English interface via gettext, light/dark/system theme, installable PWA
 - Append-only audit log, health endpoint, backup/restore scripts
 

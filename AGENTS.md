@@ -42,6 +42,9 @@ business rules, money behavior or scope without explicit approval.
   sensitive actions, no sensitive data in logs or PWA caches.
 - **i18n/design:** all UI text via gettext; colors only via semantic design
   tokens; mobile-first and accessible.
+- **HTMX:** partial endpoints are an enhancement only. Every action keeps a
+  working non-JS form/link fallback and runs the same server-side
+  authorization, validation and audit logic; never trust client IDs or amounts.
 
 ## Workflow
 

@@ -105,6 +105,45 @@ def test_overlap_can_never_be_overridden(settings_obj, job_creator, technician):
     assert error.value.codes == {"overlap"}
 
 
+def test_overlap_scan_only_inspects_nearby_jobs(settings_obj, job_creator, technician):
+    """The bounded query must still find every real overlap and nothing else."""
+    from apps.jobs.models import Job
+    from apps.jobs.services.scheduling import overlapping_jobs
+
+    candidate_start = tomorrow(10)
+    candidate_end = candidate_start + timedelta(minutes=120)
+
+    nearby = job_creator(scheduled_start=None, technician=technician)
+    long_before = job_creator(scheduled_start=None, technician=technician)
+    distant = job_creator(scheduled_start=None, technician=technician)
+    far_past = job_creator(scheduled_start=None, technician=technician)
+
+    Job.objects.filter(pk=nearby.pk).update(
+        scheduled_start=candidate_start + timedelta(minutes=30),
+        estimated_duration_minutes=120,
+    )
+    # Starts seven hours earlier but lasts the maximum 480 minutes, so it still
+    # ends inside the candidate window.
+    Job.objects.filter(pk=long_before.pk).update(
+        scheduled_start=candidate_start - timedelta(hours=7),
+        estimated_duration_minutes=480,
+    )
+    Job.objects.filter(pk=distant.pk).update(
+        scheduled_start=candidate_start + timedelta(days=10),
+        estimated_duration_minutes=120,
+    )
+    Job.objects.filter(pk=far_past.pk).update(
+        scheduled_start=candidate_start - timedelta(days=2),
+        estimated_duration_minutes=120,
+    )
+
+    conflicts = overlapping_jobs(
+        technician=technician, start=candidate_start, end=candidate_end
+    )
+
+    assert {job.pk for job in conflicts} == {nearby.pk, long_before.pk}
+
+
 def test_past_date_needs_owner_reason(job_creator):
     from apps.jobs.services.exceptions import SchedulingError
 

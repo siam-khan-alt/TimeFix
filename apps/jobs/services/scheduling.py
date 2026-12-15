@@ -14,6 +14,9 @@ from apps.core.models import BusinessSettings, Employee
 from apps.jobs.models import Job
 from apps.jobs.services.exceptions import SchedulingError, Violation
 
+# Job.estimated_duration_minutes is constrained to 15..480 minutes.
+MAX_JOB_DURATION_MINUTES = 480
+
 
 @contextmanager
 def booking_lock(day):
@@ -65,10 +68,17 @@ def overlapping_jobs(*, technician: Employee, start: datetime, end: datetime, ex
     if technician is None:
         return Job.objects.none()
     buffer = timedelta(minutes=BusinessSettings.get_solo().buffer_minutes)
+    # Only jobs whose own window can still reach the candidate window need a
+    # Python check. The widest allowed job is 480 minutes (model constraint),
+    # so anything that starts earlier than this cannot overlap.
+    horizon_start = start - buffer - timedelta(minutes=MAX_JOB_DURATION_MINUTES)
+    horizon_end = end + buffer
     query = (
         Job.objects.filter(
             assigned_technician=technician,
             scheduled_start__isnull=False,
+            scheduled_start__gte=horizon_start,
+            scheduled_start__lt=horizon_end,
         )
         .exclude(status__in=[Job.Status.CANCELLED, Job.Status.NO_SHOW])
         .select_related("customer")

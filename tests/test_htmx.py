@@ -44,6 +44,21 @@ def test_list_views_still_return_full_pages_without_htmx(owner_client):
     assert 'id="job-results"' in body
 
 
+@pytest.mark.parametrize("url_name, wrapper", LIST_FRAGMENTS)
+def test_boosted_navigation_receives_the_full_page(owner_client, url_name, wrapper):
+    """A boosted click is a page navigation, not a fragment request (BR-704)."""
+    boosted = {"HTTP_HX_REQUEST": "true", "HTTP_HX_BOOSTED": "true"}
+
+    response = owner_client.get(reverse(url_name), **boosted)
+
+    assert response.status_code == 200
+    body = response.content.decode()
+    assert "<html" in body
+    assert "<body" in body
+    assert f'id="{wrapper}"' in body
+    assert 'hx-swap-oob="innerHTML"' not in body
+
+
 def test_shell_uses_boosted_navigation_and_progress_bar(owner_client):
     body = owner_client.get(reverse("dashboard")).content.decode()
 

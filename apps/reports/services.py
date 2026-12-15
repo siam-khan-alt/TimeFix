@@ -239,6 +239,11 @@ def operations_snapshot(start: date, end: date) -> OperationsSnapshot:
     )
 
 
+def _month_start(value: date | datetime) -> date:
+    """Normalise a ``TruncMonth`` value; date fields return ``date`` already."""
+    return value.date() if isinstance(value, datetime) else value
+
+
 def revenue_trend(*, months: int = 6, end: date | None = None) -> list[MonthPoint]:
     """Invoiced revenue and completed jobs for the last ``months`` months."""
     end = end or timezone.localdate()
@@ -263,8 +268,8 @@ def revenue_trend(*, months: int = 6, end: date | None = None) -> list[MonthPoin
         .values("month")
         .annotate(total=Count("id"))
     )
-    revenue = {row["month"].date(): Decimal(row["total"] or ZERO) for row in revenue_rows}
-    jobs = {row["month"].date(): row["total"] for row in job_rows}
+    revenue = {_month_start(row["month"]): Decimal(row["total"] or ZERO) for row in revenue_rows}
+    jobs = {_month_start(row["month"]): row["total"] for row in job_rows}
 
     points = []
     cursor = first

@@ -164,6 +164,21 @@ def test_revenue_trend_has_six_monthly_points(owner):
 
 
 @pytest.mark.django_db
+def test_revenue_trend_counts_invoices_and_renders_page(owner_client, job_creator, owner):
+    """Regression: ``TruncMonth`` on a DateField returns ``date``, not ``datetime``."""
+    job = job_creator(labor_charge=Decimal("500.00"))
+    issue_invoice(generate_draft_invoice(job, actor=owner), actor=owner)
+
+    today = timezone.localdate()
+    points = revenue_trend(months=6, end=today)
+    assert points[-1].month == today.replace(day=1)
+    assert sum(point.revenue for point in points) > Decimal("0")
+
+    response = owner_client.get(OVERVIEW_URL)
+    assert response.status_code == 200
+
+
+@pytest.mark.django_db
 def test_jobs_csv_export_is_audited(owner_client, job_creator):
     today = timezone.localdate()
     job = job_creator(scheduled_start=None)

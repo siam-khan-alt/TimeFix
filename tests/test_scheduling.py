@@ -137,9 +137,7 @@ def test_overlap_scan_only_inspects_nearby_jobs(settings_obj, job_creator, techn
         estimated_duration_minutes=120,
     )
 
-    conflicts = overlapping_jobs(
-        technician=technician, start=candidate_start, end=candidate_end
-    )
+    conflicts = overlapping_jobs(technician=technician, start=candidate_start, end=candidate_end)
 
     assert {job.pk for job in conflicts} == {nearby.pk, long_before.pk}
 

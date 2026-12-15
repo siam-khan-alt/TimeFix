@@ -295,9 +295,7 @@ def invoice_period_jobs(start: date, end: date, *, limit: int = 10) -> list[JobP
     }
 
     parts_by_job: dict[int, list[JobPart]] = defaultdict(list)
-    for part in JobPart.objects.filter(
-        job_id__in=job_ids, purchaser=JobPart.Purchaser.BUSINESS
-    ):
+    for part in JobPart.objects.filter(job_id__in=job_ids, purchaser=JobPart.Purchaser.BUSINESS):
         parts_by_job[part.job_id].append(part)
 
     expenses_by_job = {

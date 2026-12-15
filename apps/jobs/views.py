@@ -60,14 +60,16 @@ def dashboard(request):
     jobs = _visible_jobs(request.user).filter(
         scheduled_start__gte=day_start, scheduled_start__lt=day_end
     )
-    open_jobs = jobs.exclude(
-        status__in=[Job.Status.COMPLETED, Job.Status.CANCELLED, Job.Status.NO_SHOW]
-    ).order_by("scheduled_start")
-    next_job = open_jobs.filter(scheduled_start__gte=now).first() or open_jobs.first()
+    # Evaluate the day's schedule once; the template, the "next job" card and
+    # the attention list all read the same rows.
+    day_jobs = list(jobs.order_by("scheduled_start"))
+    open_jobs = [job for job in day_jobs if job.status not in Job.TERMINAL_STATUSES]
+    upcoming = [job for job in open_jobs if job.scheduled_start >= now]
+    next_job = (upcoming or open_jobs or [None])[0]
     used = scheduling.capacity_used(today)
     remaining = max(settings_obj.daily_job_limit - used, 0)
     attention = []
-    for job in jobs:
+    for job in day_jobs:
         if job_is_late(job, now):
             attention.append(("late", job))
         if job.schedule_override:
@@ -76,7 +78,7 @@ def dashboard(request):
         scheduled_start__isnull=True,
         status=Job.Status.REQUESTED,
     )[:5]
-    completed_today = jobs.filter(status=Job.Status.COMPLETED).count()
+    completed_today = sum(1 for job in day_jobs if job.status == Job.Status.COMPLETED)
     attention_data = hooks.provide("dashboard_attention") or {}
     return render(
         request,
@@ -85,7 +87,7 @@ def dashboard(request):
             "attention_data": attention_data,
             "settings_obj": settings_obj,
             "today": today,
-            "jobs": jobs.order_by("scheduled_start"),
+            "jobs": day_jobs,
             "next_job": next_job,
             "used": used,
             "remaining": remaining,

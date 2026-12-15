@@ -11,12 +11,19 @@ from __future__ import annotations
 def is_htmx(request) -> bool:
     """Return True for a targeted htmx request that expects a fragment.
 
-    ``hx-boost`` also sends ``HX-Request: true`` (plus ``HX-Boosted: true``)
-    because a boosted click is still a full-page navigation. Treating those as
-    fragment requests would swap the whole ``<body>`` for a single results
-    table, so boosted requests must keep receiving the full page.
+    Not every ``HX-Request`` wants a fragment:
+
+    - ``hx-boost`` sends ``HX-Boosted: true`` because a boosted click is still
+      a full-page navigation.
+    - Back/forward cache misses send ``HX-History-Restore-Request: true`` and
+      restore the response into ``<body>``.
+
+    Treating either as a fragment request would replace the whole shell with a
+    single results table, so only return True for targeted requests.
     """
+    if request.headers.get("HX-Request") != "true":
+        return False
     return (
-        request.headers.get("HX-Request") == "true"
-        and request.headers.get("HX-Boosted") != "true"
+        request.headers.get("HX-Boosted") != "true"
+        and request.headers.get("HX-History-Restore-Request") != "true"
     )

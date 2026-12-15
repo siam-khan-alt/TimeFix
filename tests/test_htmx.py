@@ -59,6 +59,24 @@ def test_boosted_navigation_receives_the_full_page(owner_client, url_name, wrapp
     assert 'hx-swap-oob="innerHTML"' not in body
 
 
+@pytest.mark.parametrize("url_name, wrapper", LIST_FRAGMENTS)
+def test_history_restore_receives_the_full_page(owner_client, url_name, wrapper):
+    """Back/forward cache misses restore into <body> and need the shell too."""
+    restore = {
+        "HTTP_HX_REQUEST": "true",
+        "HTTP_HX_HISTORY_RESTORE_REQUEST": "true",
+    }
+
+    response = owner_client.get(reverse(url_name), **restore)
+
+    assert response.status_code == 200
+    body = response.content.decode()
+    assert "<html" in body
+    assert "<body" in body
+    assert f'id="{wrapper}"' in body
+    assert 'hx-swap-oob="innerHTML"' not in body
+
+
 def test_shell_uses_boosted_navigation_and_progress_bar(owner_client):
     body = owner_client.get(reverse("dashboard")).content.decode()
 

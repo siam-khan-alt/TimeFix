@@ -278,6 +278,28 @@ def test_summary_page_renders_period_totals(owner_client, job_creator, owner):
 
 
 @pytest.mark.django_db
+def test_invoice_period_jobs_cost_queries_stay_flat(
+    job_creator, owner, django_assert_num_queries
+):
+    """Ten invoices must not cost ten round-trips (regression: per-row lookups)."""
+    for _index in range(10):
+        _issued_job(
+            job_creator,
+            owner,
+            labor="500.00",
+            parts=[_business_part()],
+            expenses=[{"amount": Decimal("10.00")}],
+        )
+
+    today = timezone.localdate()
+    with django_assert_num_queries(4):
+        rows = invoice_period_jobs(today, today, limit=10)
+
+    assert len(rows) == 10
+    assert rows[0].gross_profit == Decimal("690.00")
+
+
+@pytest.mark.django_db
 def test_period_summary_rejects_inverted_dates():
     today = timezone.localdate()
     with pytest.raises(ValueError):

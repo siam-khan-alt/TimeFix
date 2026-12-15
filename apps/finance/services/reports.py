@@ -12,6 +12,7 @@ Basis (FINANCE.md §7.1):
 
 from __future__ import annotations
 
+from collections import defaultdict
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
@@ -91,9 +92,13 @@ def part_unit_cost(part: JobPart) -> Decimal:
     return ZERO
 
 
-def job_direct_parts_cost(job) -> Decimal:
-    parts = job.parts.filter(purchaser=JobPart.Purchaser.BUSINESS)
+def _parts_cost(parts) -> Decimal:
+    """Sum business-purchased parts, rounding each line before adding (FINANCE §2.2)."""
     return money(sum((money(part_unit_cost(part) * part.quantity) for part in parts), ZERO))
+
+
+def job_direct_parts_cost(job) -> Decimal:
+    return _parts_cost(job.parts.filter(purchaser=JobPart.Purchaser.BUSINESS))
 
 
 def job_direct_expenses(job) -> Decimal:
@@ -105,13 +110,18 @@ def job_direct_cost(job) -> Decimal:
     return money(job_direct_parts_cost(job) + job_direct_expenses(job))
 
 
-def job_profit(job) -> JobProfit | None:
-    """Profit for one job; None until its invoice is issued (drafts are not revenue)."""
-    invoice = (
-        Invoice.objects.filter(job=job, status__in=BILLED_STATUSES)
-        .select_related("job", "customer")
-        .first()
-    )
+def job_profit(job, *, invoice: Invoice | None = None) -> JobProfit | None:
+    """Profit for one job; None until its invoice is issued (drafts are not revenue).
+
+    Pass ``invoice`` when the caller already fetched it to avoid a duplicate
+    query (used by :func:`invoice_period_jobs`).
+    """
+    if invoice is None:
+        invoice = (
+            Invoice.objects.filter(job=job, status__in=BILLED_STATUSES)
+            .select_related("job", "customer")
+            .first()
+        )
     if invoice is None:
         return None
     refunds = (
@@ -258,17 +268,65 @@ def expense_breakdown(start: date, end: date) -> list[CategoryTotal]:
 
 
 def invoice_period_jobs(start: date, end: date, *, limit: int = 10) -> list[JobProfit]:
-    """Job profit rows for jobs invoiced in the period, newest first."""
-    invoices = (
+    """Job profit rows for jobs invoiced in the period, newest first.
+
+    Costs and refunds are fetched in bulk so the summary page stays a fixed
+    number of queries instead of one round-trip per invoice.
+    """
+    invoices = list(
         Invoice.objects.filter(status__in=BILLED_STATUSES, issue_date__range=(start, end))
         .select_related("job", "customer")
         .order_by("-issue_date", "-id")[:limit]
     )
+    invoices = [invoice for invoice in invoices if invoice.job_id]
+    if not invoices:
+        return []
+
+    job_ids = [invoice.job_id for invoice in invoices]
+
+    refunds = {
+        row["invoice_id"]: money(row["total"] or ZERO)
+        for row in Payment.objects.filter(
+            invoice_id__in=[invoice.pk for invoice in invoices],
+            payment_type=Payment.Type.REFUND,
+        )
+        .values("invoice_id")
+        .annotate(total=Sum("amount"))
+    }
+
+    parts_by_job: dict[int, list[JobPart]] = defaultdict(list)
+    for part in JobPart.objects.filter(
+        job_id__in=job_ids, purchaser=JobPart.Purchaser.BUSINESS
+    ):
+        parts_by_job[part.job_id].append(part)
+
+    expenses_by_job = {
+        row["job_id"]: money(row["total"] or ZERO)
+        for row in Expense.objects.filter(job_id__in=job_ids)
+        .values("job_id")
+        .annotate(total=Sum("amount"))
+    }
+
     rows = []
     for invoice in invoices:
-        if invoice.job_id is None:
-            continue
-        profit = job_profit(invoice.job)
-        if profit is not None:
-            rows.append(profit)
+        job = invoice.job
+        revenue = money(invoice.total_amount)
+        refund = refunds.get(invoice.pk, ZERO)
+        net_revenue = money(revenue - refund)
+        parts_cost = _parts_cost(parts_by_job.get(invoice.job_id, ()))
+        expense_cost = expenses_by_job.get(invoice.job_id, ZERO)
+        direct_cost = money(parts_cost + expense_cost)
+        rows.append(
+            JobProfit(
+                job=job,
+                invoice=invoice,
+                revenue=revenue,
+                refunds=refund,
+                net_revenue=net_revenue,
+                parts_cost=parts_cost,
+                expense_cost=expense_cost,
+                direct_cost=direct_cost,
+                gross_profit=money(net_revenue - direct_cost),
+            )
+        )
     return rows

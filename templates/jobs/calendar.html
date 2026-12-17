@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Schedule" %} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{% translate "Schedule" %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{% translate "Week schedule" %}</h1>
+      <p class="tf-muted">{{ week_start|date:"d M Y" }} – {{ week_end_inclusive|date:"d M Y" }}</p>
+    </div>
+    <div class="tf-actions">
+      <a class="tf-button tf-button-secondary tf-button-sm" href="?start={{ prev_week|date:'Y-m-d' }}">{% translate "Previous week" %}</a>
+      <a class="tf-button tf-button-ghost tf-button-sm" href="{% url 'jobs:calendar' %}">{% translate "This week" %}</a>
+      <a class="tf-button tf-button-secondary tf-button-sm" href="?start={{ next_week|date:'Y-m-d' }}">{% translate "Next week" %}</a>
+    </div>
+  </div>
+
+  <div class="tf-actions">
+    <a class="tf-button tf-button-sm tf-button-ghost" href="{% url 'jobs:list' %}">{% translate "Job list" %}</a>
+    {% if is_owner %}
+    <a class="tf-button tf-button-sm" href="{% url 'jobs:create' %}">{% translate "New job" %}</a>
+    {% endif %}
+  </div>
+
+  <div class="tf-calendar-week">
+    {% for day in days %}
+    <section class="tf-card tf-calendar-day{% if day.is_today %} is-today{% endif %}">
+      <div class="tf-card-head">
+        <h2>{{ day.date|date:"D" }} <span class="tf-muted">{{ day.date|date:"d M" }}</span></h2>
+        <span class="tf-muted">
+          {% if is_owner %}{{ day.count }} / {{ daily_job_limit }}{% else %}{{ day.count }}{% endif %}
+        </span>
+      </div>
+      <ul class="tf-calendar-jobs">
+        {% for job in day.jobs %}
+        <li class="tf-calendar-job">
+          <a href="{% url 'jobs:detail' job.pk %}">
+            <span class="tf-calendar-time">{{ job.scheduled_start|date:"H:i" }}</span>
+            <strong>{{ job.customer.name }}</strong>
+          </a>
+          <p class="tf-muted">
+            {{ job.job_number }} · {{ job.service_module.name }}
+            {% if job.assigned_technician %}· {{ job.assigned_technician.full_name }}{% endif %}
+          </p>
+          {% include "components/status_badge.html" with status=job.status label=job.get_status_display %}
+        </li>
+        {% empty %}
+        <li class="tf-muted">{% translate "No jobs." %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+
+  {% if is_owner %}
+  <p class="tf-help">
+    {% translate "Counts show scheduled jobs against the daily job limit. Cancelled and no-show jobs are hidden." %}
+  </p>
+  {% endif %}
+</div>
+{% endblock %}

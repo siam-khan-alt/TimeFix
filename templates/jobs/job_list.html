@@ -16,6 +16,10 @@
     {% endif %}
   </div>
 
+  <div class="tf-actions">
+    <a class="tf-button tf-button-secondary tf-button-sm" href="{% url 'jobs:calendar' %}">{% translate "Week schedule" %}</a>
+  </div>
+
   <form method="get" class="tf-filter-bar tf-filter-bar-wrap"
         hx-get="{% url 'jobs:list' %}"
         hx-target="#job-results"

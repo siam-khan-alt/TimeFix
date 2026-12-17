@@ -17,6 +17,10 @@
       <h2>{% translate "Business settings" %}</h2>
       <p class="tf-muted">{% translate "Capacity, buffer, hours and contact details." %}</p>
     </a>
+    <a class="tf-card tf-card-link" href="{% url 'jobs:calendar' %}">
+      <h2>{% translate "Week schedule" %}</h2>
+      <p class="tf-muted">{% translate "Seven-day dispatch view of scheduled jobs." %}</p>
+    </a>
     <a class="tf-card tf-card-link" href="{% url 'catalog:service_settings' %}">
       <h2>{% translate "Services and modules" %}</h2>
       <p class="tf-muted">{% translate "Catalog items and module enable/disable." %}</p>

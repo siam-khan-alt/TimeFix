@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, time, timedelta
+from datetime import date, datetime, time, timedelta
 
 from django.contrib import messages
 from django.core.paginator import Paginator
@@ -167,6 +167,58 @@ def job_list(request):
         context["oob_counts"] = True
         return render(request, "jobs/_job_results.html", context)
     return render(request, "jobs/job_list.html", context)
+
+
+@staff_required
+@require_GET
+def job_calendar(request):
+    """Read-only week view of scheduled jobs for dispatch planning."""
+    today = timezone.localdate()
+    try:
+        anchor = date.fromisoformat(request.GET.get("start", ""))
+    except ValueError:
+        anchor = today
+    week_start = anchor - timedelta(days=anchor.weekday())
+    week_end = week_start + timedelta(days=7)
+    start_dt, _ = _local_day_bounds(week_start)
+    end_dt, _ = _local_day_bounds(week_end)
+    jobs = (
+        _visible_jobs(request.user)
+        .filter(scheduled_start__gte=start_dt, scheduled_start__lt=end_dt)
+        .exclude(status__in=[Job.Status.CANCELLED, Job.Status.NO_SHOW])
+        .order_by("scheduled_start")
+    )
+    jobs_by_day = {}
+    for job in jobs:
+        day = timezone.localtime(job.scheduled_start).date()
+        jobs_by_day.setdefault(day, []).append(job)
+    days = []
+    for offset in range(7):
+        day = week_start + timedelta(days=offset)
+        day_jobs = jobs_by_day.get(day, [])
+        counted = sum(1 for job in day_jobs if job.status in Job.CAPACITY_STATUSES)
+        days.append(
+            {
+                "date": day,
+                "jobs": day_jobs,
+                "count": counted,
+                "is_today": day == today,
+            }
+        )
+    settings_obj = BusinessSettings.get_solo()
+    return render(
+        request,
+        "jobs/calendar.html",
+        {
+            "days": days,
+            "week_start": week_start,
+            "week_end_inclusive": week_end - timedelta(days=1),
+            "prev_week": week_start - timedelta(days=7),
+            "next_week": week_start + timedelta(days=7),
+            "daily_job_limit": settings_obj.daily_job_limit,
+            "is_owner": is_owner(request.user),
+        },
+    )
 
 
 @owner_required

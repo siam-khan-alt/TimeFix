@@ -876,6 +876,34 @@
     @apply text-sm font-semibold tabular-nums;
   }
 
+  .tf-calendar-week {
+    @apply grid gap-3 md:grid-cols-2 xl:grid-cols-4;
+  }
+
+  .tf-calendar-day {
+    @apply flex flex-col;
+  }
+
+  .tf-calendar-day.is-today {
+    @apply border-primary/50;
+  }
+
+  .tf-calendar-jobs {
+    @apply flex flex-col gap-3 text-sm;
+  }
+
+  .tf-calendar-job {
+    @apply border-b border-border pb-3 last:border-b-0 last:pb-0;
+  }
+
+  .tf-calendar-job a {
+    @apply flex items-baseline gap-2 font-medium no-underline hover:no-underline;
+  }
+
+  .tf-calendar-time {
+    @apply text-xs font-semibold tabular-nums text-content-secondary;
+  }
+
   /* Authentication ----------------------------------------------------- */
 
   .tf-auth-shell {

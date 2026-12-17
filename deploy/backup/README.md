@@ -20,7 +20,10 @@ What it does:
 
 1. `pg_dump --format=custom` into `timefix-YYYYMMDDTHHMMSSZ.dump`.
 2. Re-lists the archive to prove it is readable.
-3. Deletes local dumps older than the retention window.
+3. If `PRIVATE_MEDIA_ROOT` (default `./private_media`) contains files, writes and
+   verifies `timefix-media-YYYYMMDDTHHMMSSZ.tar.gz` with the private job
+   attachments.
+4. Deletes local dumps and media archives older than the retention window.
 
 Schedule it once per day from cron or the host scheduler, for example:
 
@@ -49,6 +52,17 @@ owner-approved restores. After restoring:
 2. Log in as the owner and spot-check customers, today's jobs, and an audit entry.
 3. Record the restore time, archive used, and verification result.
 
+If the backup includes a media archive (`timefix-media-*.tar.gz`), extract it
+into an **empty** target `PRIVATE_MEDIA_ROOT` after restoring the database:
+
+```bash
+mkdir -p /srv/timefix/private_media
+tar -xzf /var/backups/timefix/timefix-media-20260101T020000Z.tar.gz \
+  -C /srv/timefix/private_media
+```
+
+Then open a job with an attachment to confirm the file downloads.
+
 ## Quarterly drill
 
 Before Phase 4 (invoicing/payments) and then every quarter:
@@ -72,5 +86,7 @@ job as an incident (`docs/DEPLOYMENT.md` §7).
 
 ## What is not backed up
 
-Uploaded files/media (not used in Phase 1/2) and `.env` secrets must be
-handled separately. Never store secrets inside the dump directory.
+`.env` secrets and provider-side configuration must be handled separately. Never
+store secrets inside the dump directory. Private job attachments are included
+when they exist under `PRIVATE_MEDIA_ROOT`; copy this root (and the database
+dump) off-site on the same schedule.

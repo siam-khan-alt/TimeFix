@@ -8,6 +8,7 @@
 #   DATABASE_URL  - required, standard postgres:// URL (same as the app)
 #   BACKUP_DIR    - optional, defaults to ./backups (see --dir)
 #   BACKUP_KEEP_DAYS - optional, defaults to 14 (see --keep-days)
+#   PRIVATE_MEDIA_ROOT - optional, defaults to ./private_media (job attachments)
 #
 # The dump uses the custom format (pg_dump -Fc), which supports selective
 # restore with pg_restore and is compressed by default. Keep at least one copy
@@ -16,6 +17,7 @@ set -euo pipefail
 
 BACKUP_DIR="${BACKUP_DIR:-./backups}"
 KEEP_DAYS="${BACKUP_KEEP_DAYS:-14}"
+MEDIA_DIR="${PRIVATE_MEDIA_ROOT:-./private_media}"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -49,7 +51,17 @@ pg_dump --dbname="$DATABASE_URL" --format=custom --no-owner --no-privileges --fi
 pg_restore --list "$TARGET" >/dev/null
 echo "Verified archive: $TARGET"
 
+if [[ -d "$MEDIA_DIR" ]] && [[ -n "$(ls -A "$MEDIA_DIR" 2>/dev/null)" ]]; then
+  MEDIA_TARGET="$BACKUP_DIR/timefix-media-$STAMP.tar.gz"
+  echo "Writing $MEDIA_TARGET"
+  tar -C "$MEDIA_DIR" -czf "$MEDIA_TARGET" .
+  tar -tzf "$MEDIA_TARGET" >/dev/null
+  echo "Verified media archive: $MEDIA_TARGET"
+else
+  echo "No private media files found at $MEDIA_DIR (skipping media archive)."
+fi
+
 # Keep a simple rolling window. Remote/off-site copies are the operator's job.
-find "$BACKUP_DIR" -maxdepth 1 -type f -name 'timefix-*.dump' -mtime "+$KEEP_DAYS" -print -delete
+find "$BACKUP_DIR" -maxdepth 1 -type f \( -name 'timefix-*.dump' -o -name 'timefix-media-*.tar.gz' \) -mtime "+$KEEP_DAYS" -print -delete
 
 echo "Done. Backups in $BACKUP_DIR (keeping ${KEEP_DAYS} days)."

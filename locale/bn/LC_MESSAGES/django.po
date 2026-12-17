@@ -1293,9 +1293,6 @@ msgstr "নিম্ন"
 msgid "Maintenance cost cannot be negative."
 msgstr "রক্ষণাবেক্ষণ খরচ ঋণাত্মক হতে পারে না।"
 
-msgid "Maintenance due"
-msgstr "রক্ষণাবেক্ষণ বাকি"
-
 msgid "Maintenance history"
 msgstr "রক্ষণাবেক্ষণের ইতিহাস"
 

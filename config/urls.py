@@ -18,6 +18,7 @@ urlpatterns = [
     path("finance/", include("apps.finance.urls")),
     path("equipment/", include("apps.equipment.urls")),
     path("followups/", include("apps.followups.urls")),
+    path("maintenance/", include("apps.maintenance.urls")),
     path("reports/", include("apps.reports.urls")),
     path("settings/services/", include("apps.catalog.urls")),
     path("manifest.webmanifest", pwa.manifest, name="manifest"),

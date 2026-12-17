@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ plan.title }} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{{ plan.title }}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{{ plan.title }}</h1>
+      <p class="tf-muted">{{ plan.customer.name }}</p>
+    </div>
+    <div class="tf-actions">
+      <a class="tf-button tf-button-secondary" href="{% url 'maintenance:list' %}">{% translate "Back" %}</a>
+      <a class="tf-button" href="{% url 'maintenance:edit' plan.pk %}">{% translate "Edit" %}</a>
+    </div>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <section class="tf-card">
+      <h2>{% translate "Status" %}</h2>
+      <p>
+        {% if not plan.is_active %}
+        <span class="tf-badge tf-badge--draft">{% translate "Inactive" %}</span>
+        {% elif plan.is_expired %}
+        <span class="tf-badge tf-badge--danger">{% translate "Expired" %}</span>
+        {% else %}
+        <span class="tf-badge tf-badge--confirmed">{% translate "Active" %}</span>
+        {% endif %}
+        {% if plan.visit_overdue %}<span class="tf-badge tf-badge--danger">{% translate "Visit overdue" %}</span>{% endif %}
+        {% if plan.visit_due_soon %}<span class="tf-badge tf-badge--warning">{% translate "Visit due soon" %}</span>{% endif %}
+        {% if plan.renewal_due_soon %}<span class="tf-badge tf-badge--warning">{% translate "Ending soon" %}</span>{% endif %}
+      </p>
+      <p class="tf-muted">{% translate "Next visit" %}: {{ plan.next_visit_date|date:"d M Y"|default:"—" }}</p>
+      <p class="tf-muted">{% translate "Visit interval" %}: {{ plan.visit_interval_days }} {% translate "days" %}</p>
+    </section>
+    <section class="tf-card">
+      <h2>{% translate "Plan period" %}</h2>
+      <p class="tf-muted">{% translate "Start date" %}: {{ plan.start_date|date:"d M Y" }}</p>
+      <p class="tf-muted">{% translate "End date" %}: {{ plan.end_date|date:"d M Y" }}</p>
+      <p class="tf-muted">{% translate "Created by" %}: {{ plan.created_by.full_name|default:"—" }}</p>
+    </section>
+    <section class="tf-card">
+      <h2>{% translate "Customer" %}</h2>
+      <p><a href="{% url 'customers:detail' plan.customer.pk %}">{{ plan.customer.name }}</a></p>
+      <p class="tf-muted"><a href="tel:{{ plan.customer.phone }}">{{ plan.customer.phone }}</a></p>
+    </section>
+  </div>
+
+  {% if plan.notes %}
+  <section class="tf-card">
+    <h2>{% translate "Notes" %}</h2>
+    <p>{{ plan.notes|linebreaksbr }}</p>
+  </section>
+  {% endif %}
+
+  <p class="tf-help">{% translate "A plan is a reminder register only. Visits are scheduled as normal jobs after checking capacity, and billing follows the normal invoice and payment rules." %}</p>
+</div>
+{% endblock %}

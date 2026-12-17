@@ -355,6 +355,43 @@
     </div>
   </section>
 
+  <section class="tf-card">
+    <div class="tf-card-head">
+      <h2>{% translate "Maintenance plans due" %}</h2>
+      <span class="tf-muted">{% translate "Next 30 days" %}</span>
+    </div>
+    <div class="tf-table-wrap">
+      <table class="tf-table">
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Plan" %}</th>
+            <th scope="col">{% translate "Customer" %}</th>
+            <th scope="col">{% translate "Next visit" %}</th>
+            <th scope="col">{% translate "End date" %}</th>
+            <th scope="col">{% translate "Status" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for plan in data.maintenance_plans_due %}
+          <tr>
+            <td><a href="{% url 'maintenance:detail' plan.pk %}">{{ plan.title }}</a></td>
+            <td>{{ plan.customer.name }}</td>
+            <td>{{ plan.next_visit_date|date:"d M Y"|default:"—" }}</td>
+            <td>{{ plan.end_date|date:"d M Y" }}</td>
+            <td>
+              {% if plan.visit_overdue %}<span class="tf-badge tf-badge--danger">{% translate "Visit overdue" %}</span>{% endif %}
+              {% if plan.visit_due_soon %}<span class="tf-badge tf-badge--warning">{% translate "Visit due soon" %}</span>{% endif %}
+              {% if plan.renewal_due_soon %}<span class="tf-badge tf-badge--warning">{% translate "Ending soon" %}</span>{% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5" class="tf-empty-cell">{% translate "No maintenance plans are due in the next 30 days." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <p class="tf-help">
     {% translate "Every figure comes from invoice, payment, expense and job rows. Customer-purchased parts are excluded from revenue and cost. CSV exports are audited." %}
   </p>

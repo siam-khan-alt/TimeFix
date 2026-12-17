@@ -16,6 +16,7 @@ LIST_FRAGMENTS = [
     ("followups:list", "followup-results"),
     ("followups:complaint_list", "complaint-results"),
     ("equipment:list", "equipment-results"),
+    ("maintenance:list", "plan-results"),
     ("finance:quotation_list", "quotation-results"),
     ("finance:invoice_list", "invoice-results"),
     ("finance:expense_list", "expense-results"),

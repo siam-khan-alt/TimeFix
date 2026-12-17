@@ -19,6 +19,7 @@ OWNER_ONLY_URLS = [
     "followups:list",
     "followups:complaint_list",
     "equipment:list",
+    "maintenance:list",
     "reports:overview",
 ]
 

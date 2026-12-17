@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Maintenance plans" %} · {% translate "TimeFix" %}{% endblock %}
+{% block page_title %}{% translate "Maintenance plans" %}{% endblock %}
+
+{% block content %}
+<div class="tf-page">
+  <div class="tf-page-head">
+    <div>
+      <h1>{% translate "Maintenance plans" %}</h1>
+      <p class="tf-muted" id="plan-total">{% blocktranslate count counter=total %}{{ counter }} plan{% plural %}{{ counter }} plans{% endblocktranslate %}</p>
+    </div>
+    <a class="tf-button" href="{% url 'maintenance:create' %}">{% translate "New maintenance plan" %}</a>
+  </div>
+
+  <form method="get" class="tf-filter-bar"
+        hx-get="{% url 'maintenance:list' %}"
+        hx-target="#plan-results"
+        hx-swap="outerHTML"
+        hx-replace-url="true"
+        hx-trigger="submit, change from:select, keyup changed delay:350ms from:input[name='q']">
+    <div class="tf-search-field">
+      <label for="{{ form.q.id_for_label }}">{{ form.q.label }}</label>
+      {{ form.q }}
+    </div>
+    <div>
+      <label for="{{ form.status.id_for_label }}">{{ form.status.label }}</label>
+      {{ form.status }}
+    </div>
+    <button type="submit" class="tf-button tf-button-secondary tf-button-sm">{% translate "Apply" %}</button>
+    <a class="tf-button tf-button-ghost tf-button-sm" href="{% url 'maintenance:list' %}">{% translate "Clear" %}</a>
+  </form>
+
+  {% include "maintenance/_plan_results.html" %}
+</div>
+{% endblock %}

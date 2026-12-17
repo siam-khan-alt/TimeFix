@@ -479,6 +479,13 @@ def equipment_maintenance_due(*, days: int = 30, limit: int = 10):
     return maintenance_due(days=days, limit=limit)
 
 
+def maintenance_plans_due(*, days: int = 30, limit: int = 10):
+    """Customer maintenance plans with a visit or renewal within ``days``."""
+    from apps.maintenance.services import upcoming_plans
+
+    return upcoming_plans(days=days, limit=limit)
+
+
 def report_data(start: date, end: date) -> dict:
     """Everything the overview page needs, computed once per request."""
     return {
@@ -496,4 +503,5 @@ def report_data(start: date, end: date) -> dict:
         "aging": receivable_aging(),
         "warranties_expiring": warranties_expiring(),
         "equipment_due": equipment_maintenance_due(),
+        "maintenance_plans_due": maintenance_plans_due(),
     }

@@ -1,0 +1,70 @@
+{% load i18n %}
+<div id="plan-results" class="tf-results">
+  {% if oob_counts %}
+  <p class="tf-muted" id="plan-total" hx-swap-oob="innerHTML">{% blocktranslate count counter=total %}{{ counter }} plan{% plural %}{{ counter }} plans{% endblocktranslate %}</p>
+  {% endif %}
+
+  <div class="tf-table-wrap tf-desktop-only">
+    <table class="tf-table">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Customer" %}</th>
+          <th scope="col">{% translate "Plan" %}</th>
+          <th scope="col">{% translate "Next visit" %}</th>
+          <th scope="col">{% translate "End date" %}</th>
+          <th scope="col">{% translate "Interval (days)" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for plan in page_obj %}
+        <tr>
+          <td><a href="{% url 'customers:detail' plan.customer.pk %}">{{ plan.customer.name }}</a></td>
+          <td><a href="{% url 'maintenance:detail' plan.pk %}">{{ plan.title }}</a></td>
+          <td>{{ plan.next_visit_date|date:"d M Y"|default:"—" }}</td>
+          <td>{{ plan.end_date|date:"d M Y" }}</td>
+          <td>{{ plan.visit_interval_days }}</td>
+          <td>
+            {% if not plan.is_active %}
+            <span class="tf-badge tf-badge--draft">{% translate "Inactive" %}</span>
+            {% elif plan.is_expired %}
+            <span class="tf-badge tf-badge--danger">{% translate "Expired" %}</span>
+            {% else %}
+            <span class="tf-badge tf-badge--confirmed">{% translate "Active" %}</span>
+            {% endif %}
+            {% if plan.visit_overdue %}<span class="tf-badge tf-badge--danger">{% translate "Visit overdue" %}</span>{% endif %}
+            {% if plan.visit_due_soon %}<span class="tf-badge tf-badge--warning">{% translate "Visit due soon" %}</span>{% endif %}
+            {% if plan.renewal_due_soon %}<span class="tf-badge tf-badge--warning">{% translate "Ending soon" %}</span>{% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="tf-empty-cell">{% translate "No maintenance plans match these filters." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tf-mobile-only tf-job-cards">
+    {% for plan in page_obj %}
+    <a class="tf-card tf-job-card" href="{% url 'maintenance:detail' plan.pk %}">
+      <div class="tf-card-head">
+        <strong>{{ plan.title }}</strong>
+        {% if not plan.is_active %}
+        <span class="tf-badge tf-badge--draft">{% translate "Inactive" %}</span>
+        {% elif plan.is_expired %}
+        <span class="tf-badge tf-badge--danger">{% translate "Expired" %}</span>
+        {% else %}
+        <span class="tf-badge tf-badge--confirmed">{% translate "Active" %}</span>
+        {% endif %}
+      </div>
+      <p class="tf-muted">{{ plan.customer.name }} · {% translate "Next visit" %}: {{ plan.next_visit_date|date:"d M Y"|default:"—" }}</p>
+      {% if plan.visit_overdue %}<span class="tf-badge tf-badge--danger">{% translate "Visit overdue" %}</span>{% endif %}
+      {% if plan.visit_due_soon %}<span class="tf-badge tf-badge--warning">{% translate "Visit due soon" %}</span>{% endif %}
+    </a>
+    {% empty %}
+    <p class="tf-muted">{% translate "No maintenance plans match these filters." %}</p>
+    {% endfor %}
+  </div>
+
+  {% include "components/pagination.html" with page_obj=page_obj querystring=querystring hx_target="plan-results" %}
+</div>

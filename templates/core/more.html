@@ -57,6 +57,10 @@
       <h2>{% translate "Equipment" %}</h2>
       <p class="tf-muted">{% translate "Tools, assignment and maintenance history." %}</p>
     </a>
+    <a class="tf-card tf-card-link" href="{% url 'maintenance:list' %}">
+      <h2>{% translate "Maintenance plans" %}</h2>
+      <p class="tf-muted">{% translate "Preventive service plans, next visits and renewal dates." %}</p>
+    </a>
     <a class="tf-card tf-card-link" href="{% url 'employee_list' %}">
       <h2>{% translate "Employees" %}</h2>
       <p class="tf-muted">{% translate "Staff records and technician assignment." %}</p>

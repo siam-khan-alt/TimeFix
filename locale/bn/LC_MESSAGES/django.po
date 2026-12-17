@@ -39,6 +39,12 @@ msgstr "কাজ মধ্যরাত ছাড়িয়ে যেতে �
 msgid "A new version of TimeFix is available."
 msgstr "টাইমফিক্সের নতুন সংস্করণ এসেছে।"
 
+msgid "A plan is a reminder register only. Visits are scheduled as normal jobs after checking capacity, and billing follows the normal invoice and payment rules."
+msgstr "পরিকল্পনাটি শুধু একটি মনে করিয়ে দেওয়ার তালিকা। সময়সূচি যাচাই করে স্বাভাবিক কাজ হিসেবে ভিজিট তৈরি হবে, এবং বিল স্বাভাবিক ইনভয়েস ও পেমেন্ট নিয়মেই হবে।"
+
+msgid "A plan name is required."
+msgstr "পরিকল্পনার নাম প্রয়োজন।"
+
 msgid "A reason is required to cancel or mark a no-show."
 msgstr "বাতিল বা অনুপস্থিত চিহ্নিত করতে কারণ দরকার।"
 
@@ -206,6 +212,9 @@ msgstr "সংরক্ষিত"
 
 msgid "Archived customers cannot receive new jobs."
 msgstr "সংরক্ষিত গ্রাহক নতুন কাজ পাবে না।"
+
+msgid "Archived customers cannot receive new maintenance plans."
+msgstr "সংরক্ষিত গ্রাহকের জন্য নতুন রক্ষণাবেক্ষণ পরিকল্পনা তৈরি করা যায় না।"
 
 msgid "Archiving hides the customer from new jobs but keeps all history and financial records."
 msgstr "সংরক্ষণ করলে নতুন কাজে গ্রাহক দেখাবে না, তবে সব ইতিহাস ও হিসাব থাকবে।"
@@ -570,6 +579,9 @@ msgstr "ফলো-আপ তৈরি করুন"
 msgid "Create job from quotation"
 msgstr "কোটেশন থেকে কাজ তৈরি করুন"
 
+msgid "Create plan"
+msgstr "পরিকল্পনা তৈরি করুন"
+
 msgid "Created"
 msgstr "তৈরি"
 
@@ -786,6 +798,9 @@ msgstr "খরচের ক্যাটাগরি সম্পাদনা"
 msgid "Edit job record"
 msgstr "কাজের তথ্য সম্পাদনা"
 
+msgid "Edit maintenance plan"
+msgstr "রক্ষণাবেক্ষণ পরিকল্পনা সম্পাদনা"
+
 msgid "Edit quotation"
 msgstr "কোটেশন সম্পাদনা"
 
@@ -830,6 +845,12 @@ msgstr "চালু করুন"
 
 msgid "Enabled"
 msgstr "চালু"
+
+msgid "End date"
+msgstr "শেষ তারিখ"
+
+msgid "Ending soon"
+msgstr "শীঘ্রই শেষ হচ্ছে"
 
 msgid "English"
 msgstr "ইংরেজি"
@@ -1083,6 +1104,9 @@ msgstr "ইনসুলেশন টেস্টের ফলাফল"
 msgid "Internal notes"
 msgstr "অভ্যন্তরীণ নোট"
 
+msgid "Interval (days)"
+msgstr "বিরতি (দিন)"
+
 msgid "Investigating"
 msgstr "তদন্তাধীন"
 
@@ -1263,6 +1287,18 @@ msgstr "রক্ষণাবেক্ষণ খরচ ঋণাত্মক হ
 msgid "Maintenance history"
 msgstr "রক্ষণাবেক্ষণের ইতিহাস"
 
+msgid "Maintenance plan created."
+msgstr "রক্ষণাবেক্ষণ পরিকল্পনা তৈরি হয়েছে।"
+
+msgid "Maintenance plan updated."
+msgstr "রক্ষণাবেক্ষণ পরিকল্পনা হালনাগাদ হয়েছে।"
+
+msgid "Maintenance plans"
+msgstr "রক্ষণাবেক্ষণ পরিকল্পনা"
+
+msgid "Maintenance plans due"
+msgstr "রক্ষণাবেক্ষণ পরিকল্পনা বাকি"
+
 msgid "Maintenance recorded. To affect profit, record the cost as an expense too."
 msgstr "রক্ষণাবেক্ষণ রেকর্ড হয়েছে। লাভে প্রভাব ফেলতে খরচটিও খরচ হিসেবে রেকর্ড করুন।"
 
@@ -1374,6 +1410,9 @@ msgstr "নতুন ফলো-আপ"
 msgid "New job"
 msgstr "নতুন কাজ"
 
+msgid "New maintenance plan"
+msgstr "নতুন রক্ষণাবেক্ষণ পরিকল্পনা"
+
 msgid "New password"
 msgstr "নতুন পাসওয়ার্ড"
 
@@ -1397,6 +1436,12 @@ msgstr "পরবর্তী নির্ধারিত তারিখ"
 
 msgid "Next job"
 msgstr "পরবর্তী কাজ"
+
+msgid "Next visit"
+msgstr "পরবর্তী ভিজিট"
+
+msgid "Next visit date"
+msgstr "পরবর্তী ভিজিটের তারিখ"
 
 msgid "Next week"
 msgstr "পরের সপ্তাহ"
@@ -1487,6 +1532,12 @@ msgstr "এখনো কোনো লাইন নেই।"
 
 msgid "No login accounts yet."
 msgstr "এখনো কোনো লগইন অ্যাকাউন্ট নেই।"
+
+msgid "No maintenance plans are due in the next 30 days."
+msgstr "আগামী ৩০ দিনে কোনো রক্ষণাবেক্ষণ পরিকল্পনা বাকি নেই।"
+
+msgid "No maintenance plans match these filters."
+msgstr "এই ফিল্টারে কোনো রক্ষণাবেক্ষণ পরিকল্পনা মেলেনি।"
 
 msgid "No maintenance recorded yet."
 msgstr "এখনো কোনো রক্ষণাবেক্ষণ রেকর্ড হয়নি।"
@@ -1782,6 +1833,15 @@ msgstr "পাইপের উপাদান"
 msgid "Pipe material verified"
 msgstr "পাইপের উপাদান যাচাই করা হয়েছে"
 
+msgid "Plan"
+msgstr "পরিকল্পনা"
+
+msgid "Plan name"
+msgstr "পরিকল্পনার নাম"
+
+msgid "Plan period"
+msgstr "পরিকল্পনার সময়কাল"
+
 msgid "Plumbing"
 msgstr "প্লাম্বিং"
 
@@ -1832,6 +1892,9 @@ msgstr "প্রেসার টেস্ট সম্পন্ন"
 
 msgid "Pressure test result"
 msgstr "প্রেসার টেস্টের ফলাফল"
+
+msgid "Preventive service plans, next visits and renewal dates."
+msgstr "প্রতিরোধমূলক সেবা পরিকল্পনা, পরবর্তী ভিজিট ও নবায়নের তারিখ।"
 
 msgid "Previous"
 msgstr "আগের"
@@ -2289,6 +2352,12 @@ msgstr "উৎস"
 msgid "Staff records and technician assignment."
 msgstr "কর্মীর তথ্য ও টেকনিশিয়ান নিয়োগ।"
 
+msgid "Start and end dates are required."
+msgstr "শুরুর ও শেষ তারিখ প্রয়োজন।"
+
+msgid "Start date"
+msgstr "শুরুর তারিখ"
+
 msgid "Start time is missing. An owner correction reason is required."
 msgstr "শুরুর সময় নেই। মালিকের সংশোধনের কারণ দরকার।"
 
@@ -2361,6 +2430,12 @@ msgstr "ফাইলের এক্সটেনশন ও ভেতরের �
 msgid "The file type does not match the file contents."
 msgstr "ফাইলের ধরন ও ভেতরের তথ্য মিলছে না।"
 
+msgid "The next visit date cannot be before the plan start."
+msgstr "পরবর্তী ভিজিটের তারিখ পরিকল্পনা শুরুর আগে হতে পারে না।"
+
+msgid "The next visit date must be within the plan period."
+msgstr "পরবর্তী ভিজিটের তারিখ পরিকল্পনার সময়কালের মধ্যে হতে হবে।"
+
 msgid "The original job must be completed before a warranty visit."
 msgstr "ওয়ারেন্টি ভিজিটের আগে মূল কাজ সম্পন্ন হতে হবে।"
 
@@ -2402,6 +2477,9 @@ msgstr "দুটি পাসওয়ার্ড মিলছে না।"
 
 msgid "The uploaded file is empty."
 msgstr "আপলোড করা ফাইলটি খালি।"
+
+msgid "The visit interval must be between 1 and 365 days."
+msgstr "ভিজিটের বিরতি ১ থেকে ৩৬৫ দিনের মধ্যে হতে হবে।"
 
 msgid "The warranty job belongs to a different customer."
 msgstr "ওয়ারেন্টির কাজটি অন্য গ্রাহকের।"
@@ -2594,6 +2672,21 @@ msgstr "চালান দেখুন"
 
 msgid "Visit"
 msgstr "পরিদর্শন"
+
+msgid "Visit due"
+msgstr "ভিজিট বাকি"
+
+msgid "Visit due soon"
+msgstr "ভিজিট শীঘ্রই বাকি"
+
+msgid "Visit interval"
+msgstr "ভিজিটের বিরতি"
+
+msgid "Visit interval (days)"
+msgstr "ভিজিটের বিরতি (দিন)"
+
+msgid "Visit overdue"
+msgstr "ভিজিট মেয়াদোত্তীর্ণ"
 
 msgid "Void"
 msgstr "বাতিল"
@@ -3003,6 +3096,9 @@ msgstr "চাকরির ধরন"
 msgid "enabled"
 msgstr "চালু"
 
+msgid "end date"
+msgstr "শেষ তারিখ"
+
 msgid "ends"
 msgstr "শেষ"
 
@@ -3168,6 +3264,12 @@ msgstr "লাইনের মোট"
 msgid "login account"
 msgstr "লগইন অ্যাকাউন্ট"
 
+msgid "maintenance plan"
+msgstr "রক্ষণাবেক্ষণ পরিকল্পনা"
+
+msgid "maintenance plans"
+msgstr "রক্ষণাবেক্ষণ পরিকল্পনা"
+
 msgid "method"
 msgstr "মাধ্যম"
 
@@ -3188,6 +3290,9 @@ msgstr "নাম"
 
 msgid "next due date"
 msgstr "পরবর্তী নির্ধারিত তারিখ"
+
+msgid "next visit date"
+msgstr "পরবর্তী ভিজিটের তারিখ"
 
 msgid "no show at"
 msgstr "অনুপস্থিতির সময়"
@@ -3251,6 +3356,9 @@ msgstr "মোবাইল"
 
 msgid "pipe material"
 msgstr "পাইপের উপাদান"
+
+msgid "plan name"
+msgstr "পরিকল্পনার নাম"
 
 msgid "plumbing job info"
 msgstr "প্লাম্বিং কাজের তথ্য"
@@ -3381,6 +3489,9 @@ msgstr "উৎস"
 msgid "staff status"
 msgstr "কর্মী অবস্থা"
 
+msgid "start date"
+msgstr "শুরুর তারিখ"
+
 msgid "started at"
 msgstr "শুরুর সময়"
 
@@ -3446,6 +3557,9 @@ msgstr "বৈধতার শেষ তারিখ"
 
 msgid "vendor"
 msgstr "সরবরাহকারী"
+
+msgid "visit interval (days)"
+msgstr "ভিজিটের বিরতি (দিন)"
 
 msgid "void reason"
 msgstr "বাতিলের কারণ"
@@ -3522,6 +3636,11 @@ msgid "{{ counter }} job"
 msgid_plural "{{ counter }} jobs"
 msgstr[0] "{{ counter }} কাজ"
 msgstr[1] "{{ counter }} কাজ"
+
+msgid "{{ counter }} plan"
+msgid_plural "{{ counter }} plans"
+msgstr[0] "{{ counter }}টি পরিকল্পনা"
+msgstr[1] "{{ counter }}টি পরিকল্পনা"
 
 msgid "{{ counter }} quotation"
 msgid_plural "{{ counter }} quotations"

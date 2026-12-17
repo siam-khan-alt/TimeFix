@@ -83,7 +83,12 @@ def _rows_subtotal(rows):
 def quotation_list(request):
     quotations = Quotation.objects.select_related("customer", "job")
     status = request.GET.get("status", "")
-    if status in Quotation.Status.values:
+    if status == "past_valid":
+        quotations = quotations.filter(
+            status__in=[Quotation.Status.DRAFT, Quotation.Status.SENT],
+            valid_until__lt=timezone.localdate(),
+        )
+    elif status in Quotation.Status.values:
         quotations = quotations.filter(status=status)
     customer_id = request.GET.get("customer", "").strip()
     if customer_id.isdigit():
@@ -102,7 +107,7 @@ def quotation_list(request):
     context = {
         "page_obj": page,
         "total": paginator.count,
-        "statuses": Quotation.Status.choices,
+        "statuses": [*Quotation.Status.choices, ("past_valid", _("Past valid date"))],
         "current_status": status,
         "query": query,
         "querystring": params.urlencode(),
@@ -168,6 +173,10 @@ def quotation_detail(request, pk: int):
             "quotation": quotation,
             "lines": lines,
             "editable": can_edit(quotation),
+            "can_create_job": (
+                quotation.status == Quotation.Status.ACCEPTED and not quotation.job_id
+            ),
+            "past_valid": quotation.is_expired(),
             "status_choices": Quotation.Status.choices,
         },
     )

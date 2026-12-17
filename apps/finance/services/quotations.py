@@ -7,6 +7,7 @@ from decimal import Decimal
 from django.db import transaction
 from django.db.models import Sum
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from apps.core.models import AuditLog
 from apps.core.services.audit import record_audit, snapshot
@@ -183,6 +184,62 @@ def set_status(
 
 
 @transaction.atomic
+def quotation_prefill(quotation_id: int) -> dict | None:
+    """Read-only job-form prefill values derived from a quotation (FINANCE §6)."""
+    quotation = (
+        Quotation.objects.select_related("customer")
+        .prefetch_related("lines")
+        .filter(pk=quotation_id)
+        .first()
+    )
+    if quotation is None:
+        return None
+    line_text = "; ".join(f"{line.description} x {line.quantity}" for line in quotation.lines.all())
+    problem = (
+        line_text
+        or quotation.notes.strip()
+        or str(_("Work as quoted in %(number)s") % {"number": quotation.number})
+    )
+    return {
+        "quotation_id": quotation.pk,
+        "number": quotation.number,
+        "customer_id": quotation.customer_id,
+        "problem_description": problem,
+        "labor_charge": quotation.subtotal,
+        "discount_amount": quotation.discount_amount,
+        "customer_visible_notes": quotation.terms,
+        "internal_notes": str(
+            _("Copied from quotation %(number)s.") % {"number": quotation.number}
+        ),
+    }
+
+
+@transaction.atomic
+def link_quotation_to_job(quotation_id: int, job, *, actor=None, request=None) -> None:
+    """Link a job created from a quotation prefill; copying is a convenience only."""
+    quotation = (
+        Quotation.objects.select_for_update()
+        .filter(pk=quotation_id, customer_id=job.customer_id)
+        .first()
+    )
+    if quotation is None or quotation.job_id == job.pk:
+        return
+    if quotation.status in {Quotation.Status.REJECTED, Quotation.Status.EXPIRED}:
+        return
+    before = {"job_id": quotation.job_id}
+    quotation.job = job
+    quotation.save(update_fields=["job", "updated_at"])
+    record_audit(
+        action=AuditLog.Action.UPDATE,
+        entity_type="finance.Quotation",
+        entity_id=quotation.pk,
+        actor=actor,
+        before=before,
+        after={"job_id": job.pk},
+        request=request,
+    )
+
+
 def replace_lines(quotation: Quotation, lines) -> Quotation:
     """Replace all lines of an editable quotation and recalculate totals.
 

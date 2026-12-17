@@ -233,18 +233,35 @@ def job_calendar(request):
 @require_http_methods(["GET", "POST"])
 def job_create(request):
     settings_obj = BusinessSettings.get_solo()
-    form = JobForm(
-        data=request.POST or None,
-        initial={
-            "estimated_duration_minutes": settings_obj.default_job_duration_minutes,
-            "status": Job.Status.CONFIRMED,
-            "source": Job.Source.PHONE,
-            "priority": Job.Priority.NORMAL,
-            "labor_charge": 0,
-            "other_charge": 0,
-            "discount_amount": 0,
-        },
+    initial = {
+        "estimated_duration_minutes": settings_obj.default_job_duration_minutes,
+        "status": Job.Status.CONFIRMED,
+        "source": Job.Source.PHONE,
+        "priority": Job.Priority.NORMAL,
+        "labor_charge": 0,
+        "other_charge": 0,
+        "discount_amount": 0,
+    }
+    quotation_param = (
+        request.GET.get("quotation", "").strip()
+        if request.method == "GET"
+        else request.POST.get("quotation", "").strip()
     )
+    source_quotation_id = int(quotation_param) if quotation_param.isdigit() else None
+    if request.method == "GET" and source_quotation_id is not None:
+        prefill = hooks.provide("quotation_prefill", quotation_id=source_quotation_id)
+        if prefill:
+            initial.update(
+                {
+                    "customer": prefill["customer_id"],
+                    "problem_description": prefill["problem_description"],
+                    "labor_charge": prefill["labor_charge"],
+                    "discount_amount": prefill["discount_amount"],
+                    "customer_visible_notes": prefill["customer_visible_notes"],
+                    "internal_notes": prefill["internal_notes"],
+                }
+            )
+    form = JobForm(data=request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
         cleaned = form.cleaned_data
         try:
@@ -280,9 +297,25 @@ def job_create(request):
         except WorkflowError as error:
             form.add_error(None, str(error))
         else:
+            if source_quotation_id is not None:
+                hooks.run(
+                    "quotation_job_created",
+                    quotation_id=source_quotation_id,
+                    job=job,
+                    actor=request.user,
+                    request=request,
+                )
             messages.success(request, _("Job %(number)s created.") % {"number": job.job_number})
             return redirect("jobs:detail", pk=job.pk)
-    return render(request, "jobs/job_form.html", {"form": form, "title": _("New job")})
+    return render(
+        request,
+        "jobs/job_form.html",
+        {
+            "form": form,
+            "title": _("New job"),
+            "source_quotation_id": source_quotation_id,
+        },
+    )
 
 
 @staff_required

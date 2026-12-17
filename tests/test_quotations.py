@@ -222,3 +222,100 @@ def test_list_filters_by_status_and_customer(owner_client, customer):
     response = owner_client.get(LIST_URL, {"customer": str(customer.pk)})
     assert response.status_code == 200
     assert b"No quotations match these filters." not in response.content
+
+
+@pytest.mark.django_db
+def test_quotation_past_valid_date_filter_and_badge(owner_client, customer):
+    expired = create_quotation(
+        customer=customer,
+        issue_date=timezone.localdate() - timedelta(days=30),
+        valid_until=timezone.localdate() - timedelta(days=1),
+    )
+    current = create_quotation(
+        customer=customer,
+        issue_date=timezone.localdate(),
+        valid_until=timezone.localdate() + timedelta(days=5),
+    )
+
+    response = owner_client.get(LIST_URL, {"status": "past_valid"})
+    body = response.content.decode()
+    assert response.status_code == 200
+    assert expired.number in body
+    assert current.number not in body
+
+    detail = owner_client.get(reverse("finance:quotation_detail", args=[expired.pk]))
+    assert detail.status_code == 200
+    assert "Past valid date" in detail.content.decode()
+
+
+@pytest.mark.django_db
+def test_accepted_quotation_offers_prefilled_job(owner_client, customer, service_module, address):
+    quotation = create_quotation(
+        customer=customer,
+        issue_date=timezone.localdate(),
+        valid_until=timezone.localdate() + timedelta(days=7),
+        notes="",
+        terms="Pay after service.",
+        discount_amount=Decimal("100.00"),
+        lines=[
+            {
+                "description": "AC servicing",
+                "quantity": Decimal("2"),
+                "unit_price": Decimal("1250.00"),
+            },
+            {
+                "description": "Gas refill",
+                "quantity": Decimal("1"),
+                "unit_price": Decimal("350.00"),
+            },
+        ],
+    )
+    set_status(quotation, Quotation.Status.ACCEPTED)
+
+    detail = owner_client.get(reverse("finance:quotation_detail", args=[quotation.pk]))
+    assert detail.status_code == 200
+    assert "Create job from quotation" in detail.content.decode()
+
+    create_url = reverse("jobs:create")
+    prefill = owner_client.get(create_url, {"quotation": quotation.pk})
+    assert prefill.status_code == 200
+    form = prefill.context["form"]
+    assert form.initial["customer"] == customer.pk
+    assert str(form.initial["labor_charge"]) == "2850.00"
+    assert str(form.initial["discount_amount"]) == "100.00"
+    assert "AC servicing" in form.initial["problem_description"]
+    assert prefill.context["source_quotation_id"] == quotation.pk
+
+    from apps.jobs.models import Job
+
+    from .conftest import tomorrow
+
+    payload = {
+        "quotation": str(quotation.pk),
+        "customer": str(customer.pk),
+        "service_module": str(service_module.pk),
+        "problem_description": form.initial["problem_description"],
+        "source": Job.Source.PHONE,
+        "priority": Job.Priority.NORMAL,
+        "scheduled_start": tomorrow(10).strftime("%Y-%m-%dT%H:%M"),
+        "estimated_duration_minutes": "120",
+        "status": Job.Status.CONFIRMED,
+        "labor_charge": "2850.00",
+        "other_charge": "0.00",
+        "discount_amount": "100.00",
+        "customer_visible_notes": "Pay after service.",
+        "internal_notes": form.initial["internal_notes"],
+    }
+    response = owner_client.post(create_url, payload)
+    assert response.status_code == 302
+    job = Job.objects.get()
+    assert job.labor_charge == Decimal("2850.00")
+    assert job.discount_amount == Decimal("100.00")
+    quotation.refresh_from_db()
+    assert quotation.job_id == job.pk
+    assert (
+        AuditLog.objects.filter(
+            entity_type="finance.Quotation", entity_id=str(quotation.pk)
+        ).count()
+        >= 2
+    )

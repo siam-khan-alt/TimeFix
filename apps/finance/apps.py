@@ -17,11 +17,17 @@ class FinanceConfig(AppConfig):
             generate_draft_invoice,
             job_payment_status,
         )
+        from apps.finance.services.quotations import (
+            link_quotation_to_job,
+            quotation_prefill,
+        )
 
         hooks.register("job_completed", generate_draft_invoice)
         hooks.register("job_payment_status", job_payment_status)
         hooks.register("customer_outstanding", customer_outstanding)
         hooks.register("dashboard_finance_attention", dashboard_finance_attention)
+        hooks.register("quotation_prefill", quotation_prefill)
+        hooks.register("quotation_job_created", link_quotation_to_job)
 
         def job_invoice(job):
             from apps.finance.models import Invoice

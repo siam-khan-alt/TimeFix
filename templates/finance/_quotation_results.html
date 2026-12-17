@@ -24,7 +24,10 @@
           <td>{{ quotation.issue_date|date:"d M Y" }}</td>
           <td>{{ quotation.valid_until|date:"d M Y"|default:"—" }}</td>
           <td>৳ {{ quotation.total_amount }}</td>
-          <td>{% include "components/status_badge.html" with status=quotation.status label=quotation.get_status_display %}</td>
+          <td>
+            {% include "components/status_badge.html" with status=quotation.status label=quotation.get_status_display %}
+            {% if quotation.is_expired %}<span class="tf-badge tf-badge--warning">{% translate "Past valid date" %}</span>{% endif %}
+          </td>
         </tr>
         {% empty %}
         <tr><td colspan="6" class="tf-empty-cell">{% translate "No quotations match these filters." %}</td></tr>
@@ -38,7 +41,10 @@
     <a class="tf-card tf-job-card" href="{% url 'finance:quotation_detail' quotation.pk %}">
       <div class="tf-card-head">
         <strong>{{ quotation.number }}</strong>
-        {% include "components/status_badge.html" with status=quotation.status label=quotation.get_status_display %}
+        <span>
+          {% include "components/status_badge.html" with status=quotation.status label=quotation.get_status_display %}
+          {% if quotation.is_expired %}<span class="tf-badge tf-badge--warning">{% translate "Past valid date" %}</span>{% endif %}
+        </span>
       </div>
       <p>{{ quotation.customer.name }} · {{ quotation.customer.phone }}</p>
       <p class="tf-muted">{{ quotation.issue_date|date:"d M Y" }} · ৳ {{ quotation.total_amount }}</p>

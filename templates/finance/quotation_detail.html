@@ -11,10 +11,14 @@
       <h1>{{ quotation.number }}</h1>
       <p class="tf-muted">
         {% include "components/status_badge.html" with status=quotation.status label=quotation.get_status_display %}
+        {% if past_valid %}<span class="tf-badge tf-badge--warning">{% translate "Past valid date" %}</span>{% endif %}
         · {{ quotation.issue_date|date:"d M Y" }}
       </p>
     </div>
     <div class="tf-actions">
+      {% if can_create_job %}
+      <a class="tf-button" href="{% url 'jobs:create' %}?quotation={{ quotation.pk }}">{% translate "Create job from quotation" %}</a>
+      {% endif %}
       {% if editable %}
       <a class="tf-button tf-button-secondary" href="{% url 'finance:quotation_edit' quotation.pk %}">{% translate "Edit" %}</a>
       {% endif %}

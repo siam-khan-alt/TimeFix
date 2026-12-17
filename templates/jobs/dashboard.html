@@ -119,14 +119,27 @@
           <a href="{% url 'finance:invoice_detail' invoice.pk %}">{{ invoice.number }} · {{ invoice.customer.name }} · ৳ {{ invoice.balance }}</a>
         </li>
         {% endfor %}
+        {% for plan in maintenance_attention.plans %}
+        <li>
+          {% if plan.visit_overdue %}
+          <span class="tf-badge tf-badge--danger">{% translate "Visit overdue" %}</span>
+          {% else %}
+          <span class="tf-badge tf-badge--warning">{% translate "Maintenance due" %}</span>
+          {% endif %}
+          <a href="{% url 'maintenance:detail' plan.pk %}">{{ plan.customer.name }} · {{ plan.title }} · {% if plan.next_visit_date %}{{ plan.next_visit_date|date:"d M Y" }}{% else %}{{ plan.end_date|date:"d M Y" }}{% endif %}</a>
+        </li>
+        {% endfor %}
       </ul>
-      {% if attention_data.overdue_follow_up_count or attention_data.due_today_follow_up_count or attention_data.open_complaint_count or finance_attention.overdue_invoice_count %}
+      {% if attention_data.overdue_follow_up_count or attention_data.due_today_follow_up_count or attention_data.open_complaint_count or finance_attention.overdue_invoice_count or maintenance_attention.plan_count %}
       <p class="tf-muted">
         {% translate "Follow-ups overdue" %}: {{ attention_data.overdue_follow_up_count }}
         · {% translate "due today" %}: {{ attention_data.due_today_follow_up_count }}
         · {% translate "open complaints" %}: {{ attention_data.open_complaint_count }}
         {% if finance_attention.overdue_invoice_count %}
         · {% translate "overdue invoices" %}: {{ finance_attention.overdue_invoice_count }}
+        {% endif %}
+        {% if maintenance_attention.plan_count %}
+        · {% translate "maintenance plans due" %}: {{ maintenance_attention.plan_count }}
         {% endif %}
       </p>
       {% endif %}

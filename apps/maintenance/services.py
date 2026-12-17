@@ -143,17 +143,38 @@ def update_plan(
     return plan
 
 
-def upcoming_plans(*, days: int = 30, limit: int = 10) -> list[MaintenancePlan]:
-    """Active, unexpired plans with a visit or renewal due within ``days``."""
+def _upcoming_queryset(*, days: int = 30):
     today = timezone.localdate()
     cutoff = today + timedelta(days=days)
-    queryset = (
+    return (
         MaintenancePlan.objects.filter(is_active=True, end_date__gte=today)
         .filter(Q(next_visit_date__lte=cutoff) | Q(end_date__lte=cutoff))
         .select_related("customer")
         .order_by(F("next_visit_date").asc(nulls_last=True), "end_date", "id")
     )
-    return list(queryset[:limit])
+
+
+def upcoming_plans(*, days: int = 30, limit: int = 10) -> list[MaintenancePlan]:
+    """Active, unexpired plans with a visit or renewal due within ``days``."""
+    return list(_upcoming_queryset(days=days)[:limit])
+
+
+def dashboard_maintenance_attention(*, limit: int = 5) -> dict:
+    """Owner dashboard attention items for due or overdue plan visits/renewals."""
+    queryset = _upcoming_queryset(days=30)
+    return {
+        "plans": list(queryset[:limit]),
+        "plan_count": queryset.count(),
+    }
+
+
+def customer_maintenance_plans(customer, *, limit: int = 5) -> list[MaintenancePlan]:
+    """Recent plans for the owner's customer detail page."""
+    return list(
+        MaintenancePlan.objects.filter(customer=customer).order_by("-is_active", "end_date", "id")[
+            :limit
+        ]
+    )
 
 
 @transaction.atomic

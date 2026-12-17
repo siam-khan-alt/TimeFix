@@ -87,6 +87,34 @@
 
   <section class="tf-card">
     <div class="tf-card-head">
+      <h2>{% translate "Maintenance plans" %}</h2>
+      <a class="tf-button tf-button-secondary tf-button-sm" href="{% url 'maintenance:create' %}?customer={{ customer.pk }}">{% translate "New maintenance plan" %}</a>
+    </div>
+    <ul class="tf-address-list">
+      {% for plan in maintenance_plans %}
+      <li>
+        <div>
+          <strong><a href="{% url 'maintenance:detail' plan.pk %}">{{ plan.title }}</a></strong>
+          {% if not plan.is_active %}
+          <span class="tf-badge tf-badge--draft">{% translate "Inactive" %}</span>
+          {% elif plan.is_expired %}
+          <span class="tf-badge tf-badge--danger">{% translate "Expired" %}</span>
+          {% else %}
+          <span class="tf-badge tf-badge--confirmed">{% translate "Active" %}</span>
+          {% endif %}
+          {% if plan.visit_overdue %}<span class="tf-badge tf-badge--danger">{% translate "Visit overdue" %}</span>{% endif %}
+          {% if plan.visit_due_soon %}<span class="tf-badge tf-badge--warning">{% translate "Visit due soon" %}</span>{% endif %}
+          <p class="tf-muted">{% translate "Next visit" %}: {{ plan.next_visit_date|date:"d M Y"|default:"—" }} · {% translate "End date" %}: {{ plan.end_date|date:"d M Y" }}</p>
+        </div>
+      </li>
+      {% empty %}
+      <li class="tf-muted">{% translate "No maintenance plans yet." %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="tf-card">
+    <div class="tf-card-head">
       <h2>{% translate "Follow-ups and contact log" %}</h2>
       <div class="tf-actions">
         <a class="tf-button tf-button-secondary tf-button-sm" href="{% url 'followups:contact_create' %}?customer={{ customer.pk }}">{% translate "Log contact" %}</a>

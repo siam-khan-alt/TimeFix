@@ -89,12 +89,14 @@ def dashboard(request):
     attention_data = hooks.provide("dashboard_attention") or {}
     owner = is_owner(request.user)
     finance_attention = hooks.provide("dashboard_finance_attention") if owner else None
+    maintenance_attention = hooks.provide("dashboard_maintenance_attention") if owner else None
     return render(
         request,
         "jobs/dashboard.html",
         {
             "attention_data": attention_data,
             "finance_attention": finance_attention,
+            "maintenance_attention": maintenance_attention,
             "settings_obj": settings_obj,
             "today": today,
             "jobs": day_jobs,

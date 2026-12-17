@@ -366,3 +366,52 @@ def test_inactive_or_expired_plan_cannot_prefill_or_link_job(
     response = owner_client.post(create_url, payload)
     assert response.status_code == 302, response.context["form"].errors
     assert Job.objects.get().maintenance_plan_id is None
+
+
+def test_customer_detail_lists_plans_and_new_plan_prefills_customer(owner_client, owner, customer):
+    today = timezone.localdate()
+    plan = create_plan(
+        customer=customer,
+        title="AC yearly plan",
+        start_date=today,
+        end_date=today + timedelta(days=200),
+        next_visit_date=today + timedelta(days=5),
+        actor=owner,
+    )
+    detail = owner_client.get(reverse("customers:detail", args=[customer.pk]))
+    assert detail.status_code == 200
+    body = detail.content.decode()
+    assert plan.title in body
+    assert f"{reverse('maintenance:create')}?customer={customer.pk}" in body
+
+    create = owner_client.get(reverse("maintenance:create"), {"customer": customer.pk})
+    assert str(create.context["form"].initial["customer"]) == str(customer.pk)
+
+
+def test_owner_dashboard_shows_due_maintenance_plans_for_owner_only(
+    owner_client, owner, customer, technician
+):
+    from django.test import Client
+
+    today = timezone.localdate()
+    plan = create_plan(
+        customer=customer,
+        title="AC yearly plan",
+        start_date=today - timedelta(days=10),
+        end_date=today + timedelta(days=100),
+        next_visit_date=today + timedelta(days=3),
+        actor=owner,
+    )
+    owner_response = owner_client.get(reverse("dashboard"))
+    body = owner_response.content.decode()
+    assert owner_response.status_code == 200
+    assert plan.title in body
+    assert "Maintenance due" in body
+    assert "maintenance plans due" in body
+
+    tech = Client()
+    tech.force_login(technician.user)
+    tech_response = tech.get(reverse("dashboard"))
+    assert tech_response.status_code == 200
+    assert tech_response.context["maintenance_attention"] is None
+    assert plan.title not in tech_response.content.decode()

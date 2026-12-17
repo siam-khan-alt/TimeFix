@@ -88,7 +88,11 @@ def plan_detail(request, pk: int):
 @owner_required
 @require_http_methods(["GET", "POST"])
 def plan_create(request):
-    form = MaintenancePlanForm(request.POST or None)
+    initial = {}
+    customer_param = request.GET.get("customer", "").strip()
+    if customer_param.isdigit():
+        initial["customer"] = customer_param
+    form = MaintenancePlanForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
         data = form.cleaned_data
         try:

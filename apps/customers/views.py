@@ -131,6 +131,10 @@ def customer_detail(request, pk: int):
             or [],
             "open_complaints": hooks.provide("customer_open_complaints", customer=customer, limit=5)
             or [],
+            "maintenance_plans": hooks.provide(
+                "customer_maintenance_plans", customer=customer, limit=5
+            )
+            or [],
         },
     )
 

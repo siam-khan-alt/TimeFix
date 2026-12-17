@@ -501,6 +501,9 @@ msgstr "কুলিং টেস্ট সম্পন্ন"
 msgid "Cooling verified"
 msgstr "কুলিং যাচাই করা হয়েছে"
 
+msgid "Copied from quotation %(number)s."
+msgstr "%(number)s কোটেশন থেকে অনুলিপি করা হয়েছে।"
+
 msgid "Core"
 msgstr "মূল"
 
@@ -533,6 +536,9 @@ msgstr "ক্যাটাগরি তৈরি করুন"
 
 msgid "Create follow-up"
 msgstr "ফলো-আপ তৈরি করুন"
+
+msgid "Create job from quotation"
+msgstr "কোটেশন থেকে কাজ তৈরি করুন"
 
 msgid "Created"
 msgstr "তৈরি"
@@ -578,6 +584,9 @@ msgstr "গ্রাহক হালনাগাদ হয়েছে।"
 
 msgid "Customer visible notes"
 msgstr "গ্রাহকের জন্য নোট"
+
+msgid "Customer, charges and notes were copied from the quotation. Choose the service module and schedule; the quotation is linked after saving."
+msgstr "গ্রাহক, চার্জ ও নোট কোটেশন থেকে অনুলিপি করা হয়েছে। সেবা মডিউল ও সময়সূচি নির্বাচন করুন; সংরক্ষণের পর কোটেশন লিংক হবে।"
 
 msgid "Customer-purchased parts are excluded from revenue and cost. Cash collected is not revenue; the invoice is the revenue document."
 msgstr "গ্রাহকের কেনা যন্ত্রাংশ আয় ও ব্যয় থেকে বাদ। নগদ আদায় আয় নয়; চালানই আয়ের দলিল।"
@@ -1668,6 +1677,9 @@ msgstr "পাসওয়ার্ড"
 msgid "Password reset. Existing sessions are invalidated."
 msgstr "পাসওয়ার্ড রিসেট হয়েছে। আগের সেশন বাতিল হয়েছে।"
 
+msgid "Past valid date"
+msgstr "বৈধতার তারিখ পেরিয়েছে"
+
 msgid "Payment"
 msgstr "পেমেন্ট"
 
@@ -2579,6 +2591,9 @@ msgstr "হোয়াটসঅ্যাপ"
 
 msgid "Wiring type"
 msgstr "ওয়্যারিংয়ের ধরন"
+
+msgid "Work as quoted in %(number)s"
+msgstr "%(number)s কোটেশন অনুযায়ী কাজ"
 
 msgid "Work performed"
 msgstr "কৃত কাজ"

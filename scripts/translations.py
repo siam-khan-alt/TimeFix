@@ -1238,6 +1238,14 @@ BENGALI: dict[str, str] = {
     "No equipment service is due in the next 30 days.": "আগামী ৩০ দিনে কোনো যন্ত্রপাতির সার্ভিস বাকি নেই।",
     "Invoice overdue": "ইনভয়েস মেয়াদোত্তীর্ণ",
     "overdue invoices": "মেয়াদোত্তীর্ণ ইনভয়েস",
+    # Quotation workflow.
+    "Past valid date": "বৈধতার তারিখ পেরিয়েছে",
+    "Create job from quotation": "কোটেশন থেকে কাজ তৈরি করুন",
+    "Work as quoted in %(number)s": "%(number)s কোটেশন অনুযায়ী কাজ",
+    "Copied from quotation %(number)s.": "%(number)s কোটেশন থেকে অনুলিপি করা হয়েছে।",
+    "Customer, charges and notes were copied from the quotation. Choose the service module and schedule; the quotation is linked after saving.": (
+        "গ্রাহক, চার্জ ও নোট কোটেশন থেকে অনুলিপি করা হয়েছে। সেবা মডিউল ও সময়সূচি নির্বাচন করুন; সংরক্ষণের পর কোটেশন লিংক হবে।"
+    ),
 }
 
 

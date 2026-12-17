@@ -181,7 +181,7 @@ def customer_maintenance_plans(customer, *, limit: int = 5) -> list[MaintenanceP
 def maintenance_plan_prefill(plan_id: int) -> dict | None:
     """Read-only job-form prefill values derived from an active plan."""
     plan = MaintenancePlan.objects.select_related("customer").filter(pk=plan_id).first()
-    if plan is None or not plan.is_active or plan.is_expired:
+    if plan is None or not plan.is_active or plan.is_expired or not plan.customer.is_active:
         return None
     internal_note = str(_("Copied from maintenance plan %(title)s.") % {"title": plan.title})
     if plan.notes.strip():

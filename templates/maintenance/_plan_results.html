@@ -60,6 +60,7 @@
       <p class="tf-muted">{{ plan.customer.name }} · {% translate "Next visit" %}: {{ plan.next_visit_date|date:"d M Y"|default:"—" }}</p>
       {% if plan.visit_overdue %}<span class="tf-badge tf-badge--danger">{% translate "Visit overdue" %}</span>{% endif %}
       {% if plan.visit_due_soon %}<span class="tf-badge tf-badge--warning">{% translate "Visit due soon" %}</span>{% endif %}
+      {% if plan.renewal_due_soon %}<span class="tf-badge tf-badge--warning">{% translate "Ending soon" %}</span>{% endif %}
     </a>
     {% empty %}
     <p class="tf-muted">{% translate "No maintenance plans match these filters." %}</p>

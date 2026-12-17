@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from django import forms
+from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
 from apps.customers.models import Customer
@@ -40,7 +41,10 @@ class MaintenancePlanForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["customer"].queryset = Customer.objects.order_by("name", "id")
+        customers = Customer.objects.filter(is_active=True)
+        if self.instance and self.instance.pk:
+            customers = Customer.objects.filter(Q(is_active=True) | Q(pk=self.instance.customer_id))
+        self.fields["customer"].queryset = customers.order_by("name", "id")
 
 
 class MaintenancePlanFilterForm(forms.Form):

@@ -374,7 +374,7 @@ def test_customer_detail_lists_plans_and_new_plan_prefills_customer(owner_client
         customer=customer,
         title="AC yearly plan",
         start_date=today,
-        end_date=today + timedelta(days=200),
+        end_date=today + timedelta(days=5),
         next_visit_date=today + timedelta(days=5),
         actor=owner,
     )
@@ -382,6 +382,7 @@ def test_customer_detail_lists_plans_and_new_plan_prefills_customer(owner_client
     assert detail.status_code == 200
     body = detail.content.decode()
     assert plan.title in body
+    assert "Ending soon" in body
     assert f"{reverse('maintenance:create')}?customer={customer.pk}" in body
 
     create = owner_client.get(reverse("maintenance:create"), {"customer": customer.pk})
@@ -402,11 +403,20 @@ def test_owner_dashboard_shows_due_maintenance_plans_for_owner_only(
         next_visit_date=today + timedelta(days=3),
         actor=owner,
     )
+    renewal = create_plan(
+        customer=customer,
+        title="Renewal plan",
+        start_date=today - timedelta(days=10),
+        end_date=today + timedelta(days=5),
+        actor=owner,
+    )
     owner_response = owner_client.get(reverse("dashboard"))
     body = owner_response.content.decode()
     assert owner_response.status_code == 200
     assert plan.title in body
-    assert "Maintenance due" in body
+    assert renewal.title in body
+    assert "Visit due soon" in body
+    assert "Ending soon" in body
     assert "maintenance plans due" in body
 
     tech = Client()
@@ -415,3 +425,31 @@ def test_owner_dashboard_shows_due_maintenance_plans_for_owner_only(
     assert tech_response.status_code == 200
     assert tech_response.context["maintenance_attention"] is None
     assert plan.title not in tech_response.content.decode()
+
+
+def test_archived_customer_cannot_prefill_plan_or_choose_in_new_plan_form(
+    owner_client, owner, customer
+):
+    today = timezone.localdate()
+    plan = create_plan(
+        customer=customer,
+        title="AC yearly plan",
+        start_date=today,
+        end_date=today + timedelta(days=100),
+        next_visit_date=today + timedelta(days=5),
+        actor=owner,
+    )
+    Customer.objects.filter(pk=customer.pk).update(is_active=False)
+    customer.refresh_from_db()
+
+    create = owner_client.get(reverse("maintenance:create"), {"customer": customer.pk})
+    assert "customer" not in create.context["form"].initial
+    assert customer not in create.context["form"].fields["customer"].queryset
+
+    prefill = owner_client.get(reverse("jobs:create"), {"maintenance_plan": plan.pk})
+    assert prefill.context["source_maintenance_plan_id"] is None
+    assert "customer" not in prefill.context["form"].initial
+
+    edit = owner_client.get(reverse("maintenance:edit", args=[plan.pk]))
+    assert edit.status_code == 200
+    assert customer in edit.context["form"].fields["customer"].queryset

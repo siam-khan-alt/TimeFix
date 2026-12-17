@@ -12,6 +12,7 @@ from django.views.decorators.http import require_GET, require_http_methods
 
 from apps.core.htmx import is_htmx
 from apps.core.permissions import owner_required
+from apps.customers.models import Customer
 from apps.maintenance.forms import MaintenancePlanFilterForm, MaintenancePlanForm
 from apps.maintenance.models import MaintenancePlan
 from apps.maintenance.services import (
@@ -90,7 +91,10 @@ def plan_detail(request, pk: int):
 def plan_create(request):
     initial = {}
     customer_param = request.GET.get("customer", "").strip()
-    if customer_param.isdigit():
+    if (
+        customer_param.isdigit()
+        and Customer.objects.filter(pk=customer_param, is_active=True).exists()
+    ):
         initial["customer"] = customer_param
     form = MaintenancePlanForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():

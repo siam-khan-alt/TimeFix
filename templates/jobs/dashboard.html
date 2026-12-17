@@ -123,8 +123,10 @@
         <li>
           {% if plan.visit_overdue %}
           <span class="tf-badge tf-badge--danger">{% translate "Visit overdue" %}</span>
+          {% elif plan.visit_due_soon %}
+          <span class="tf-badge tf-badge--warning">{% translate "Visit due soon" %}</span>
           {% else %}
-          <span class="tf-badge tf-badge--warning">{% translate "Maintenance due" %}</span>
+          <span class="tf-badge tf-badge--warning">{% translate "Ending soon" %}</span>
           {% endif %}
           <a href="{% url 'maintenance:detail' plan.pk %}">{{ plan.customer.name }} · {{ plan.title }} · {% if plan.next_visit_date %}{{ plan.next_visit_date|date:"d M Y" }}{% else %}{{ plan.end_date|date:"d M Y" }}{% endif %}</a>
         </li>

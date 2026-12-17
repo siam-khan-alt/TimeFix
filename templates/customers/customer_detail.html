@@ -88,7 +88,9 @@
   <section class="tf-card">
     <div class="tf-card-head">
       <h2>{% translate "Maintenance plans" %}</h2>
+      {% if customer.is_active %}
       <a class="tf-button tf-button-secondary tf-button-sm" href="{% url 'maintenance:create' %}?customer={{ customer.pk }}">{% translate "New maintenance plan" %}</a>
+      {% endif %}
     </div>
     <ul class="tf-address-list">
       {% for plan in maintenance_plans %}
@@ -104,6 +106,7 @@
           {% endif %}
           {% if plan.visit_overdue %}<span class="tf-badge tf-badge--danger">{% translate "Visit overdue" %}</span>{% endif %}
           {% if plan.visit_due_soon %}<span class="tf-badge tf-badge--warning">{% translate "Visit due soon" %}</span>{% endif %}
+          {% if plan.renewal_due_soon %}<span class="tf-badge tf-badge--warning">{% translate "Ending soon" %}</span>{% endif %}
           <p class="tf-muted">{% translate "Next visit" %}: {{ plan.next_visit_date|date:"d M Y"|default:"—" }} · {% translate "End date" %}: {{ plan.end_date|date:"d M Y" }}</p>
         </div>
       </li>

@@ -183,7 +183,7 @@ class InvoiceFilterForm(forms.Form):
     status = forms.ChoiceField(
         label=_("Status"),
         required=False,
-        choices=[("", _("All statuses")), *Invoice.Status.choices],
+        choices=[("", _("All statuses")), ("overdue", _("Overdue")), *Invoice.Status.choices],
     )
 
 

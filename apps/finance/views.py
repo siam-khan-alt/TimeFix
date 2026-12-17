@@ -285,7 +285,13 @@ def invoice_list(request):
                 | Q(customer__phone__icontains=query)
                 | Q(job__job_number__icontains=query)
             )
-        if status:
+        if status == "overdue":
+            invoices = invoices.filter(
+                status__in=[Invoice.Status.ISSUED, Invoice.Status.PARTIALLY_PAID],
+                balance__gt=0,
+                due_date__lt=timezone.localdate(),
+            )
+        elif status:
             invoices = invoices.filter(status=status)
     paginator = Paginator(invoices, 25)
     page = paginator.get_page(request.GET.get("page"))

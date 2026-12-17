@@ -6,7 +6,9 @@ from django.utils.translation import gettext_lazy as _
 from apps.catalog.models import ServiceCatalogItem, ServiceModule
 from apps.core.models import Employee
 from apps.customers.models import Customer, CustomerAddress
-from apps.jobs.models import Job, JobPart, JobTask
+from apps.jobs.models import Job, JobAttachment, JobPart, JobTask
+from apps.jobs.services.attachments import validate_attachment_file
+from apps.jobs.services.exceptions import WorkflowError
 
 DATETIME_FORMAT = "%Y-%m-%dT%H:%M"
 DATETIME_INPUT_FORMATS = ["%Y-%m-%dT%H:%M", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M"]
@@ -247,6 +249,38 @@ class TaskForm(forms.ModelForm):
         model = JobTask
         fields = ["label", "notes"]
         widgets = {"notes": forms.Textarea(attrs={"rows": 2})}
+
+
+class JobAttachmentForm(forms.ModelForm):
+    class Meta:
+        model = JobAttachment
+        fields = ["kind", "file", "notes"]
+        widgets = {
+            "file": forms.ClearableFileInput(
+                attrs={
+                    "accept": (
+                        ".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
+                    )
+                }
+            ),
+            "notes": forms.TextInput(attrs={"maxlength": 255}),
+        }
+        labels = {
+            "kind": _("Attachment type"),
+            "file": _("File"),
+            "notes": _("Attachment notes"),
+        }
+
+    def clean(self):
+        cleaned = super().clean()
+        uploaded_file = cleaned.get("file")
+        kind = cleaned.get("kind")
+        if uploaded_file and kind:
+            try:
+                validate_attachment_file(uploaded_file, kind)
+            except WorkflowError as error:
+                self.add_error("file", str(error))
+        return cleaned
 
 
 class JobFilterForm(forms.Form):

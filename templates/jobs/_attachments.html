@@ -1,0 +1,28 @@
+{% load i18n %}
+<section class="tf-card" id="job-attachments">
+  <h2>{% translate "Photos and attachments" %}</h2>
+  <p class="tf-muted">{% translate "Private to this job. Images up to 5 MB; PDF receipts up to 10 MB. Maximum 10 files." %}</p>
+  <ul class="tf-part-list">
+    {% for attachment in attachments %}
+    <li>
+      <div>
+        <strong>{{ attachment.get_kind_display }}</strong>
+        <span class="tf-badge tf-badge--info">{{ attachment.original_filename }}</span>
+        <p class="tf-muted">
+          {{ attachment.created_at|date:"d M Y H:i" }}{% if attachment.uploaded_by %} · {{ attachment.uploaded_by.full_name }}{% endif %}{% if attachment.notes %} · {{ attachment.notes }}{% endif %}
+        </p>
+        <p>
+          <a class="tf-button tf-button-ghost tf-button-sm" href="{% url 'jobs:attachment_download' job.pk attachment.pk %}" target="_blank" rel="noopener">{% translate "Open attachment" %}</a>
+        </p>
+      </div>
+    </li>
+    {% empty %}
+    <li class="tf-muted">{% translate "No attachments yet." %}</li>
+    {% endfor %}
+  </ul>
+  <form method="post" action="{% url 'jobs:attachment_add' job.pk %}" enctype="multipart/form-data" class="tf-form tf-form-compact">
+    {% csrf_token %}
+    {% include "components/form.html" with form=attachment_form %}
+    <button type="submit" class="tf-button tf-button-secondary tf-button-sm">{% translate "Upload attachment" %}</button>
+  </form>
+</section>

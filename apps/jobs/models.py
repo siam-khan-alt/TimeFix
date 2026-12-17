@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import uuid
 from datetime import timedelta
+from pathlib import Path
 
 from django.conf import settings
 from django.db import models
@@ -10,6 +12,7 @@ from django.utils.translation import gettext_lazy as _
 from apps.catalog.models import ServiceCatalogItem, ServiceModule
 from apps.core.models import Employee
 from apps.customers.models import Customer, CustomerAddress
+from apps.jobs.storage import private_storage
 
 
 class Job(models.Model):
@@ -330,3 +333,44 @@ class JobPart(models.Model):
             self.actual_unit_price = None
             self.customer_unit_price = None
         super().save(*args, **kwargs)
+
+
+def attachment_upload_to(instance, filename):
+    suffix = Path(filename).suffix.lower()
+    return f"jobs/{instance.job_id}/{uuid.uuid4().hex}{suffix}"
+
+
+class JobAttachment(models.Model):
+    class Kind(models.TextChoices):
+        PHOTO_BEFORE = "photo_before", _("Before photo")
+        PHOTO_AFTER = "photo_after", _("After photo")
+        RECEIPT = "receipt", _("Receipt")
+        OTHER = "other", _("Other")
+
+    job = models.ForeignKey(Job, on_delete=models.CASCADE, related_name="attachments")
+    file = models.FileField(
+        _("file"),
+        upload_to=attachment_upload_to,
+        storage=private_storage,
+    )
+    original_filename = models.CharField(_("original filename"), max_length=255, blank=True)
+    kind = models.CharField(_("kind"), max_length=20, choices=Kind.choices)
+    notes = models.CharField(_("notes"), max_length=255, blank=True)
+    uploaded_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        verbose_name=_("uploaded by"),
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="uploaded_job_attachments",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("job attachment")
+        verbose_name_plural = _("job attachments")
+        ordering = ["created_at", "id"]
+        indexes = [models.Index(fields=["job", "created_at"])]
+
+    def __str__(self):
+        return f"{self.job.job_number}: {self.kind}"

@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Job, JobHistory, JobPart, JobTask
+from .models import Job, JobAttachment, JobHistory, JobPart, JobTask
 
 
 class JobPartInline(admin.TabularInline):
@@ -56,3 +56,19 @@ class JobPartAdmin(admin.ModelAdmin):
     list_display = ("job", "part_name", "quantity", "purchaser")
     list_filter = ("purchaser",)
     search_fields = ("part_name", "job__job_number")
+
+
+@admin.register(JobAttachment)
+class JobAttachmentAdmin(admin.ModelAdmin):
+    list_display = ("job", "kind", "original_filename", "uploaded_by", "created_at")
+    list_filter = ("kind",)
+    readonly_fields = [field.name for field in JobAttachment._meta.fields]
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False

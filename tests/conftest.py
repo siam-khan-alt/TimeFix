@@ -29,6 +29,12 @@ def _english_messages():
     translation.deactivate()
 
 
+@pytest.fixture(autouse=True)
+def _private_media_root(settings, tmp_path):
+    """Keep attachment uploads out of the repository during tests."""
+    settings.PRIVATE_MEDIA_ROOT = tmp_path / "private_media"
+
+
 def aware(day, hour: int = 10, minute: int = 0):
     return timezone.make_aware(datetime.combine(day, time(hour, minute)))
 

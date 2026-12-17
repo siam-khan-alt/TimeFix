@@ -16,6 +16,7 @@ node_modules/
 staticfiles/
 *.egg-info/
 media/
+private_media/
 *.log
 .DS_Store
 

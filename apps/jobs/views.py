@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 from datetime import date, datetime, time, timedelta
+from pathlib import Path
 
 from django.contrib import messages
 from django.core.paginator import Paginator
 from django.db.models import Q
-from django.http import Http404
+from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -17,6 +18,7 @@ from apps.core.models import BusinessSettings
 from apps.core.permissions import is_owner, owner_required, staff_required
 from apps.customers.models import Customer
 from apps.jobs.forms import (
+    JobAttachmentForm,
     JobDetailsForm,
     JobFilterForm,
     JobForm,
@@ -25,9 +27,10 @@ from apps.jobs.forms import (
     StatusActionForm,
     TaskForm,
 )
-from apps.jobs.models import Job, JobTask
+from apps.jobs.models import Job, JobAttachment, JobTask
 from apps.jobs.services import jobs as job_services
 from apps.jobs.services import scheduling
+from apps.jobs.services.attachments import EXTENSION_TYPES, add_attachment
 from apps.jobs.services.exceptions import SchedulingError, WorkflowError
 from apps.jobs.services.lifecycle import job_is_late, transition_job
 from apps.services import registry as service_registry
@@ -325,7 +328,7 @@ def job_detail(request, pk: int):
     return render(request, "jobs/job_detail.html", _job_detail_context(request, job))
 
 
-def _job_detail_context(request, job: Job, *, module_form=None):
+def _job_detail_context(request, job: Job, *, module_form=None, attachment_form=None):
     owner = is_owner(request.user)
     detail_form = JobDetailsForm(
         initial={
@@ -357,6 +360,8 @@ def _job_detail_context(request, job: Job, *, module_form=None):
         "history": job.history.select_related("changed_by").all(),
         "tasks": job.tasks.all(),
         "parts": job.parts.all(),
+        "attachments": job.attachments.select_related("uploaded_by").all(),
+        "attachment_form": attachment_form or JobAttachmentForm(),
         "late": job_is_late(job),
         "today": timezone.localdate(),
         "settings_obj": BusinessSettings.get_solo(),
@@ -370,12 +375,12 @@ def _job_detail_context(request, job: Job, *, module_form=None):
     }
 
 
-def _detail_response(request, job: Job, *, module_form=None):
+def _detail_response(request, job: Job, *, module_form=None, attachment_form=None):
     """Render only the job-detail body for an htmx action."""
     return render(
         request,
         "jobs/_detail_response.html",
-        _job_detail_context(request, job, module_form=module_form),
+        _job_detail_context(request, job, module_form=module_form, attachment_form=attachment_form),
     )
 
 
@@ -554,6 +559,62 @@ def job_status_action(request, pk: int):
     if is_htmx(request):
         return _detail_response(request, job)
     return redirect("jobs:detail", pk=job.pk)
+
+
+@staff_required
+@require_POST
+def job_attachment_add(request, pk: int):
+    job = get_object_or_404(_visible_jobs(request.user), pk=pk)
+    form = JobAttachmentForm(request.POST, request.FILES)
+    attachment_form = form
+    if form.is_valid():
+        try:
+            add_attachment(
+                job,
+                uploaded_file=form.cleaned_data["file"],
+                kind=form.cleaned_data["kind"],
+                notes=form.cleaned_data.get("notes", ""),
+                actor=request.user,
+                request=request,
+            )
+        except WorkflowError as error:
+            form.add_error("file", str(error))
+            messages.error(request, str(error))
+        else:
+            messages.success(request, _("Attachment uploaded."))
+            if is_htmx(request):
+                return _detail_response(request, job)
+            return redirect("jobs:detail", pk=job.pk)
+    else:
+        messages.error(request, _("Could not upload the attachment. Check the file."))
+    if is_htmx(request):
+        return _detail_response(request, job, attachment_form=attachment_form)
+    return render(
+        request,
+        "jobs/job_detail.html",
+        _job_detail_context(request, job, attachment_form=attachment_form),
+    )
+
+
+@staff_required
+@require_GET
+def job_attachment_download(request, pk: int, attachment_pk: int):
+    job = get_object_or_404(_visible_jobs(request.user), pk=pk)
+    attachment = get_object_or_404(JobAttachment, pk=attachment_pk, job=job)
+    if not attachment.file or not attachment.file.storage.exists(attachment.file.name):
+        raise Http404(_("Attachment file is missing."))
+    content_type = EXTENSION_TYPES.get(
+        Path(attachment.file.name).suffix.lower(), "application/octet-stream"
+    )
+    is_image = content_type.startswith("image/")
+    response = FileResponse(
+        attachment.file.open("rb"),
+        content_type=content_type,
+        as_attachment=not is_image,
+        filename=attachment.original_filename or Path(attachment.file.name).name,
+    )
+    response["X-Content-Type-Options"] = "nosniff"
+    return response
 
 
 @staff_required

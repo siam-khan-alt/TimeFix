@@ -77,7 +77,12 @@ def plan_detail(request, pk: int):
     plan = get_object_or_404(
         MaintenancePlan.objects.select_related("customer", "created_by"), pk=pk
     )
-    return render(request, "maintenance/detail.html", {"plan": plan})
+    related_jobs = plan.jobs.order_by("-scheduled_start", "-created_at")[:10]
+    return render(
+        request,
+        "maintenance/detail.html",
+        {"plan": plan, "related_jobs": related_jobs},
+    )
 
 
 @owner_required

@@ -38,7 +38,11 @@ from apps.services import registry as service_registry
 
 def _visible_jobs(user):
     queryset = Job.objects.select_related(
-        "customer", "service_module", "catalog_item", "assigned_technician"
+        "customer",
+        "service_module",
+        "catalog_item",
+        "assigned_technician",
+        "maintenance_plan",
     )
     if is_owner(user):
         return queryset
@@ -264,6 +268,24 @@ def job_create(request):
                     "internal_notes": prefill["internal_notes"],
                 }
             )
+    plan_param = (
+        request.GET.get("maintenance_plan", "").strip()
+        if request.method == "GET"
+        else request.POST.get("maintenance_plan", "").strip()
+    )
+    source_plan_id = int(plan_param) if plan_param.isdigit() else None
+    if request.method == "GET" and source_plan_id is not None and source_quotation_id is None:
+        prefill = hooks.provide("maintenance_plan_prefill", plan_id=source_plan_id)
+        if prefill:
+            initial.update(
+                {
+                    "customer": prefill["customer_id"],
+                    "problem_description": prefill["problem_description"],
+                    "internal_notes": prefill["internal_notes"],
+                }
+            )
+        else:
+            source_plan_id = None
     form = JobForm(data=request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
         cleaned = form.cleaned_data
@@ -308,6 +330,14 @@ def job_create(request):
                     actor=request.user,
                     request=request,
                 )
+            if source_plan_id is not None:
+                hooks.run(
+                    "maintenance_job_created",
+                    plan_id=source_plan_id,
+                    job=job,
+                    actor=request.user,
+                    request=request,
+                )
             messages.success(request, _("Job %(number)s created.") % {"number": job.job_number})
             return redirect("jobs:detail", pk=job.pk)
     return render(
@@ -317,6 +347,7 @@ def job_create(request):
             "form": form,
             "title": _("New job"),
             "source_quotation_id": source_quotation_id,
+            "source_maintenance_plan_id": source_plan_id,
         },
     )
 

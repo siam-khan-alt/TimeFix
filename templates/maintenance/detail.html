@@ -13,7 +13,10 @@
     </div>
     <div class="tf-actions">
       <a class="tf-button tf-button-secondary" href="{% url 'maintenance:list' %}">{% translate "Back" %}</a>
-      <a class="tf-button" href="{% url 'maintenance:edit' plan.pk %}">{% translate "Edit" %}</a>
+      {% if plan.is_active and not plan.is_expired and plan.customer.is_active %}
+      <a class="tf-button" href="{% url 'jobs:create' %}?maintenance_plan={{ plan.pk }}">{% translate "Create job from plan" %}</a>
+      {% endif %}
+      <a class="tf-button tf-button-secondary" href="{% url 'maintenance:edit' plan.pk %}">{% translate "Edit" %}</a>
     </div>
   </div>
 
@@ -54,6 +57,34 @@
     <p>{{ plan.notes|linebreaksbr }}</p>
   </section>
   {% endif %}
+
+  <section class="tf-card">
+    <h2>{% translate "Related jobs" %}</h2>
+    {% if related_jobs %}
+    <div class="tf-table-wrap">
+      <table class="tf-table">
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Job" %}</th>
+            <th scope="col">{% translate "Scheduled start" %}</th>
+            <th scope="col">{% translate "Status" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for job in related_jobs %}
+          <tr>
+            <td><a href="{% url 'jobs:detail' job.pk %}">{{ job.job_number }}</a></td>
+            <td>{{ job.scheduled_start|date:"d M Y H:i"|default:"—" }}</td>
+            <td>{% include "components/status_badge.html" with status=job.status label=job.get_status_display %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="tf-muted">{% translate "No jobs created from this plan yet." %}</p>
+    {% endif %}
+  </section>
 
   <p class="tf-help">{% translate "A plan is a reminder register only. Visits are scheduled as normal jobs after checking capacity, and billing follows the normal invoice and payment rules." %}</p>
 </div>

@@ -154,3 +154,45 @@ def upcoming_plans(*, days: int = 30, limit: int = 10) -> list[MaintenancePlan]:
         .order_by(F("next_visit_date").asc(nulls_last=True), "end_date", "id")
     )
     return list(queryset[:limit])
+
+
+@transaction.atomic
+def maintenance_plan_prefill(plan_id: int) -> dict | None:
+    """Read-only job-form prefill values derived from an active plan."""
+    plan = MaintenancePlan.objects.select_related("customer").filter(pk=plan_id).first()
+    if plan is None or not plan.is_active or plan.is_expired:
+        return None
+    internal_note = str(_("Copied from maintenance plan %(title)s.") % {"title": plan.title})
+    if plan.notes.strip():
+        internal_note = f"{internal_note}\n\n{plan.notes.strip()}"
+    return {
+        "plan_id": plan.pk,
+        "title": plan.title,
+        "customer_id": plan.customer_id,
+        "problem_description": str(
+            _("Preventive maintenance visit: %(plan)s") % {"plan": plan.title}
+        ),
+        "internal_notes": internal_note,
+    }
+
+
+@transaction.atomic
+def link_maintenance_plan_to_job(plan_id: int, job, *, actor=None, request=None) -> None:
+    """Link a job created from a plan prefill; no plan dates change automatically."""
+    plan = MaintenancePlan.objects.select_for_update().filter(pk=plan_id).first()
+    if plan is None or plan.customer_id != job.customer_id or not plan.is_active or plan.is_expired:
+        return
+    if job.maintenance_plan_id == plan.pk:
+        return
+    before = {"maintenance_plan_id": job.maintenance_plan_id}
+    job.maintenance_plan = plan
+    job.save(update_fields=["maintenance_plan", "updated_at"])
+    record_audit(
+        action=AuditLog.Action.UPDATE,
+        entity_type="jobs.Job",
+        entity_id=job.pk,
+        actor=actor,
+        before=before,
+        after={"maintenance_plan_id": plan.pk},
+        request=request,
+    )

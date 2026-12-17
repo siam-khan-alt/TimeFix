@@ -81,6 +81,14 @@ class Job(models.Model):
         on_delete=models.PROTECT,
         related_name="jobs",
     )
+    maintenance_plan = models.ForeignKey(
+        "maintenance.MaintenancePlan",
+        verbose_name=_("maintenance plan"),
+        null=True,
+        blank=True,
+        on_delete=models.PROTECT,
+        related_name="jobs",
+    )
     problem_description = models.TextField(_("problem description"))
     source = models.CharField(
         _("source"), max_length=20, choices=Source.choices, default=Source.PHONE

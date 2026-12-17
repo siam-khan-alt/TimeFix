@@ -55,6 +55,16 @@
         <dd>{{ job.assigned_technician.full_name|default:"—" }}</dd>
         <dt>{% translate "Module" %}</dt>
         <dd>{{ job.service_module.name }}{% if job.catalog_item %} · {{ job.catalog_item.name }}{% endif %}</dd>
+        {% if job.maintenance_plan %}
+        <dt>{% translate "Maintenance plan" %}</dt>
+        <dd>
+          {% if is_owner %}
+          <a href="{% url 'maintenance:detail' job.maintenance_plan.pk %}">{{ job.maintenance_plan.title }}</a>
+          {% else %}
+          {{ job.maintenance_plan.title }}
+          {% endif %}
+        </dd>
+        {% endif %}
         <dt>{% translate "Reschedules" %}</dt>
         <dd>{{ job.reschedule_count }}</dd>
       </dl>

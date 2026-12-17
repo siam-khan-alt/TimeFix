@@ -250,3 +250,119 @@ def test_anonymous_users_are_redirected_from_maintenance_plans(client):
     response = client.get(reverse("maintenance:list"))
     assert response.status_code == 302
     assert reverse("login") in response["Location"]
+
+
+def test_plan_detail_offers_prefilled_job_and_links_after_save(
+    owner_client, owner, customer, address, service_module
+):
+    today = timezone.localdate()
+    next_visit = today + timedelta(days=5)
+    plan = create_plan(
+        customer=customer,
+        title="AC yearly plan",
+        start_date=today - timedelta(days=10),
+        end_date=today + timedelta(days=365),
+        next_visit_date=next_visit,
+        notes="Clean both units.",
+        actor=owner,
+    )
+
+    detail = owner_client.get(reverse("maintenance:detail", args=[plan.pk]))
+    assert detail.status_code == 200
+    body = detail.content.decode()
+    assert "Create job from plan" in body
+    assert "No jobs created from this plan yet." in body
+
+    create_url = reverse("jobs:create")
+    prefill = owner_client.get(create_url, {"maintenance_plan": plan.pk})
+    assert prefill.status_code == 200
+    form = prefill.context["form"]
+    assert form.initial["customer"] == customer.pk
+    assert "AC yearly plan" in form.initial["problem_description"]
+    assert "AC yearly plan" in form.initial["internal_notes"]
+    assert "Clean both units." in form.initial["internal_notes"]
+    assert prefill.context["source_maintenance_plan_id"] == plan.pk
+    assert "Customer and plan details were copied." in prefill.content.decode()
+
+    from .conftest import tomorrow
+
+    payload = {
+        "maintenance_plan": str(plan.pk),
+        "customer": str(customer.pk),
+        "service_module": str(service_module.pk),
+        "problem_description": form.initial["problem_description"],
+        "source": Job.Source.PHONE,
+        "priority": Job.Priority.NORMAL,
+        "scheduled_start": tomorrow(10).strftime("%Y-%m-%dT%H:%M"),
+        "estimated_duration_minutes": "120",
+        "status": Job.Status.CONFIRMED,
+        "labor_charge": "0.00",
+        "other_charge": "0.00",
+        "discount_amount": "0.00",
+        "internal_notes": form.initial["internal_notes"],
+    }
+    response = owner_client.post(create_url, payload)
+    assert response.status_code == 302
+    job = Job.objects.get()
+    assert job.maintenance_plan_id == plan.pk
+    assert AuditLog.objects.filter(
+        action=AuditLog.Action.UPDATE,
+        entity_type="jobs.Job",
+        entity_id=str(job.pk),
+    ).exists()
+
+    plan.refresh_from_db()
+    assert plan.next_visit_date == next_visit
+
+    detail = owner_client.get(reverse("maintenance:detail", args=[plan.pk]))
+    assert job.job_number in detail.content.decode()
+    job_detail = owner_client.get(reverse("jobs:detail", args=[job.pk]))
+    assert "AC yearly plan" in job_detail.content.decode()
+
+
+def test_inactive_or_expired_plan_cannot_prefill_or_link_job(
+    owner_client, owner, customer, address, service_module
+):
+    today = timezone.localdate()
+    inactive = create_plan(
+        customer=customer,
+        title="Paused plan",
+        start_date=today,
+        end_date=today + timedelta(days=100),
+        is_active=False,
+        actor=owner,
+    )
+    expired = create_plan(
+        customer=customer,
+        title="Expired plan",
+        start_date=today - timedelta(days=400),
+        end_date=today - timedelta(days=1),
+        actor=owner,
+    )
+    create_url = reverse("jobs:create")
+    for plan in (inactive, expired):
+        detail = owner_client.get(reverse("maintenance:detail", args=[plan.pk]))
+        assert "Create job from plan" not in detail.content.decode()
+        prefill = owner_client.get(create_url, {"maintenance_plan": plan.pk})
+        assert prefill.context["source_maintenance_plan_id"] is None
+        assert "customer" not in prefill.context["form"].initial
+
+    from .conftest import tomorrow
+
+    payload = {
+        "maintenance_plan": str(inactive.pk),
+        "customer": str(customer.pk),
+        "service_module": str(service_module.pk),
+        "problem_description": "Manual job",
+        "source": Job.Source.PHONE,
+        "priority": Job.Priority.NORMAL,
+        "scheduled_start": tomorrow(10).strftime("%Y-%m-%dT%H:%M"),
+        "estimated_duration_minutes": "120",
+        "status": Job.Status.CONFIRMED,
+        "labor_charge": "0.00",
+        "other_charge": "0.00",
+        "discount_amount": "0.00",
+    }
+    response = owner_client.post(create_url, payload)
+    assert response.status_code == 302, response.context["form"].errors
+    assert Job.objects.get().maintenance_plan_id is None

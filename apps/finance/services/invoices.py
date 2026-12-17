@@ -52,6 +52,22 @@ def customer_outstanding(customer) -> Decimal:
     return money(total)
 
 
+def dashboard_finance_attention(*, limit: int = 5) -> dict:
+    """Overdue open invoices for the owner dashboard's attention list."""
+    today = timezone.localdate()
+    open_overdue = Invoice.objects.filter(
+        status__in=BILLED_STATUSES,
+        balance__gt=0,
+        due_date__lt=today,
+    )
+    return {
+        "overdue_invoices": list(
+            open_overdue.select_related("customer").order_by("due_date", "id")[:limit]
+        ),
+        "overdue_invoice_count": open_overdue.count(),
+    }
+
+
 def _net_paid(invoice: Invoice) -> Decimal:
     totals = invoice.payments.aggregate(
         payments=Coalesce(

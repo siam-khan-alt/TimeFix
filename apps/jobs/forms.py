@@ -277,6 +277,20 @@ class JobFilterForm(forms.Form):
     module = forms.ModelChoiceField(
         required=False, queryset=ServiceModule.objects.all(), label=_("Module")
     )
-    technician = forms.ModelChoiceField(
-        required=False, queryset=Employee.objects.all(), label=_("Technician")
+    priority = forms.ChoiceField(
+        required=False,
+        label=_("Priority"),
+        choices=[("", _("All priorities")), *Job.Priority.choices],
     )
+    technician = forms.ChoiceField(required=False, label=_("Technician"))
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["technician"].choices = [
+            ("", _("All technicians")),
+            ("unassigned", _("Unassigned")),
+            *[
+                (str(employee.pk), employee.full_name)
+                for employee in Employee.objects.order_by("full_name")
+            ],
+        ]

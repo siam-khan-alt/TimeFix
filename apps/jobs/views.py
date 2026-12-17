@@ -80,11 +80,14 @@ def dashboard(request):
     )[:5]
     completed_today = sum(1 for job in day_jobs if job.status == Job.Status.COMPLETED)
     attention_data = hooks.provide("dashboard_attention") or {}
+    owner = is_owner(request.user)
+    finance_attention = hooks.provide("dashboard_finance_attention") if owner else None
     return render(
         request,
         "jobs/dashboard.html",
         {
             "attention_data": attention_data,
+            "finance_attention": finance_attention,
             "settings_obj": settings_obj,
             "today": today,
             "jobs": day_jobs,
@@ -114,6 +117,7 @@ def job_list(request):
         date_filter = form.cleaned_data.get("date")
         status = form.cleaned_data.get("status")
         module = form.cleaned_data.get("module")
+        priority = form.cleaned_data.get("priority")
         technician = form.cleaned_data.get("technician")
         if q:
             jobs = jobs.filter(
@@ -150,8 +154,12 @@ def job_list(request):
             jobs = jobs.filter(status=status)
         if module:
             jobs = jobs.filter(service_module=module)
-        if technician:
-            jobs = jobs.filter(assigned_technician=technician)
+        if priority:
+            jobs = jobs.filter(priority=priority)
+        if technician == "unassigned":
+            jobs = jobs.filter(assigned_technician__isnull=True)
+        elif technician:
+            jobs = jobs.filter(assigned_technician_id=technician)
     paginator = Paginator(jobs.order_by("-scheduled_start", "-created_at"), 25)
     page = paginator.get_page(request.GET.get("page"))
     query = request.GET.copy()
@@ -317,6 +325,7 @@ def _job_detail_context(request, job: Job, *, module_form=None):
         "tasks": job.tasks.all(),
         "parts": job.parts.all(),
         "late": job_is_late(job),
+        "today": timezone.localdate(),
         "settings_obj": BusinessSettings.get_solo(),
         "module_config": module_config,
         "module_extension": module_extension,

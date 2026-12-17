@@ -321,6 +321,40 @@
     </div>
   </section>
 
+  <section class="tf-card">
+    <div class="tf-card-head">
+      <h2>{% translate "Equipment service due" %}</h2>
+      <span class="tf-muted">{% translate "Next 30 days" %}</span>
+    </div>
+    <div class="tf-table-wrap">
+      <table class="tf-table">
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Equipment" %}</th>
+            <th scope="col">{% translate "Assigned to" %}</th>
+            <th scope="col">{% translate "Next due" %}</th>
+            <th scope="col">{% translate "Status" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in data.equipment_due %}
+          <tr>
+            <td><a href="{% url 'equipment:detail' item.pk %}">{{ item.code }} · {{ item.name }}</a></td>
+            <td>{{ item.assigned_employee.full_name|default:"—" }}</td>
+            <td>{{ item.next_due|date:"d M Y" }}</td>
+            <td>
+              {% if item.next_due < today %}<span class="tf-badge tf-badge--danger">{% translate "Overdue" %}</span>
+              {% else %}<span class="tf-badge tf-badge--warning">{% translate "Due soon" %}</span>{% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4" class="tf-empty-cell">{% translate "No equipment service is due in the next 30 days." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <p class="tf-help">
     {% translate "Every figure comes from invoice, payment, expense and job rows. Customer-purchased parts are excluded from revenue and cost. CSV exports are audited." %}
   </p>

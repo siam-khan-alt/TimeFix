@@ -111,6 +111,7 @@ def overview(request):
             "end": end,
             "form": form,
             "data": data,
+            "today": timezone.localdate(),
         },
     )
 

@@ -13,6 +13,7 @@ class FinanceConfig(AppConfig):
         from apps.core import hooks
         from apps.finance.services.invoices import (
             customer_outstanding,
+            dashboard_finance_attention,
             generate_draft_invoice,
             job_payment_status,
         )
@@ -20,6 +21,7 @@ class FinanceConfig(AppConfig):
         hooks.register("job_completed", generate_draft_invoice)
         hooks.register("job_payment_status", job_payment_status)
         hooks.register("customer_outstanding", customer_outstanding)
+        hooks.register("dashboard_finance_attention", dashboard_finance_attention)
 
         def job_invoice(job):
             from apps.finance.models import Invoice

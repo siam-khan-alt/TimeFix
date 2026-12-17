@@ -7,7 +7,10 @@ Expense (the register row is operational history).
 
 from __future__ import annotations
 
+from datetime import timedelta
+
 from django.db import transaction
+from django.db.models import OuterRef, Subquery
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -216,6 +219,23 @@ def record_maintenance(
             request=request,
         )
     return record
+
+
+def maintenance_due(*, days: int = 30, limit: int = 10):
+    """Equipment whose latest maintenance record sets a due date within ``days``."""
+    today = timezone.localdate()
+    cutoff = today + timedelta(days=days)
+    latest = EquipmentMaintenance.objects.filter(equipment=OuterRef("pk")).order_by(
+        "-performed_on", "-id"
+    )
+    queryset = (
+        Equipment.objects.exclude(status=Equipment.Status.RETIRED)
+        .annotate(next_due=Subquery(latest.values("next_due_date")[:1]))
+        .filter(next_due__isnull=False, next_due__lte=cutoff)
+        .select_related("assigned_employee")
+        .order_by("next_due", "code")
+    )
+    return list(queryset[:limit])
 
 
 def equipment_summary() -> dict[str, int]:

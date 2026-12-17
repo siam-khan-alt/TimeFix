@@ -472,6 +472,13 @@ def warranties_expiring(*, days: int = 30, limit: int = 10) -> list[Job]:
     )
 
 
+def equipment_maintenance_due(*, days: int = 30, limit: int = 10):
+    """Equipment service due soon or overdue, from the latest maintenance row."""
+    from apps.equipment.services import maintenance_due
+
+    return maintenance_due(days=days, limit=limit)
+
+
 def report_data(start: date, end: date) -> dict:
     """Everything the overview page needs, computed once per request."""
     return {
@@ -488,4 +495,5 @@ def report_data(start: date, end: date) -> dict:
         "repair_time": repair_time_stats(start, end),
         "aging": receivable_aging(),
         "warranties_expiring": warranties_expiring(),
+        "equipment_due": equipment_maintenance_due(),
     }

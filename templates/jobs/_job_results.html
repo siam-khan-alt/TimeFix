@@ -19,7 +19,10 @@
       <tbody>
         {% for job in page_obj %}
         <tr>
-          <td><a href="{% url 'jobs:detail' job.pk %}">{{ job.job_number }}</a></td>
+          <td>
+            <a href="{% url 'jobs:detail' job.pk %}">{{ job.job_number }}</a>
+            {% if job.priority == 'urgent' %}<span class="tf-badge tf-badge--warning">{% translate "Urgent" %}</span>{% endif %}
+          </td>
           <td>{% if job.scheduled_start %}{{ job.scheduled_start|date:"d M Y H:i" }}{% else %}—{% endif %}</td>
           <td>{{ job.customer.name }}<br><span class="tf-muted">{{ job.customer.phone }}</span></td>
           <td>{{ job.service_module.name }}</td>
@@ -38,7 +41,10 @@
     <a class="tf-card tf-job-card" href="{% url 'jobs:detail' job.pk %}">
       <div class="tf-card-head">
         <strong>{{ job.job_number }}</strong>
-        {% include "components/status_badge.html" with status=job.status label=job.get_status_display %}
+        <span>
+          {% if job.priority == 'urgent' %}<span class="tf-badge tf-badge--warning">{% translate "Urgent" %}</span>{% endif %}
+          {% include "components/status_badge.html" with status=job.status label=job.get_status_display %}
+        </span>
       </div>
       <p class="tf-job-card-time">{% if job.scheduled_start %}{{ job.scheduled_start|date:"d M Y H:i" }}{% else %}{% translate "Unscheduled" %}{% endif %}</p>
       <p>{{ job.customer.name }} · {{ job.customer.phone }}</p>

@@ -11,6 +11,7 @@
       <h1>{{ job.job_number }} · {{ job.customer.name }}</h1>
       <p class="tf-muted">
         {% include "components/status_badge.html" with status=job.status label=job.get_status_display %}
+        {% if job.priority == 'urgent' %}<span class="tf-badge tf-badge--danger">{% translate "Urgent" %}</span>{% endif %}
         {% if job.is_warranty %}<span class="tf-badge tf-badge--confirmed">{% translate "Warranty" %}</span>{% endif %}
         {% if job.schedule_override %}<span class="tf-badge tf-badge--warning">{% translate "Override" %}</span>{% endif %}
         {% if late %}<span class="tf-badge tf-badge--danger">{% translate "Delayed" %}</span>{% endif %}
@@ -138,14 +139,30 @@
   </section>
   {% endif %}
 
-  {% if job.is_warranty and job.warranty_of_job %}
+  {% if job.warranty_ends_on or job.warranty_days or job.is_warranty and job.warranty_of_job %}
   <section class="tf-card">
     <h2>{% translate "Warranty" %}</h2>
+    {% if job.is_warranty and job.warranty_of_job %}
     <p>
       {% translate "Original job" %}: <a href="{% url 'jobs:detail' job.warranty_of_job.pk %}">{{ job.warranty_of_job.job_number }}</a>
-      {% if job.warranty_days %}· {{ job.warranty_days }} {% translate "days" %}{% endif %}
-      {% if job.warranty_ends_on %}· {% translate "ends" %} {{ job.warranty_ends_on|date:"d M Y" }}{% endif %}
+      {% if job.warranty_of_job.warranty_ends_on %}· {% translate "original warranty ends" %} {{ job.warranty_of_job.warranty_ends_on|date:"d M Y" }}{% endif %}
     </p>
+    {% endif %}
+    {% if job.warranty_days or job.warranty_ends_on %}
+    <p>
+      {% if job.warranty_days %}{{ job.warranty_days }} {% translate "days" %}{% endif %}
+      {% if job.warranty_ends_on %}
+        · {% translate "ends" %} {{ job.warranty_ends_on|date:"d M Y" }}
+        {% if job.warranty_ends_on < today %}
+        <span class="tf-badge tf-badge--danger">{% translate "Expired" %}</span>
+        {% else %}
+        <span class="tf-badge tf-badge--confirmed">{% translate "Active" %}</span>
+        {% endif %}
+      {% elif job.status != "completed" %}
+        · {% translate "Starts when the job is completed" %}
+      {% endif %}
+    </p>
+    {% endif %}
   </section>
   {% endif %}
 

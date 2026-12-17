@@ -39,7 +39,9 @@
       <h2>{% translate "Next job" %}</h2>
       {% include "components/status_badge.html" with status=next_job.status label=next_job.get_status_display %}
     </div>
-    <p class="tf-next-time">{{ next_job.scheduled_start|date:"H:i" }} · {{ next_job.customer.name }}</p>
+    <p class="tf-next-time">{{ next_job.scheduled_start|date:"H:i" }} · {{ next_job.customer.name }}
+      {% if next_job.priority == 'urgent' %}<span class="tf-badge tf-badge--danger">{% translate "Urgent" %}</span>{% endif %}
+    </p>
     <p class="tf-muted">{{ next_job.address_snapshot }}</p>
     <p class="tf-muted">
       {{ next_job.service_module.name }}
@@ -65,6 +67,7 @@
         </div>
         <div class="tf-timeline-body">
           <a href="{% url 'jobs:detail' job.pk %}" class="tf-timeline-title">{{ job.job_number }} · {{ job.customer.name }}</a>
+          {% if job.priority == 'urgent' %}<span class="tf-badge tf-badge--warning">{% translate "Urgent" %}</span>{% endif %}
           <p class="tf-muted">{{ job.service_module.name }} · {{ job.estimated_duration_minutes }} {% translate "min" %}{% if job.assigned_technician %} · {{ job.assigned_technician.full_name }}{% endif %}</p>
         </div>
         {% include "components/status_badge.html" with status=job.status label=job.get_status_display %}
@@ -110,12 +113,21 @@
           <a href="{% url 'followups:complaint_detail' complaint.pk %}">{{ complaint.customer.name }} · {{ complaint.get_severity_display }}</a>
         </li>
         {% endfor %}
+        {% for invoice in finance_attention.overdue_invoices %}
+        <li>
+          <span class="tf-badge tf-badge--danger">{% translate "Invoice overdue" %}</span>
+          <a href="{% url 'finance:invoice_detail' invoice.pk %}">{{ invoice.number }} · {{ invoice.customer.name }} · ৳ {{ invoice.balance }}</a>
+        </li>
+        {% endfor %}
       </ul>
-      {% if attention_data.overdue_follow_up_count or attention_data.due_today_follow_up_count or attention_data.open_complaint_count %}
+      {% if attention_data.overdue_follow_up_count or attention_data.due_today_follow_up_count or attention_data.open_complaint_count or finance_attention.overdue_invoice_count %}
       <p class="tf-muted">
         {% translate "Follow-ups overdue" %}: {{ attention_data.overdue_follow_up_count }}
         · {% translate "due today" %}: {{ attention_data.due_today_follow_up_count }}
         · {% translate "open complaints" %}: {{ attention_data.open_complaint_count }}
+        {% if finance_attention.overdue_invoice_count %}
+        · {% translate "overdue invoices" %}: {{ finance_attention.overdue_invoice_count }}
+        {% endif %}
       </p>
       {% endif %}
     </section>

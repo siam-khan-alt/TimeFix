@@ -1246,6 +1246,37 @@ BENGALI: dict[str, str] = {
     "Customer, charges and notes were copied from the quotation. Choose the service module and schedule; the quotation is linked after saving.": (
         "গ্রাহক, চার্জ ও নোট কোটেশন থেকে অনুলিপি করা হয়েছে। সেবা মডিউল ও সময়সূচি নির্বাচন করুন; সংরক্ষণের পর কোটেশন লিংক হবে।"
     ),
+    # Job attachments.
+    "Before photo": "কাজের আগের ছবি",
+    "After photo": "কাজের পরের ছবি",
+    "file": "ফাইল",
+    "original filename": "মূল ফাইলের নাম",
+    "uploaded by": "আপলোড করেছেন",
+    "job attachment": "কাজের সংযুক্তি",
+    "job attachments": "কাজের সংযুক্তিসমূহ",
+    "Attachment type": "সংযুক্তির ধরন",
+    "File": "ফাইল",
+    "Attachment notes": "সংযুক্তির নোট",
+    "Choose an attachment type.": "সংযুক্তির ধরন নির্বাচন করুন।",
+    "Choose a file to upload.": "আপলোড করার জন্য একটি ফাইল নির্বাচন করুন।",
+    "Only JPEG, PNG, WebP or PDF files can be attached.": "শুধু JPEG, PNG, WebP বা PDF ফাইল সংযুক্ত করা যায়।",
+    "The file extension does not match the file contents.": "ফাইলের এক্সটেনশন ও ভেতরের তথ্য মিলছে না।",
+    "The file type does not match the file contents.": "ফাইলের ধরন ও ভেতরের তথ্য মিলছে না।",
+    "PDF files can only be attached as receipts.": "PDF ফাইল শুধু রসিদ হিসেবে সংযুক্ত করা যায়।",
+    "The uploaded file is empty.": "আপলোড করা ফাইলটি খালি।",
+    "PDF receipts must be 10 MB or smaller.": "PDF রসিদ ১০ মেগাবাইট বা তার কম হতে হবে।",
+    "Images must be 5 MB or smaller.": "ছবি ৫ মেগাবাইট বা তার কম হতে হবে।",
+    "A job can have at most 10 attachments.": "একটি কাজে সর্বোচ্চ ১০টি সংযুক্তি রাখা যায়।",
+    "Attachment uploaded.": "সংযুক্তি আপলোড হয়েছে।",
+    "Could not upload the attachment. Check the file.": "সংযুক্তি আপলোড করা যায়নি। ফাইলটি যাচাই করুন।",
+    "Attachment file is missing.": "সংযুক্তির ফাইলটি পাওয়া যায়নি।",
+    "Photos and attachments": "ছবি ও সংযুক্তি",
+    "Private to this job. Images up to 5 MB; PDF receipts up to 10 MB. Maximum 10 files.": (
+        "এই কাজের জন্য ব্যক্তিগত। ছবি সর্বোচ্চ ৫ মেগাবাইট; PDF রসিদ সর্বোচ্চ ১০ মেগাবাইট। সর্বোচ্চ ১০টি ফাইল।"
+    ),
+    "Open attachment": "সংযুক্তি খুলুন",
+    "No attachments yet.": "এখনো কোনো সংযুক্তি নেই।",
+    "Upload attachment": "সংযুক্তি আপলোড করুন",
 }
 
 

@@ -30,6 +30,9 @@ msgstr "নিশ্চিত কাজের জন্য নির্ধার
 msgid "A contact summary is required."
 msgstr "যোগাযোগের সারসংক্ষেপ আবশ্যক।"
 
+msgid "A job can have at most 10 attachments."
+msgstr "একটি কাজে সর্বোচ্চ ১০টি সংযুক্তি রাখা যায়।"
+
 msgid "A job cannot cross midnight."
 msgstr "কাজ মধ্যরাত ছাড়িয়ে যেতে পারে না।"
 
@@ -119,6 +122,9 @@ msgstr "ঠিকানা হালনাগাদ হয়েছে।"
 
 msgid "Addresses"
 msgstr "ঠিকানাগুলো"
+
+msgid "After photo"
+msgstr "কাজের পরের ছবি"
 
 msgid "Air Conditioning"
 msgstr "এয়ার কন্ডিশনিং"
@@ -234,6 +240,18 @@ msgstr "বরাদ্দ"
 msgid "Assignment changed"
 msgstr "নির্ধারণ পরিবর্তিত"
 
+msgid "Attachment file is missing."
+msgstr "সংযুক্তির ফাইলটি পাওয়া যায়নি।"
+
+msgid "Attachment notes"
+msgstr "সংযুক্তির নোট"
+
+msgid "Attachment type"
+msgstr "সংযুক্তির ধরন"
+
+msgid "Attachment uploaded."
+msgstr "সংযুক্তি আপলোড হয়েছে।"
+
 msgid "Audit log"
 msgstr "অডিট লগ"
 
@@ -269,6 +287,9 @@ msgstr "ব্যালেন্স"
 
 msgid "Bank"
 msgstr "ব্যাংক"
+
+msgid "Before photo"
+msgstr "কাজের আগের ছবি"
 
 msgid "Bengali"
 msgstr "বাংলা"
@@ -381,8 +402,14 @@ msgstr "উপরের তালিকা দেখুন। ভিন্ন �
 msgid "Checklist"
 msgstr "চেকলিস্ট"
 
+msgid "Choose a file to upload."
+msgstr "আপলোড করার জন্য একটি ফাইল নির্বাচন করুন।"
+
 msgid "Choose a job before recording feedback."
 msgstr "মতামত রেকর্ড করার আগে একটি কাজ বেছে নিন।"
+
+msgid "Choose an attachment type."
+msgstr "সংযুক্তির ধরন নির্বাচন করুন।"
 
 msgid "Choose an employee or mark the equipment available."
 msgstr "একজন কর্মচারী বেছে নিন অথবা যন্ত্রপাতি উপলব্ধ হিসেবে চিহ্নিত করুন।"
@@ -521,6 +548,9 @@ msgstr "চেকলিস্ট আইটেম যোগ করা যায�
 
 msgid "Could not add the part. Check the values."
 msgstr "যন্ত্রাংশ যোগ করা যায়নি। তথ্য দেখুন।"
+
+msgid "Could not upload the attachment. Check the file."
+msgstr "সংযুক্তি আপলোড করা যায়নি। ফাইলটি যাচাই করুন।"
 
 msgid "Counts show scheduled jobs against the daily job limit. Cancelled and no-show jobs are hidden."
 msgstr "গণনায় দৈনিক কাজের সীমার বিপরীতে নির্ধারিত কাজ দেখায়। বাতিল ও অনুপস্থিত কাজ লুকানো থাকে।"
@@ -912,6 +942,9 @@ msgstr "মতামত রেকর্ডের তারিখ"
 msgid "Feedback recorded."
 msgstr "মতামত রেকর্ড হয়েছে।"
 
+msgid "File"
+msgstr "ফাইল"
+
 msgid "Fill demo credentials"
 msgstr "ডেমো তথ্য বসান"
 
@@ -1001,6 +1034,9 @@ msgstr "আমি বুঝেছি একই ধরনের গ্রাহ�
 
 msgid "IP address"
 msgstr "আইপি ঠিকানা"
+
+msgid "Images must be 5 MB or smaller."
+msgstr "ছবি ৫ মেগাবাইট বা তার কম হতে হবে।"
 
 msgid "Important dates"
 msgstr "গুরুত্বপূর্ণ তারিখ"
@@ -1371,6 +1407,9 @@ msgstr "না"
 msgid "No addresses yet. Add one to schedule jobs."
 msgstr "এখনো কোনো ঠিকানা নেই। কাজ নির্ধারণ করতে একটি যোগ করুন।"
 
+msgid "No attachments yet."
+msgstr "এখনো কোনো সংযুক্তি নেই।"
+
 msgid "No audit entries yet."
 msgstr "এখনো কোনো অডিট এন্ট্রি নেই।"
 
@@ -1524,6 +1563,9 @@ msgstr "সময়মতো পৌঁছানো"
 msgid "On-time rate"
 msgstr "সময়ানুবর্তিতা হার"
 
+msgid "Only JPEG, PNG, WebP or PDF files can be attached."
+msgstr "শুধু JPEG, PNG, WebP বা PDF ফাইল সংযুক্ত করা যায়।"
+
 msgid "Only a draft invoice can be edited."
 msgstr "শুধুমাত্র খসড়া চালান সম্পাদনা করা যায়।"
 
@@ -1547,6 +1589,9 @@ msgstr "খুলুন"
 
 msgid "Open administration"
 msgstr "প্রশাসন খুলুন"
+
+msgid "Open attachment"
+msgstr "সংযুক্তি খুলুন"
 
 msgid "Open complaints"
 msgstr "খোলা অভিযোগ"
@@ -1638,6 +1683,12 @@ msgstr "মালিকের সংশোধনের কারণ (সময�
 msgid "Owner override"
 msgstr "মালিকের অনুমোদন"
 
+msgid "PDF files can only be attached as receipts."
+msgstr "PDF ফাইল শুধু রসিদ হিসেবে সংযুক্ত করা যায়।"
+
+msgid "PDF receipts must be 10 MB or smaller."
+msgstr "PDF রসিদ ১০ মেগাবাইট বা তার কম হতে হবে।"
+
 msgid "Page not found"
 msgstr "পৃষ্ঠা পাওয়া যায়নি"
 
@@ -1722,6 +1773,9 @@ msgstr "মোবাইল"
 msgid "Phone number"
 msgstr "মোবাইল নম্বর"
 
+msgid "Photos and attachments"
+msgstr "ছবি ও সংযুক্তি"
+
 msgid "Pipe material"
 msgstr "পাইপের উপাদান"
 
@@ -1796,6 +1850,9 @@ msgstr "প্রধান"
 
 msgid "Priority"
 msgstr "গুরুত্ব"
+
+msgid "Private to this job. Images up to 5 MB; PDF receipts up to 10 MB. Maximum 10 files."
+msgstr "এই কাজের জন্য ব্যক্তিগত। ছবি সর্বোচ্চ ৫ মেগাবাইট; PDF রসিদ সর্বোচ্চ ১০ মেগাবাইট। সর্বোচ্চ ১০টি ফাইল।"
 
 msgid "Problem"
 msgstr "সমস্যা"
@@ -2298,6 +2355,12 @@ msgstr "দৈনিক কাজের সীমা পূর্ণ। শু�
 msgid "The end date cannot be before the start date."
 msgstr "শেষ তারিখ শুরুর তারিখের আগে হতে পারে না।"
 
+msgid "The file extension does not match the file contents."
+msgstr "ফাইলের এক্সটেনশন ও ভেতরের তথ্য মিলছে না।"
+
+msgid "The file type does not match the file contents."
+msgstr "ফাইলের ধরন ও ভেতরের তথ্য মিলছে না।"
+
 msgid "The original job must be completed before a warranty visit."
 msgstr "ওয়ারেন্টি ভিজিটের আগে মূল কাজ সম্পন্ন হতে হবে।"
 
@@ -2336,6 +2399,9 @@ msgstr "এই টেকনিশিয়ানকে নতুন কাজ �
 
 msgid "The two passwords do not match."
 msgstr "দুটি পাসওয়ার্ড মিলছে না।"
+
+msgid "The uploaded file is empty."
+msgstr "আপলোড করা ফাইলটি খালি।"
 
 msgid "The warranty job belongs to a different customer."
 msgstr "ওয়ারেন্টির কাজটি অন্য গ্রাহকের।"
@@ -2501,6 +2567,9 @@ msgstr "অবস্থা হালনাগাদ"
 
 msgid "Updated"
 msgstr "হালনাগাদ"
+
+msgid "Upload attachment"
+msgstr "সংযুক্তি আপলোড করুন"
 
 msgid "Urgent"
 msgstr "জরুরি"
@@ -2976,6 +3045,9 @@ msgstr "খরচ"
 msgid "feedback"
 msgstr "মতামত"
 
+msgid "file"
+msgstr "ফাইল"
+
 msgid "follow-up"
 msgstr "ফলো-আপ"
 
@@ -3032,6 +3104,12 @@ msgstr "সমস্যার ধরন"
 
 msgid "job"
 msgstr "কাজ"
+
+msgid "job attachment"
+msgstr "কাজের সংযুক্তি"
+
+msgid "job attachments"
+msgstr "কাজের সংযুক্তিসমূহ"
 
 msgid "job history"
 msgstr "কাজের ইতিহাস"
@@ -3125,6 +3203,9 @@ msgstr "খোলা অভিযোগ"
 
 msgid "opened at"
 msgstr "খোলার সময়"
+
+msgid "original filename"
+msgstr "মূল ফাইলের নাম"
 
 msgid "original warranty ends"
 msgstr "মূল ওয়ারেন্টি শেষ"
@@ -3347,6 +3428,9 @@ msgstr "ইউনিটের ধরন"
 
 msgid "unresolved"
 msgstr "অমীমাংসিত"
+
+msgid "uploaded by"
+msgstr "আপলোড করেছেন"
 
 msgid "user"
 msgstr "ব্যবহারকারী"

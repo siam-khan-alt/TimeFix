@@ -62,6 +62,16 @@
       <h2>{% translate "Receivables" %}</h2>
       <p class="text-2xl font-semibold">৳ {{ data.summary.receivables }}</p>
     </section>
+    <section class="tf-card">
+      <h2>{% translate "Callback rate" %}</h2>
+      <p class="text-2xl font-semibold">{{ data.callbacks.rate }}%</p>
+      <p class="tf-muted">{{ data.callbacks.warranty_visits }} / {{ data.callbacks.completed }} {% translate "completed jobs were warranty visits" %}</p>
+    </section>
+    <section class="tf-card">
+      <h2>{% translate "Average repair time" %}</h2>
+      <p class="text-2xl font-semibold">{{ data.repair_time.average_minutes }} {% translate "min" %}</p>
+      <p class="tf-muted">{{ data.repair_time.jobs }} {% translate "timed jobs" %}</p>
+    </section>
   </div>
 
   <div class="grid gap-4 lg:grid-cols-2">
@@ -138,8 +148,59 @@
 
   <section class="tf-card">
     <div class="tf-card-head">
+      <h2>{% translate "Technician performance" %}</h2>
+      <span class="tf-muted">{% translate "Completed jobs and invoiced revenue in this period" %}</span>
+    </div>
+    <div class="tf-table-wrap">
+      <table class="tf-table">
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Technician" %}</th>
+            <th scope="col">{% translate "Completed" %}</th>
+            <th scope="col">{% translate "On time" %}</th>
+            <th scope="col">{% translate "Late" %}</th>
+            <th scope="col">{% translate "Unknown" %}</th>
+            <th scope="col">{% translate "On-time rate" %}</th>
+            <th scope="col">{% translate "Invoiced revenue" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in data.technicians %}
+          <tr>
+            <td>{% if row.employee %}{{ row.employee.full_name }}{% else %}{% translate "Unassigned" %}{% endif %}</td>
+            <td>{{ row.completed }}</td>
+            <td>{{ row.on_time }}</td>
+            <td>{{ row.late }}</td>
+            <td>{{ row.unknown }}</td>
+            <td>{{ row.on_time_rate }}%</td>
+            <td>৳ {{ row.revenue }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="7" class="tf-empty-cell">{% translate "No completed jobs in this period." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tf-card">
+    <div class="tf-card-head">
       <h2>{% translate "Outstanding invoices" %}</h2>
       <span class="tf-muted">{% translate "Current balances, oldest due first" %}</span>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {% for bucket in data.aging %}
+      <div>
+        <p class="tf-muted">
+          {% if bucket.key == "current" %}{% translate "Not due" %}
+          {% elif bucket.key == "1_30" %}{% translate "1–30 days" %}
+          {% elif bucket.key == "31_60" %}{% translate "31–60 days" %}
+          {% else %}{% translate "61+ days" %}{% endif %}
+        </p>
+        <p class="text-lg font-semibold">৳ {{ bucket.total }}</p>
+        <p class="tf-muted">{{ bucket.count }} {% translate "invoices" %}</p>
+      </div>
+      {% endfor %}
     </div>
     <div class="tf-table-wrap">
       <table class="tf-table">
@@ -230,6 +291,35 @@
       </div>
     </section>
   </div>
+
+  <section class="tf-card">
+    <div class="tf-card-head">
+      <h2>{% translate "Warranty ending soon" %}</h2>
+      <span class="tf-muted">{% translate "Next 30 days" %}</span>
+    </div>
+    <div class="tf-table-wrap">
+      <table class="tf-table">
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Job" %}</th>
+            <th scope="col">{% translate "Customer" %}</th>
+            <th scope="col">{% translate "Warranty ends" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for job in data.warranties_expiring %}
+          <tr>
+            <td><a href="{% url 'jobs:detail' job.pk %}">{{ job.job_number }}</a></td>
+            <td>{{ job.customer.name }}</td>
+            <td>{{ job.warranty_ends_on|date:"d M Y" }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="3" class="tf-empty-cell">{% translate "No warranties end in the next 30 days." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   <p class="tf-help">
     {% translate "Every figure comes from invoice, payment, expense and job rows. Customer-purchased parts are excluded from revenue and cost. CSV exports are audited." %}

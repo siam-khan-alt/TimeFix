@@ -16,8 +16,9 @@ from django.db.models import Avg, Count, Max, Q, Sum
 from django.db.models.functions import TruncMonth
 from django.utils import timezone
 
-from apps.core.models import BusinessSettings
+from apps.core.models import BusinessSettings, Employee
 from apps.finance.models import Invoice
+from apps.finance.money import money
 from apps.finance.services.reports import (
     BILLED_STATUSES,
     expense_breakdown,
@@ -96,6 +97,49 @@ class MonthPoint:
     month: date
     revenue: Decimal
     completed_jobs: int
+
+
+@dataclass(frozen=True)
+class TechnicianRow:
+    employee: object | None
+    completed: int
+    on_time: int
+    late: int
+    unknown: int
+    revenue: Decimal
+
+    @property
+    def on_time_rate(self) -> int:
+        known = self.on_time + self.late
+        if not known:
+            return 0
+        return round(self.on_time * 100 / known)
+
+
+@dataclass(frozen=True)
+class CallbackStats:
+    completed: int
+    warranty_visits: int
+
+    @property
+    def rate(self) -> int:
+        """Warranty return visits as a share of completed jobs (provisional KPI)."""
+        if not self.completed:
+            return 0
+        return round(self.warranty_visits * 100 / self.completed)
+
+
+@dataclass(frozen=True)
+class RepairTimeStats:
+    jobs: int
+    average_minutes: int
+
+
+@dataclass(frozen=True)
+class AgingBucket:
+    key: str
+    count: int
+    total: Decimal
 
 
 def module_breakdown(start: date, end: date) -> list[ModuleRow]:
@@ -288,6 +332,146 @@ def revenue_trend(*, months: int = 6, end: date | None = None) -> list[MonthPoin
     return points
 
 
+def technician_scorecard(start: date, end: date) -> list[TechnicianRow]:
+    """Completed jobs, on-time rate and invoiced revenue per technician."""
+    start_dt, end_dt = report_bounds(start, end)
+    grace = BusinessSettings.get_solo().arrival_grace_minutes or 0
+    completed_jobs = list(
+        Job.objects.filter(
+            status=Job.Status.COMPLETED,
+            completed_at__gte=start_dt,
+            completed_at__lt=end_dt,
+        ).values_list(
+            "assigned_technician_id",
+            "scheduled_start",
+            "arrival_at",
+            "started_at",
+        )
+    )
+    revenue_rows = (
+        Invoice.objects.filter(status__in=BILLED_STATUSES, issue_date__range=(start, end))
+        .values("job__assigned_technician_id")
+        .annotate(total=Sum("total_amount"))
+    )
+    buckets: dict[int | None, dict[str, int]] = {}
+    for technician_id, scheduled_start, arrival_at, started_at in completed_jobs:
+        bucket = buckets.setdefault(
+            technician_id, {"completed": 0, "on_time": 0, "late": 0, "unknown": 0}
+        )
+        bucket["completed"] += 1
+        actual = arrival_at or started_at
+        if scheduled_start is None or actual is None:
+            bucket["unknown"] += 1
+        elif actual <= scheduled_start + timedelta(minutes=grace):
+            bucket["on_time"] += 1
+        else:
+            bucket["late"] += 1
+    revenue = {
+        row["job__assigned_technician_id"]: Decimal(row["total"] or ZERO) for row in revenue_rows
+    }
+    technician_ids = {key for key in buckets if key is not None}
+    employees = Employee.objects.in_bulk(technician_ids)
+    rows = []
+    for technician_id in set(buckets) | set(revenue):
+        if technician_id is not None and technician_id not in employees:
+            continue
+        bucket = buckets.get(technician_id, {"completed": 0, "on_time": 0, "late": 0, "unknown": 0})
+        rows.append(
+            TechnicianRow(
+                employee=employees.get(technician_id),
+                completed=bucket["completed"],
+                on_time=bucket["on_time"],
+                late=bucket["late"],
+                unknown=bucket["unknown"],
+                revenue=money(revenue.get(technician_id, ZERO)),
+            )
+        )
+    rows.sort(
+        key=lambda row: (
+            row.employee is None,
+            -row.completed,
+            -row.revenue,
+            row.employee.full_name if row.employee else "",
+        )
+    )
+    return rows
+
+
+def callback_stats(start: date, end: date) -> CallbackStats:
+    """Warranty return visits among jobs completed in the period."""
+    start_dt, end_dt = report_bounds(start, end)
+    counts = Job.objects.filter(
+        status=Job.Status.COMPLETED,
+        completed_at__gte=start_dt,
+        completed_at__lt=end_dt,
+    ).aggregate(total=Count("id"), warranty=Count("id", filter=Q(is_warranty=True)))
+    return CallbackStats(completed=counts["total"], warranty_visits=counts["warranty"])
+
+
+def repair_time_stats(start: date, end: date) -> RepairTimeStats:
+    """Average minutes between start and completion for timed completed jobs."""
+    start_dt, end_dt = report_bounds(start, end)
+    rows = Job.objects.filter(
+        status=Job.Status.COMPLETED,
+        completed_at__gte=start_dt,
+        completed_at__lt=end_dt,
+        started_at__isnull=False,
+    ).values_list("started_at", "completed_at")
+    total_minutes = 0.0
+    count = 0
+    for started_at, completed_at in rows:
+        if completed_at is None or completed_at < started_at:
+            continue
+        total_minutes += (completed_at - started_at).total_seconds() / 60
+        count += 1
+    average = round(total_minutes / count) if count else 0
+    return RepairTimeStats(jobs=count, average_minutes=average)
+
+
+def receivable_aging() -> list[AgingBucket]:
+    """Current open balances split by days past due."""
+    today = timezone.localdate()
+    totals = {
+        "current": {"count": 0, "total": ZERO},
+        "1_30": {"count": 0, "total": ZERO},
+        "31_60": {"count": 0, "total": ZERO},
+        "61_plus": {"count": 0, "total": ZERO},
+    }
+    rows = Invoice.objects.filter(status__in=BILLED_STATUSES, balance__gt=0).values_list(
+        "due_date", "balance"
+    )
+    for due_date, balance in rows:
+        days_overdue = (today - due_date).days if due_date else 0
+        if days_overdue <= 0:
+            key = "current"
+        elif days_overdue <= 30:
+            key = "1_30"
+        elif days_overdue <= 60:
+            key = "31_60"
+        else:
+            key = "61_plus"
+        totals[key]["count"] += 1
+        totals[key]["total"] += balance
+    return [
+        AgingBucket(key=key, count=bucket["count"], total=money(bucket["total"]))
+        for key, bucket in totals.items()
+    ]
+
+
+def warranties_expiring(*, days: int = 30, limit: int = 10) -> list[Job]:
+    """Jobs whose warranty ends in the next ``days`` days."""
+    today = timezone.localdate()
+    return list(
+        Job.objects.filter(
+            warranty_ends_on__gte=today,
+            warranty_ends_on__lte=today + timedelta(days=days),
+        )
+        .exclude(status__in=[Job.Status.CANCELLED, Job.Status.NO_SHOW])
+        .select_related("customer")
+        .order_by("warranty_ends_on", "id")[:limit]
+    )
+
+
 def report_data(start: date, end: date) -> dict:
     """Everything the overview page needs, computed once per request."""
     return {
@@ -299,4 +483,9 @@ def report_data(start: date, end: date) -> dict:
         "operations": operations_snapshot(start, end),
         "breakdown": expense_breakdown(start, end),
         "trend": revenue_trend(end=end),
+        "technicians": technician_scorecard(start, end),
+        "callbacks": callback_stats(start, end),
+        "repair_time": repair_time_stats(start, end),
+        "aging": receivable_aging(),
+        "warranties_expiring": warranties_expiring(),
     }

@@ -537,6 +537,9 @@ msgstr "কুলিং টেস্ট সম্পন্ন"
 msgid "Cooling verified"
 msgstr "কুলিং যাচাই করা হয়েছে"
 
+msgid "Copied from maintenance plan %(title)s."
+msgstr "রক্ষণাবেক্ষণ পরিকল্পনা %(title)s থেকে অনুলিপি করা হয়েছে।"
+
 msgid "Copied from quotation %(number)s."
 msgstr "%(number)s কোটেশন থেকে অনুলিপি করা হয়েছে।"
 
@@ -576,6 +579,9 @@ msgstr "ক্যাটাগরি তৈরি করুন"
 msgid "Create follow-up"
 msgstr "ফলো-আপ তৈরি করুন"
 
+msgid "Create job from plan"
+msgstr "পরিকল্পনা থেকে কাজ তৈরি করুন"
+
 msgid "Create job from quotation"
 msgstr "কোটেশন থেকে কাজ তৈরি করুন"
 
@@ -596,6 +602,9 @@ msgstr "কাস্টম রেঞ্জ"
 
 msgid "Customer"
 msgstr "গ্রাহক"
+
+msgid "Customer and plan details were copied. Choose the service module and schedule; the plan is linked after saving."
+msgstr "গ্রাহক ও পরিকল্পনার তথ্য অনুলিপি করা হয়েছে। সেবা মডিউল ও সময়সূচি নির্বাচন করুন; সংরক্ষণের পর পরিকল্পনা লিংক হবে।"
 
 msgid "Customer and site"
 msgstr "গ্রাহক ও ঠিকানা"
@@ -1287,6 +1296,9 @@ msgstr "রক্ষণাবেক্ষণ খরচ ঋণাত্মক হ
 msgid "Maintenance history"
 msgstr "রক্ষণাবেক্ষণের ইতিহাস"
 
+msgid "Maintenance plan"
+msgstr "রক্ষণাবেক্ষণ পরিকল্পনা"
+
 msgid "Maintenance plan created."
 msgstr "রক্ষণাবেক্ষণ পরিকল্পনা তৈরি হয়েছে।"
 
@@ -1511,6 +1523,9 @@ msgstr "এই ফিল্টারে কোনো চালান মেল�
 
 msgid "No issued invoices in this period."
 msgstr "এই সময়ে কোনো চালান ইস্যু হয়নি।"
+
+msgid "No jobs created from this plan yet."
+msgstr "এই পরিকল্পনা থেকে এখনো কোনো কাজ তৈরি হয়নি।"
 
 msgid "No jobs for this customer yet."
 msgstr "এই গ্রাহকের কোনো কাজ নেই।"
@@ -1893,6 +1908,9 @@ msgstr "প্রেসার টেস্ট সম্পন্ন"
 msgid "Pressure test result"
 msgstr "প্রেসার টেস্টের ফলাফল"
 
+msgid "Preventive maintenance visit: %(plan)s"
+msgstr "প্রতিরোধমূলক রক্ষণাবেক্ষণ ভিজিট: %(plan)s"
+
 msgid "Preventive service plans, next visits and renewal dates."
 msgstr "প্রতিরোধমূলক সেবা পরিকল্পনা, পরবর্তী ভিজিট ও নবায়নের তারিখ।"
 
@@ -2080,6 +2098,9 @@ msgid "Rejected"
 msgstr "প্রত্যাখ্যাত"
 
 msgid "Related job"
+msgstr "সম্পর্কিত কাজ"
+
+msgid "Related jobs"
 msgstr "সম্পর্কিত কাজ"
 
 msgid "Related settings"

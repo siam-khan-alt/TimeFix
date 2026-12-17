@@ -1320,6 +1320,16 @@ BENGALI: dict[str, str] = {
     ),
     "{{ counter }} plan": "{{ counter }}টি পরিকল্পনা",
     "{{ counter }} plans": "{{ counter }}টি পরিকল্পনা",
+    # Plan to job prefill and link.
+    "Create job from plan": "পরিকল্পনা থেকে কাজ তৈরি করুন",
+    "Preventive maintenance visit: %(plan)s": "প্রতিরোধমূলক রক্ষণাবেক্ষণ ভিজিট: %(plan)s",
+    "Copied from maintenance plan %(title)s.": "রক্ষণাবেক্ষণ পরিকল্পনা %(title)s থেকে অনুলিপি করা হয়েছে।",
+    "Customer and plan details were copied. Choose the service module and schedule; the plan is linked after saving.": (
+        "গ্রাহক ও পরিকল্পনার তথ্য অনুলিপি করা হয়েছে। সেবা মডিউল ও সময়সূচি নির্বাচন করুন; সংরক্ষণের পর পরিকল্পনা লিংক হবে।"
+    ),
+    "Maintenance plan": "রক্ষণাবেক্ষণ পরিকল্পনা",
+    "Related jobs": "সম্পর্কিত কাজ",
+    "No jobs created from this plan yet.": "এই পরিকল্পনা থেকে এখনো কোনো কাজ তৈরি হয়নি।",
 }
 
 

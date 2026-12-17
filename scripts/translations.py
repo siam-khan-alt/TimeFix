@@ -1199,6 +1199,45 @@ BENGALI: dict[str, str] = {
         "প্রতিটি সংখ্যা ইনভয়েস, পেমেন্ট, খরচ ও কাজের সারি থেকে আসে। গ্রাহকের কেনা "
         "যন্ত্রাংশ আয় ও খরচ থেকে বাদ। CSV এক্সপোর্ট অডিট করা হয়।"
     ),
+    # Operations, dispatch and business-management gaps.
+    "Week schedule": "সাপ্তাহিক সময়সূচি",
+    "Seven-day dispatch view of scheduled jobs.": "নির্ধারিত কাজের সাত দিনের ডিসপ্যাচ দৃশ্য।",
+    "Previous week": "আগের সপ্তাহ",
+    "Next week": "পরের সপ্তাহ",
+    "Job list": "কাজের তালিকা",
+    "No jobs.": "কোনো কাজ নেই।",
+    "Counts show scheduled jobs against the daily job limit. Cancelled and no-show jobs are hidden.": (
+        "গণনায় দৈনিক কাজের সীমার বিপরীতে নির্ধারিত কাজ দেখায়। বাতিল ও অনুপস্থিত কাজ লুকানো থাকে।"
+    ),
+    "All priorities": "সব অগ্রাধিকার",
+    "All technicians": "সব টেকনিশিয়ান",
+    "Unassigned": "নিয়োগহীন",
+    "Technician performance": "টেকনিশিয়ানের পারফরম্যান্স",
+    "Completed jobs and invoiced revenue in this period": "এই সময়ে সম্পন্ন কাজ ও ইনভয়েসকৃত আয়",
+    "On time": "সময়মতো",
+    "Late": "দেরি",
+    "Unknown": "অজানা",
+    "On-time rate": "সময়ানুবর্তিতা হার",
+    "No completed jobs in this period.": "এই সময়ে কোনো সম্পন্ন কাজ নেই।",
+    "Callback rate": "কলব্যাক হার",
+    "completed jobs were warranty visits": "সম্পন্ন কাজ ওয়ারেন্টি ভিজিট ছিল",
+    "Average repair time": "গড় মেরামত সময়",
+    "timed jobs": "সময়-চিহ্নিত কাজ",
+    "Not due": "মেয়াদোত্তীর্ণ নয়",
+    "1–30 days": "১–৩০ দিন",
+    "31–60 days": "৩১–৬০ দিন",
+    "61+ days": "৬১+ দিন",
+    "Warranty ending soon": "ওয়ারেন্টি শীঘ্রই শেষ",
+    "Next 30 days": "আগামী ৩০ দিন",
+    "Warranty ends": "ওয়ারেন্টি শেষ",
+    "No warranties end in the next 30 days.": "আগামী ৩০ দিনে কোনো ওয়ারেন্টি শেষ হয় না।",
+    "original warranty ends": "মূল ওয়ারেন্টি শেষ",
+    "Starts when the job is completed": "কাজ শেষ হলে শুরু হয়",
+    "Equipment service due": "যন্ত্রপাতির সার্ভিস বাকি",
+    "Due soon": "শীঘ্রই বাকি",
+    "No equipment service is due in the next 30 days.": "আগামী ৩০ দিনে কোনো যন্ত্রপাতির সার্ভিস বাকি নেই।",
+    "Invoice overdue": "ইনভয়েস মেয়াদোত্তীর্ণ",
+    "overdue invoices": "মেয়াদোত্তীর্ণ ইনভয়েস",
 }
 
 

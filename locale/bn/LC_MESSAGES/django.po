@@ -9,6 +9,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "1–30 days"
+msgstr "১–৩০ দিন"
+
+msgid "31–60 days"
+msgstr "৩১–৬০ দিন"
+
+msgid "61+ days"
+msgstr "৬১+ দিন"
+
 msgid "A closed complaint cannot be reopened."
 msgstr "বন্ধ অভিযোগ পুনরায় খোলা যায় না।"
 
@@ -138,11 +147,17 @@ msgstr "সব তারিখ"
 msgid "All expenses"
 msgstr "সব খরচ"
 
+msgid "All priorities"
+msgstr "সব অগ্রাধিকার"
+
 msgid "All severities"
 msgstr "সব তীব্রতা"
 
 msgid "All statuses"
 msgstr "সব অবস্থা"
+
+msgid "All technicians"
+msgstr "সব টেকনিশিয়ান"
 
 msgid "All types"
 msgstr "সব ধরন"
@@ -228,6 +243,9 @@ msgstr "উপলব্ধ"
 msgid "Average feedback"
 msgstr "গড় মতামত"
 
+msgid "Average repair time"
+msgstr "গড় মেরামত সময়"
+
 msgid "Back"
 msgstr "ফিরে যান"
 
@@ -284,6 +302,9 @@ msgstr "ব্যবসার সেটিংস সংরক্ষিত হয
 
 msgid "Call customer"
 msgstr "গ্রাহককে ফোন করুন"
+
+msgid "Callback rate"
+msgstr "কলব্যাক হার"
 
 msgid "Cancel"
 msgstr "বাতিল"
@@ -423,6 +444,9 @@ msgstr "এই সময়ে সম্পন্ন"
 msgid "Completed jobs"
 msgstr "সম্পন্ন কাজ"
 
+msgid "Completed jobs and invoiced revenue in this period"
+msgstr "এই সময়ে সম্পন্ন কাজ ও ইনভয়েসকৃত আয়"
+
 msgid "Completed-job correction"
 msgstr "সম্পন্ন কাজের সংশোধন"
 
@@ -494,6 +518,9 @@ msgstr "চেকলিস্ট আইটেম যোগ করা যায�
 
 msgid "Could not add the part. Check the values."
 msgstr "যন্ত্রাংশ যোগ করা যায়নি। তথ্য দেখুন।"
+
+msgid "Counts show scheduled jobs against the daily job limit. Cancelled and no-show jobs are hidden."
+msgstr "গণনায় দৈনিক কাজের সীমার বিপরীতে নির্ধারিত কাজ দেখায়। বাতিল ও অনুপস্থিত কাজ লুকানো থাকে।"
 
 msgid "Create"
 msgstr "তৈরি করুন"
@@ -675,6 +702,9 @@ msgstr "নির্ধারিত ও মেয়াদোত্তীর্�
 msgid "Due date"
 msgstr "পরিশোধের শেষ তারিখ"
 
+msgid "Due soon"
+msgstr "শীঘ্রই বাকি"
+
 msgid "Due today"
 msgstr "আজ নির্ধারিত"
 
@@ -797,6 +827,9 @@ msgstr "যন্ত্রপাতি নিবন্ধিত হয়েছ�
 
 msgid "Equipment retired. History is preserved."
 msgstr "যন্ত্রপাতি অবসর হয়েছে। ইতিহাস সংরক্ষিত আছে।"
+
+msgid "Equipment service due"
+msgstr "যন্ত্রপাতির সার্ভিস বাকি"
 
 msgid "Equipment updated."
 msgstr "যন্ত্রপাতি হালনাগাদ হয়েছে।"
@@ -1017,6 +1050,9 @@ msgstr "চালানের খসড়া প্রস্তুত।"
 msgid "Invoice issued."
 msgstr "চালান ইস্যু করা হয়েছে।"
 
+msgid "Invoice overdue"
+msgstr "ইনভয়েস মেয়াদোত্তীর্ণ"
+
 msgid "Invoice updated."
 msgstr "চালান হালনাগাদ করা হয়েছে।"
 
@@ -1055,6 +1091,9 @@ msgstr "কাজ %(number)s তৈরি হয়েছে।"
 
 msgid "Job history"
 msgstr "কাজের ইতিহাস"
+
+msgid "Job list"
+msgstr "কাজের তালিকা"
 
 msgid "Job number, customer, phone"
 msgstr "কাজের নম্বর, গ্রাহক, মোবাইল"
@@ -1106,6 +1145,9 @@ msgstr "সর্বশেষ লগইন"
 
 msgid "Last month"
 msgstr "গত মাস"
+
+msgid "Late"
+msgstr "দেরি"
 
 msgid "Leak location"
 msgstr "লিকের স্থান"
@@ -1299,6 +1341,9 @@ msgstr "নতুন নির্ধারিত শুরু"
 msgid "Next"
 msgstr "পরের"
 
+msgid "Next 30 days"
+msgstr "আগামী ৩০ দিন"
+
 msgid "Next due"
 msgstr "পরবর্তী নির্ধারিত"
 
@@ -1307,6 +1352,9 @@ msgstr "পরবর্তী নির্ধারিত তারিখ"
 
 msgid "Next job"
 msgstr "পরবর্তী কাজ"
+
+msgid "Next week"
+msgstr "পরের সপ্তাহ"
 
 msgid "No"
 msgstr "না"
@@ -1326,6 +1374,9 @@ msgstr "এখনো কোনো চেকলিস্ট নেই।"
 msgid "No complaints match these filters."
 msgstr "এই ফিল্টারে কোনো অভিযোগ নেই।"
 
+msgid "No completed jobs in this period."
+msgstr "এই সময়ে কোনো সম্পন্ন কাজ নেই।"
+
 msgid "No contact logged yet."
 msgstr "এখনো কোনো যোগাযোগ লগ হয়নি।"
 
@@ -1343,6 +1394,9 @@ msgstr "এখনো কোনো কর্মী নেই।"
 
 msgid "No equipment matches these filters."
 msgstr "এই ফিল্টারে কোনো যন্ত্রপাতি নেই।"
+
+msgid "No equipment service is due in the next 30 days."
+msgstr "আগামী ৩০ দিনে কোনো যন্ত্রপাতির সার্ভিস বাকি নেই।"
 
 msgid "No expense categories yet."
 msgstr "এখনো কোনো খরচের ক্যাটাগরি নেই।"
@@ -1377,6 +1431,9 @@ msgstr "এই ফিল্টারে কোনো কাজ নেই।"
 msgid "No jobs scheduled today."
 msgstr "আজ কোনো কাজ নির্ধারিত নেই।"
 
+msgid "No jobs."
+msgstr "কোনো কাজ নেই।"
+
 msgid "No lines yet."
 msgstr "এখনো কোনো লাইন নেই।"
 
@@ -1410,6 +1467,9 @@ msgstr "এখনো কোনো পুনরায় গ্রাহক ন�
 msgid "No show"
 msgstr "গ্রাহক অনুপস্থিত"
 
+msgid "No warranties end in the next 30 days."
+msgstr "আগামী ৩০ দিনে কোনো ওয়ারেন্টি শেষ হয় না।"
+
 msgid "No-show reason"
 msgstr "অনুপস্থিতির কারণ"
 
@@ -1424,6 +1484,9 @@ msgstr "সাধারণ"
 
 msgid "Normal completion starts from 'in progress'. An owner correction reason is required."
 msgstr "সাধারণভাবে 'চলছে' থেকে সম্পন্ন হয়। মালিকের সংশোধনের কারণ দরকার।"
+
+msgid "Not due"
+msgstr "মেয়াদোত্তীর্ণ নয়"
 
 msgid "Not invoiced"
 msgstr "চালান হয়নি"
@@ -1443,8 +1506,14 @@ msgstr "এই মুহূর্তে জরুরি কিছু নেই�
 msgid "Offline"
 msgstr "অফলাইন"
 
+msgid "On time"
+msgstr "সময়মতো"
+
 msgid "On-time arrival"
 msgstr "সময়মতো পৌঁছানো"
+
+msgid "On-time rate"
+msgstr "সময়ানুবর্তিতা হার"
 
 msgid "Only a draft invoice can be edited."
 msgstr "শুধুমাত্র খসড়া চালান সম্পাদনা করা যায়।"
@@ -1700,6 +1769,9 @@ msgstr "প্রেসার টেস্টের ফলাফল"
 
 msgid "Previous"
 msgstr "আগের"
+
+msgid "Previous week"
+msgstr "আগের সপ্তাহ"
 
 msgid "Price"
 msgstr "মূল্য"
@@ -2106,6 +2178,9 @@ msgstr "সেবা ও মডিউল"
 msgid "Settings"
 msgstr "সেটিংস"
 
+msgid "Seven-day dispatch view of scheduled jobs."
+msgstr "নির্ধারিত কাজের সাত দিনের ডিসপ্যাচ দৃশ্য।"
+
 msgid "Severity"
 msgstr "তীব্রতা"
 
@@ -2151,6 +2226,9 @@ msgstr "শুরুর সময় নেই। মালিকের সং�
 msgid "Start work"
 msgstr "কাজ শুরু"
 
+msgid "Starts when the job is completed"
+msgstr "কাজ শেষ হলে শুরু হয়"
+
 msgid "Status"
 msgstr "অবস্থা"
 
@@ -2180,6 +2258,9 @@ msgstr "এই এয়ার কন্ডিশনিং কাজের ট�
 
 msgid "Technician"
 msgstr "টেকনিশিয়ান"
+
+msgid "Technician performance"
+msgstr "টেকনিশিয়ানের পারফরম্যান্স"
 
 msgid "Terms"
 msgstr "শর্তাবলি"
@@ -2340,6 +2421,9 @@ msgstr "দুই বা তার বেশি সম্পন্ন কাজ"
 msgid "Type"
 msgstr "ধরন"
 
+msgid "Unassigned"
+msgstr "নিয়োগহীন"
+
 msgid "Unit price"
 msgstr "একক মূল্য"
 
@@ -2351,6 +2435,9 @@ msgstr "ইউনিটের ধরন"
 
 msgid "Unit type and tonnage confirmed"
 msgstr "ইউনিটের ধরন ও টনেজ নিশ্চিত করা হয়েছে"
+
+msgid "Unknown"
+msgstr "অজানা"
 
 msgid "Unknown complaint severity."
 msgstr "অজানা অভিযোগ তীব্রতা।"
@@ -2448,6 +2535,12 @@ msgstr "ওয়ারেন্টি"
 msgid "Warranty days"
 msgstr "ওয়ারেন্টি দিন"
 
+msgid "Warranty ending soon"
+msgstr "ওয়ারেন্টি শীঘ্রই শেষ"
+
+msgid "Warranty ends"
+msgstr "ওয়ারেন্টি শেষ"
+
 msgid "Warranty follow-ups"
 msgstr "ওয়ারেন্টি ফলো-আপ"
 
@@ -2468,6 +2561,9 @@ msgstr "পানির প্রেসার"
 
 msgid "Water supply isolated"
 msgstr "পানির সরবরাহ বন্ধ করা হয়েছে"
+
+msgid "Week schedule"
+msgstr "সাপ্তাহিক সময়সূচি"
 
 msgid "Welcome back."
 msgstr "আবার স্বাগতম।"
@@ -2642,6 +2738,9 @@ msgstr "সম্পন্ন করেছেন"
 
 msgid "completed jobs"
 msgstr "সম্পন্ন কাজ"
+
+msgid "completed jobs were warranty visits"
+msgstr "সম্পন্ন কাজ ওয়ারেন্টি ভিজিট ছিল"
 
 msgid "compressor check"
 msgstr "কম্প্রেসর যাচাই"
@@ -3012,6 +3111,9 @@ msgstr "খোলা অভিযোগ"
 msgid "opened at"
 msgstr "খোলার সময়"
 
+msgid "original warranty ends"
+msgstr "মূল ওয়ারেন্টি শেষ"
+
 msgid "other charge"
 msgstr "অন্যান্য চার্জ"
 
@@ -3020,6 +3122,9 @@ msgstr "ফলাফল"
 
 msgid "overdue"
 msgstr "মেয়াদোত্তীর্ণ"
+
+msgid "overdue invoices"
+msgstr "মেয়াদোত্তীর্ণ ইনভয়েস"
 
 msgid "owner name"
 msgstr "মালিকের নাম"
@@ -3197,6 +3302,9 @@ msgstr "শর্তাবলি"
 
 msgid "theme preference"
 msgstr "থিম পছন্দ"
+
+msgid "timed jobs"
+msgstr "সময়-চিহ্নিত কাজ"
 
 msgid "timezone"
 msgstr "সময় অঞ্চল"

@@ -1330,6 +1330,9 @@ BENGALI: dict[str, str] = {
     "Maintenance plan": "রক্ষণাবেক্ষণ পরিকল্পনা",
     "Related jobs": "সম্পর্কিত কাজ",
     "No jobs created from this plan yet.": "এই পরিকল্পনা থেকে এখনো কোনো কাজ তৈরি হয়নি।",
+    "Maintenance due": "রক্ষণাবেক্ষণ বাকি",
+    "maintenance plans due": "রক্ষণাবেক্ষণ পরিকল্পনা বাকি",
+    "No maintenance plans yet.": "এখনো কোনো রক্ষণাবেক্ষণ পরিকল্পনা নেই।",
 }
 
 

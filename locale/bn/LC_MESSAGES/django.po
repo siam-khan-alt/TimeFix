@@ -1293,6 +1293,9 @@ msgstr "নিম্ন"
 msgid "Maintenance cost cannot be negative."
 msgstr "রক্ষণাবেক্ষণ খরচ ঋণাত্মক হতে পারে না।"
 
+msgid "Maintenance due"
+msgstr "রক্ষণাবেক্ষণ বাকি"
+
 msgid "Maintenance history"
 msgstr "রক্ষণাবেক্ষণের ইতিহাস"
 
@@ -1553,6 +1556,9 @@ msgstr "আগামী ৩০ দিনে কোনো রক্ষণাব�
 
 msgid "No maintenance plans match these filters."
 msgstr "এই ফিল্টারে কোনো রক্ষণাবেক্ষণ পরিকল্পনা মেলেনি।"
+
+msgid "No maintenance plans yet."
+msgstr "এখনো কোনো রক্ষণাবেক্ষণ পরিকল্পনা নেই।"
 
 msgid "No maintenance recorded yet."
 msgstr "এখনো কোনো রক্ষণাবেক্ষণ রেকর্ড হয়নি।"
@@ -3290,6 +3296,9 @@ msgstr "রক্ষণাবেক্ষণ পরিকল্পনা"
 
 msgid "maintenance plans"
 msgstr "রক্ষণাবেক্ষণ পরিকল্পনা"
+
+msgid "maintenance plans due"
+msgstr "রক্ষণাবেক্ষণ পরিকল্পনা বাকি"
 
 msgid "method"
 msgstr "মাধ্যম"
